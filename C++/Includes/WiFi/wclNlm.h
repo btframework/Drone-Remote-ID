@@ -92,7 +92,7 @@ namespace wclWiFi
 	/// <remarks> The private or public network categories must never be used to
 	///   assume which Windows Firewall ports are open, as the user can change the
 	///   default settings of these categories. Instead, Firewall APIs should be
-	///   called to ensure the ports that the required ports are open. </remarks>
+	///   called to ensure that the required ports are open. </remarks>
 	typedef enum
 	{
 		/// <summary> The network is a public (untrusted) network.  </summary>
@@ -133,7 +133,7 @@ namespace wclWiFi
 
 	/// <summary> The class represents a single network connection. </summary>
 	/// <remarks> An application must never create objects of this class
-	///   directly Instead an application must use the <c>GetConnections</c>
+	///   directly. Instead, an application must use the <c>GetConnections</c>
 	///   method of the <see cref="CwclNetworkListManager" /> component or
 	///   <see cref="CwclNlmNetwork" /> class. </remarks>
 	class CwclNlmConnection
@@ -148,18 +148,18 @@ namespace wclWiFi
 		/// <param name="Connection"> The INetworkConnection interface
 		///   pointer. </param>
 		/// <remarks> An application must never create objects of this class
-		///   directly Instead an application must use the <c>GetConnections</c>
+		///   directly. Instead, an application must use the <c>GetConnections</c>
 		///   method of the <see cref="CwclNetworkListManager" /> component or
 		///   <see cref="CwclNlmNetwork" /> class. </remarks>
 		CwclNlmConnection(NlmApi::INetworkConnection* const Connection);
-		/// <summary> Frees the network class. </summary>
+		/// <summary> Frees the Connection object. </summary>
 		virtual ~CwclNlmConnection();
 		
 		/// <summary> Reads the ID of the network adapter used by this
 		///   connection. </summary>
 		/// <param name="Id"> On output contains a GUID that specifies the adapter
 		///   ID of the TCP/IP interface used by this network connection. </param>
-		/// <returns> If the function succeeded the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetAdapterId(GUID& Id) const;
@@ -167,7 +167,7 @@ namespace wclWiFi
 		///   connectivity. </summary>
 		/// <param name="Connected"> On output if <c>True</c>, this network
 		///   connection has connectivity; if <c>False</c>, it does not. </param>
-		/// <returns> If the function succeeded the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetConnected(bool& Connected) const;
@@ -176,7 +176,7 @@ namespace wclWiFi
 		/// <param name="Connected"> On output if <c>True</c>, this network
 		///   connection has connectivity to the Internet; if <c>False</c>,
 		///   it does not. </param>
-		/// <returns> If the function succeeded the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetConnectedToInternet(bool& Connected) const;
@@ -184,7 +184,7 @@ namespace wclWiFi
 		///   connection. </summary>
 		/// <param name="Connectivity"> On output contains the connectivity of this
 		///   network connection. </param>
-		/// <returns> If the function succeeded the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclNlmConnectivityFlags" />
@@ -192,7 +192,7 @@ namespace wclWiFi
 		/// <summary> Reads the domain type of the network connection. </summary>
 		/// <param name="DomainType"> On output contains the domain type of the
 		///   network. </param>
-		/// <returns> If the function succeeded the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclNlmDomainType" />
@@ -201,16 +201,16 @@ namespace wclWiFi
 		///   connection. </summary>
 		/// <param name="Id"> On output contains a GUID that specifies the
 		///   Connection ID associated with this network connection. </param>
-		/// <returns> If the function succeeded the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetId(GUID& Id) const;
 		/// <summary> Gets the network associated with the connection. </summary>
-		/// <param name="Network"> If the method succeeded on output contains the
+		/// <param name="Network"> If the method succeeds, on output it contains the
 		///   <see cref="CwclNlmNetwork" /> object that represents the network
 		///   associated with the connection. An application is responsible to
 		///   dispose the returned object. </param>
-		/// <returns> If the function succeeded the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="CwclNlmNetwork" />
@@ -218,7 +218,7 @@ namespace wclWiFi
 	};
 
 	/// <summary> The connections array. </summary>
-	/// <remarks> An application is responsible to free the objects of the
+	/// <remarks> An application is responsible for freeing the objects of the
 	///   <see cref="CwclNlmConnection" /> class from the array. </remarks>
 	/// <seealso cref="CwclNlmConnection" />
 	typedef std::vector<CwclNlmConnection*> wclNlmConnections;
@@ -245,44 +245,44 @@ namespace wclWiFi
 		///   <c>GetNetworks</c> methods of the
 		///   <see cref="CwclNetworkListManager" /> component. </remarks>
 		CwclNlmNetwork(NlmApi::INetwork* const Network);
-		/// <summary> Frees the network class. </summary>
+	/// <summary> Frees the Network object. </summary>
 		virtual ~CwclNlmNetwork();
 		
 		/// <summary> Reads the category of the network. </summary>
 		/// <param name="Category"> On output specifies the category information
 		///   for the network. </param>
-		/// <returns> If the function succeeded the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> The private or public network categories must never be used to
 		///   assume which Windows Firewall ports are open, as the user can change
 		///   the default settings of these categories. Instead, Windows Firewall
-		///   APIs should be called to ensure the ports that the required ports
+		///   APIs should be called to ensure that the required ports
 		///   are open. </remarks>
 		/// <seealso cref="wclNlmNetworkCategory" />
 		int GetCategory(wclNlmNetworkCategory& Category) const;
-		/// <summary> Checks  if the network has any network
+		/// <summary> Checks if the network has any network
 		///   connectivity. </summary>
-		/// <param name="Connected"> <para> If the method succeeded on output
+		/// <param name="Connected"> <para> If the method succeeds, on output it
 		///   returns the network connectivity state. </para>
 		///   <para> If the <c>Connected</c> is <c>True</c>, the network has at
-		///   least local connectivity via ipv4 or ipv6 or both. The network may
+		///   least local connectivity via IPv4 or IPv6 or both. The network may
 		///   also have Internet connectivity. Thus, the network is
 		///   connected. </para>
 		///   <para> If the <c>Connected</c> is <c>False</c>, the network does not
 		///   have local or Internet connectivity. The network is not
 		///   connected. </para> </param>
-		/// <returns> If the function succeeded the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetConnected(bool& Connected) const;
 		/// <summary> Checks if the network has Internet connectivity. </summary>
-		/// <param name="Connected"> <para> If the method succeeded on output
+		/// <param name="Connected"> <para> If the method succeeds, on output it
 		///   returns the Internet connectivity state. </para>
 		///   <para> If the <c>Connected</c> is <c>True</c>, the network is
 		///   connected to the Internet; if the <c>Connected</c> is <c>False</c>, it
 		///   is not. </para> </param>
-		/// <returns> If the function succeeded the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetConnectedToInternet(bool& Connected) const;
@@ -292,7 +292,7 @@ namespace wclWiFi
 		///   interface. </summary>
 		/// <param name="Connections"> On output contains all network connections
 		///   on the machine. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclNlmConnections" />
@@ -300,7 +300,7 @@ namespace wclWiFi
 		/// <summary> Reads the connectivity state of the network. </summary>
 		/// <param name="Connectivity"> On output contains a set that specifies the
 		///   connectivity state of this network. </param>
-		/// <returns> If the function succeeded the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclNlmConnectivityFlags" />
@@ -308,27 +308,27 @@ namespace wclWiFi
 		/// <summary> Reads the description string for the network. </summary>
 		/// <param name="Description"> On output contains a string that specifies
 		///   the text description of the network. </param>
-		/// <returns> If the function succeeded the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetDescription(tstring& Description) const;
 		/// <summary> Reads the domain type of a network. </summary>
 		/// <param name="DomainType"> On output contains the value that specifies
 		///   the domain type of the network. </param>
-		/// <returns> If the function succeeded the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclNlmDomainType" />
 		int GetDomainType(wclNlmDomainType& DomainType) const;
 		/// <summary> Reads the name of a network. </summary>
 		/// <param name="Name"> On output contains the name of the network. </param>
-		/// <returns> If the function succeeded the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetName(tstring& Name) const;
 		/// <summary> Reads the unique identifier of a network. </summary>
 		/// <param name="Id"> On output contains the network ID. </param>
-		/// <returns> If the function succeeded the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetNetworkId(GUID& Id) const;
@@ -338,7 +338,7 @@ namespace wclWiFi
 		///   was created. </param>
 		/// <param name="Connected"> On output contains a date and time when the network
 		///   was last connected to. </param>
-		/// <returns> If the function succeeded the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetTimeCreatedAndConnected(SYSTEMTIME& Created, SYSTEMTIME& Connected) const;
@@ -348,7 +348,7 @@ namespace wclWiFi
 		///   method. </summary>
 		/// <param name="Category"> Specifies the new category of the
 		///   network. </param>
-		/// <returns> If the function succeeded the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclNlmNetworkCategory" />
@@ -356,21 +356,21 @@ namespace wclWiFi
 		/// <summary> Sets or replaces the description for a network. </summary>
 		/// <param name="Description"> Contains a string that contains the
 		///   description of the network. </param>
-		/// <returns> If the function succeeded the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int SetDescription(const tstring& Description);
 		/// <summary> Sets or renames a network. </summary>
 		/// <param name="Name"> A string that contains the new name of the
 		///   network. </param>
-		/// <returns> If the function succeeded the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int SetName(const tstring& Name);
 	};
 
 	/// <summary> The dynamic array contains the list of networks. </summary>
-	/// <remarks> An application is responsible to free the objects of the
+	/// <remarks> An application is responsible for freeing the objects of the
 	///   <see cref="CwclNlmNetwork" /> class from the array. </remarks>
 	/// <seealso cref="CwclNlmNetwork" />
 	typedef std::vector<CwclNlmNetwork*> wclNlmNetworks;
@@ -417,7 +417,7 @@ namespace wclWiFi
 	} wclNetworkAdapterFlag;
 	/// <summary> A set of flags specifying various settings for an
 	///   adapter. </summary>
-	/// <seealso cref="TwclNetworkAdapterFlag" />
+	/// <seealso cref="wclNetworkAdapterFlag" />
 	typedef std::set<wclNetworkAdapterFlag> wclNetworkAdapterFlags;
 
 	/// <summary> The network interface status. </summary>
@@ -584,7 +584,7 @@ namespace wclWiFi
 		///   added. </param>
 		virtual void DoNetworkAdded(const GUID& NetworkId);
 		
-		/// <summary> Fires then <c>OnNetworkConnectivityChanged</c>
+		/// <summary> Fires the <c>OnNetworkConnectivityChanged</c>
 		///   event. </summary>
 		/// <param name="NetworkId"> A GUID that specifies the network. </param>
 		/// <param name="Connectivity"> The new connectivity settings of the
@@ -629,47 +629,47 @@ namespace wclWiFi
 		
 		/// <summary> Closes the Network List Manager and releases all allocated
 		///   resources. </summary>
-		/// <returns> If the function succeeded the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Close();
 		/// <summary> Opens the Network List Manager and prepares for events
 		///   receiving. </summary>
-		/// <returns> If the function succeeded the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Open();
 		
 		/// <summary> Checks if the machine has network connectivity. </summary>
-		/// <param name="Connected"> <para> If the method succeeded on output
+		/// <param name="Connected"> <para> If the method succeeds, on output it
 		///   returns the network connectivity state. </para>
 		///   <para> If the <c>Connected</c> is <c>True</c>, the network has at
-		///   least local connectivity via ipv4 or ipv6 or both. The network may
+		///   least local connectivity via IPv4 or IPv6 or both. The network may
 		///   also have Internet connectivity. Thus, the network is
 		///   connected. </para>
 		///   <para> If the <c>Connected</c> is <c>False</c>, the network does not
 		///   have local or Internet connectivity. The network is not
 		///   connected. </para> </param>
-		/// <returns> If the function succeeded the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetConnected(bool& Connected) const;
 		/// <summary> Checks if the local machine has Internet
 		///   connectivity. </summary>
-		/// <param name="Connected"> <para> If the method succeeded on output
+		/// <param name="Connected"> <para> If the method succeeds, on output it
 		///   returns the Internet connectivity state. </para>
 		///   <para> If the <c>Connected</c> is <c>True</c>, the local machine is
 		///   connected to the Internet; if the <c>Connected</c> is <c>False</c>, it
 		///   is not. </para> </param>
-		/// <returns> If the function succeeded the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetConnectedToInternet(bool& Connected) const;
 		/// <summary> The <c>GetConnectivity</c> method reads the overall
 		///   connectivity state of the machine. </summary>
-		/// <param name="Connectivity"> If the method succeeded on output contains
+		/// <param name="Connectivity"> If the method succeeds, on output it contains
 		///   the information about the machine connectivity. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclNlmConnectivityFlags" />
@@ -679,7 +679,7 @@ namespace wclWiFi
 		///   connections that have been made. </summary>
 		/// <param name="Connections"> On output contains all network connections
 		///   on the machine. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclNlmConnections" />
@@ -687,12 +687,12 @@ namespace wclWiFi
 		
 		/// <summary> The method retrieves a network based on a supplied
 		///   network ID. </summary>
-		/// <param name="NetworkId"> GUID that specifies the network ID. </param>
-		/// <param name="Network"> If the method succeeded on output contains the
+		/// <param name="NetworkId"> A GUID that specifies the network ID. </param>
+		/// <param name="Network"> If the method succeeds, on output it contains the
 		///   <see cref="CwclNlmNetwork" /> object that represents the network.
 		///   An application is responsible to dispose the returned
 		///   object. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="CwclNlmNetwork" />
@@ -703,36 +703,36 @@ namespace wclWiFi
 		///   (specifically, connected or not connected). </param>
 		/// <param name="Networks"> A dynamic array that receives the
 		///   <see cref="CwclNlmNetwork" /> class objects for available
-		///   networks. An application is responsible to free all the <c>Network</c>
+		///   networks. An application is responsible for freeing all the <c>Network</c>
 		///   objects in the array as well as release the memory allocated for the
 		///   dynamic array. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclNlmEnumNetwork" />
 		/// <seealso cref="wclNlmNetworks" />
 		int GetNetworks(const wclNlmEnumNetwork Flags, wclNlmNetworks& Networks) const;
 
-		/// <summary> Deletes network profile with given ID. </summary>
-		/// <param name="NetworkId"> GUID that specifies the network ID. </param>
-		/// <returns> If the function succeed the return value is
+		/// <summary> Deletes network profile with the given ID. </summary>
+		/// <param name="NetworkId"> A GUID that specifies the network ID. </param>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int DeleteNetwork(const GUID& NetworkId);
 
 		/// <summary> Enumerates the installed network adapters. </summary>
-		/// <param name="Adapters"> If the method completed with success the
+		/// <param name="Adapters"> If the method completes successfully, the
 		///   parameter will contain the found NDIS adapters array. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclNetworkAdapters" />
 		int EnumAdapters(wclNetworkAdapters& Adapters);
 		/// <summary> Gets the network adapter by its ID. </summary>
 		/// <param name="Id"> The adapter's ID. </param>
-		/// <param name="Adapter"> If the method completed with success the
+		/// <param name="Adapter"> If the method completes successfully, the
 		///   parameter will contain the found NDIS adapter details. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclNetworkAdapter" />
@@ -748,18 +748,18 @@ namespace wclWiFi
 		__declspec(property(get = GetActive)) bool Active;
 
 		/// <summary> Gets a message processing method that should be
-		///   used by the WiFi Sniffer. </summary>
+		///   used by the Network List Manager. </summary>
 		/// <returns> The message processing method. </returns>
 		/// <seealso cref="wclMessageProcessingMethod" />
 		wclMessageProcessingMethod GetMessageProcessing() const;
 		/// <summary> Sets a message processing method that should be
-		///   used by the WiFi Sniffer. </summary>
+		///   used by the Network List Manager. </summary>
 		/// <param name="Value"> The message processing method. </param>
 		/// <seealso cref="wclMessageProcessingMethod" />
 		/// <exception cref="wclEWiFiNlm"></exception>
 		void SetMessageProcessing(const wclMessageProcessingMethod Value);
 		/// <summary> Gets and sets a message processing method that should be
-		///   used by the WiFi Sniffer. </summary>
+		///   used by the Network List Manager. </summary>
 		/// <value> The message processing method. </value>
 		/// <seealso cref="wclMessageProcessingMethod" />
 		/// <exception cref="wclEWiFiNlm"></exception>
@@ -770,11 +770,11 @@ namespace wclWiFi
 		/// <param name="Sender"> The object initiates the event. </param>
 		wclNotifyEvent(AfterOpen);
 		/// <summary> The event fires before the Network List Manager
-		///   closed. </summary>
+		///   is closed. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		wclNotifyEvent(BeforeClose);
 		
-		/// <summary> The event fires  when network connectivity related changes
+		/// <summary> The event fires when network connectivity related changes
 		///   occur. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Connectivity"> The new connectivity settings of the

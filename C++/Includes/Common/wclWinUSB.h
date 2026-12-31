@@ -22,7 +22,7 @@ namespace wclCommon
 {
 	namespace WinUsb
 	{
-		// Helper class represents a WinUSB device.
+		// The helper class represents a WinUSB device.
 		class CwclWinUsbDevice
 		{
 			DISABLE_COPY(CwclWinUsbDevice);

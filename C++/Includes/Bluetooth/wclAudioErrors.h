@@ -26,9 +26,9 @@ namespace wclAudio
 
 	/// <summary> COM initialization failed. </summary>
 	const int WCL_E_AUDIO_COM_INIT_FAILED = WCL_E_AUDIO_BASE + 0x0000;
-	/// <summary> Create device enumerator failed. </summary>
+	/// <summary> Failed to create the device enumerator. </summary>
 	const int WCL_E_AUDIO_CREATE_ENUMERATOR_FAILED = WCL_E_AUDIO_BASE + 0x0001;
-	/// <summary> Audio features is not supported on this platform. </summary>
+	/// <summary> Audio features are not supported on this platform. </summary>
 	const int WCL_E_AUDIO_FEATURE_NOT_SUPPORTED = WCL_E_AUDIO_BASE + 0x0002;
 	/// <summary> The Audio component is already closed. </summary>
 	const int WCL_E_AUDIO_CLOSED = WCL_E_AUDIO_BASE + 0x0003;
@@ -36,7 +36,7 @@ namespace wclAudio
 	const int WCL_E_AUDIO_OPENED = WCL_E_AUDIO_BASE + 0x0004;
 	/// <summary> Unable to register audio device changes event handler. </summary>
 	const int WCL_E_AUDIO_REGISTER_EVENT_FAILED = WCL_E_AUDIO_BASE + 0x0005;
-	/// <summary> The specified audio endpoint not found. </summary>
+	/// <summary> The specified audio endpoint was not found. </summary>
 	const int WCL_E_AUDIO_ENDPOINT_NOT_FOUND = WCL_E_AUDIO_BASE + 0x0006;
 	/// <summary> Unable to get audio endpoint channels number. </summary>
 	const int WCL_E_AUDIO_GET_CHANNELS_COUNT_FAILED = WCL_E_AUDIO_BASE + 0x0007;
@@ -52,13 +52,13 @@ namespace wclAudio
 	const int WCL_E_AUDIO_SWITCHER_NOT_OPENED = WCL_E_AUDIO_SWITCHER_BASE + 0x0000;
 	/// <summary> Unable to enumerate audio endpoints. </summary>
 	const int WCL_E_AUDIO_SWITCHER_ENUM_ENDPOINTS_FAILED = WCL_E_AUDIO_SWITCHER_BASE + 0x0001;
-	/// <summary> Get audio endpoints count failed. </summary>
-	const int WCL_E_AUDIO_SWITCHER_GET_ENDPOIN_COUNT_FAILED = WCL_E_AUDIO_SWITCHER_BASE + 0x0002;
-	/// <summary> Create Audio configurator failed. </summary>
+	/// <summary> Failed to get the audio endpoints count. </summary>
+	const int WCL_E_AUDIO_SWITCHER_GET_ENDPOINT_COUNT_FAILED = WCL_E_AUDIO_SWITCHER_BASE + 0x0002;
+	/// <summary> Failed to create the Audio configurator. </summary>
 	const int WCL_E_AUDIO_SWITCHER_CREATE_CONFIGURATOR_FAILED = WCL_E_AUDIO_SWITCHER_BASE + 0x0003;
 	/// <summary> Unable to change default Audio Device. </summary>
 	const int WCL_E_AUDIO_SWITCHER_SET_DEFAULT_DEVICE_FAILED = WCL_E_AUDIO_SWITCHER_BASE + 0x0004;
-	/// <summary> The specified device not found. </summary>
+	/// <summary> The specified device was not found. </summary>
 	const int WCL_E_AUDIO_SWITCHER_DEVICE_NOT_FOUND = WCL_E_AUDIO_SWITCHER_BASE + 0x0005;
 	/// <summary> Invalid device selected. Connect and Disconnect features are
 	///   supported for Bluetooth Audio Devices only. </summary>
@@ -79,7 +79,7 @@ namespace wclAudio
 	const int WCL_E_AUDIO_SWITCHER_NO_CONNECTORS_FOUND = WCL_E_AUDIO_SWITCHER_BASE + 0x000D;
 	/// <summary> Unable to get default Audio Device. </summary>
 	const int WCL_E_AUDIO_SWITCHER_GET_DEFAULT_DEVICE_FAILED = WCL_E_AUDIO_SWITCHER_BASE + 0x000E;
-	/// <summary> Get Audio Device ID failed. </summary>
+	/// <summary> Failed to get the Audio Device ID. </summary>
 	const int WCL_E_AUDIO_SWITCHER_GET_DEVICE_ID_FAILED = WCL_E_AUDIO_SWITCHER_BASE + 0x000F;
 	/// <summary> Default audio device not found. </summary>
 	const int WCL_E_AUDIO_SWITCHER_DEFAULT_DEVICE_NOT_FOUND = WCL_E_AUDIO_SWITCHER_BASE + 0x0010;
@@ -121,26 +121,25 @@ namespace wclAudio
 	/// <summary> The base error code for Bluetooth Audio Watcher
 	///   errors. </summary>
 	const int WCL_E_BT_AUDIO_WATCHER_BASE = WCL_E_BT_AUDIO_BASE + 0x0100;
-	/// <summary> Bluetooth Audio Watcher already started. </summary>
+	/// <summary> The Bluetooth Audio Watcher is already started. </summary>
 	const int WCL_E_BT_AUDIO_WATCHER_STARTED = WCL_E_BT_AUDIO_WATCHER_BASE + 0x0000;
 	/// <summary> Bluetooth Audio Watcher already stopped. </summary>
 	const int WCL_E_BT_AUDIO_WATCHER_STOPPED = WCL_E_BT_AUDIO_WATCHER_BASE + 0x0001;
 	/// <summary> Unable to create Bluetooth Audio Watcher initialization
 	///   event. </summary>
 	const int WCL_E_BT_AUDIO_WATCHER_CREATE_INIT_EVENT_FAILED = WCL_E_BT_AUDIO_WATCHER_BASE + 0x0002;
-	/// <summary> Create Bluetooth Audio Watcher termination event
-	///   failed. </summary>
+	/// <summary> Failed to create the Bluetooth Audio Watcher termination event. </summary>
 	const int WCL_E_BT_AUDIO_WATCHER_CREATE_TERM_EVENT_FAILED = WCL_E_BT_AUDIO_WATCHER_BASE + 0x0003;
 	/// <summary> Unable to start Bluetooth Audio Watcher working
 	///   thread. </summary>
 	const int WCL_E_BT_AUDIO_WATCHER_START_THREAD_FAILED = WCL_E_BT_AUDIO_WATCHER_BASE + 0x0004;
 	/// <summary> Unable to get Bluetooth Audio Device selector. </summary>
 	const int WCL_E_BT_AUDIO_WATCHER_GET_SELECTOR_FAILED = WCL_E_BT_AUDIO_WATCHER_BASE + 0x0005;
-	/// <summary> Create device watcher failed. </summary>
+	/// <summary> Failed to create the device watcher. </summary>
 	const int WCL_E_BT_AUDIO_WATCHER_CREATE_FAILED = WCL_E_BT_AUDIO_WATCHER_BASE + 0x0006;
-	/// <summary> Set Device Added event handler failed. </summary>
+	/// <summary> Failed to set the Device Added event handler. </summary>
 	const int WCL_E_BT_AUDIO_WATCHER_SET_ADDED_EVENT_FAILED = WCL_E_BT_AUDIO_WATCHER_BASE + 0x0007;
-	/// <summary> Set Device Removed event handler failed. </summary>
+	/// <summary> Failed to set the Device Removed event handler. </summary>
 	const int WCL_E_BT_AUDIO_WATCHER_SET_REMOVED_EVENT_FAILED = WCL_E_BT_AUDIO_WATCHER_BASE + 0x0008;
 	/// <summary> Unable to start Bluetooth Audio device watcher. </summary>
 	const int WCL_E_BT_AUDIO_WATCHER_START_FAILED = WCL_E_BT_AUDIO_WATCHER_BASE + 0x0009;
@@ -152,13 +151,12 @@ namespace wclAudio
 	const int WCL_E_BT_AUDIO_RECEIVER_BASE = WCL_E_BT_AUDIO_BASE + 0x0200;
 	/// <summary> The audio receiver is closed. </summary>
 	const int WCL_E_BT_AUDIO_RECEIVER_CLOSED = WCL_E_BT_AUDIO_RECEIVER_BASE + 0x0000;
-	/// <summary> The audio receiver is opened closed. </summary>
+	/// <summary> The audio receiver is already opened. </summary>
 	const int WCL_E_BT_AUDIO_RECEIVER_OPENED = WCL_E_BT_AUDIO_RECEIVER_BASE + 0x0001;
 	/// <summary> Unable to create Bluetooth Audio Receiver initialization
 	///   event. </summary>
 	const int WCL_E_BT_AUDIO_RECEIVER_CREATE_INIT_EVENT_FAILED = WCL_E_BT_AUDIO_RECEIVER_BASE + 0x0002;
-	/// <summary> Create Bluetooth Audio Receiver termination event
-	///   failed. </summary>
+	/// <summary> Failed to create the Bluetooth Audio Receiver termination event. </summary>
 	const int WCL_E_BT_AUDIO_RECEIVER_CREATE_TERM_EVENT_FAILED = WCL_E_BT_AUDIO_RECEIVER_BASE + 0x0003;
 	/// <summary> Unable to start Bluetooth Audio Receiver working
 	///   thread. </summary>
@@ -168,26 +166,28 @@ namespace wclAudio
 	const int WCL_E_BT_AUDIO_RECEIVER_CREATE_CONNECTION_FAILED = WCL_E_BT_AUDIO_RECEIVER_BASE + 0x0005;
 	/// <summary> Unable to add Audio Connect Listener event handler. </summary>
 	const int WCL_E_BT_AUDIO_RECEIVER_SET_EVENT_HANDLER_FAILED = WCL_E_BT_AUDIO_RECEIVER_BASE + 0x0006;
-	/// <summary> Enable incoming Bluetooth Audio connection failed. </summary>
+	/// <summary> Failed to enable the incoming Bluetooth Audio connection. </summary>
 	const int WCL_E_BT_AUDIO_RECEIVER_ENABLE_FAILED = WCL_E_BT_AUDIO_RECEIVER_BASE + 0x0007;
 	/// <summary> A Bluetooth audio device is already connected. </summary>
 	const int WCL_E_BT_AUDIO_RECEIVER_DEVICE_CONNECTED = WCL_E_BT_AUDIO_RECEIVER_BASE + 0x0008;
-	/// <summary> Start Bluetooth Audio connection failed. </summary>
+	/// <summary> Failed to start the Bluetooth Audio connection. </summary>
 	const int WCL_E_BT_AUDIO_RECEIVER_START_CONNECT_FAILED = WCL_E_BT_AUDIO_RECEIVER_BASE + 0x0009;
-	/// <summary> Start Bluetooth Audio connection timedout. </summary>
+	/// <summary> The Bluetooth Audio connection start timed out. </summary>
 	const int WCL_E_BT_AUDIO_RECEIVER_START_TIMEOUT = WCL_E_BT_AUDIO_RECEIVER_BASE + 0x000A;
-	/// <summary> Start Bluetooth Audio connection denied by system. </summary>
+	/// <summary> The Bluetooth Audio connection start was denied by the system. </summary>
 	const int WCL_E_BT_AUDIO_RECEIVER_START_DENIED = WCL_E_BT_AUDIO_RECEIVER_BASE + 0x000B;
-	/// <summary> Unknow error occured during starting Bluetooth Audio
+	/// <summary> An unknown error occurred while starting the Bluetooth Audio
 	///   connection. </summary>
 	const int WCL_E_BT_AUDIO_RECEIVER_START_UNKNOWN_FAILED = WCL_E_BT_AUDIO_RECEIVER_BASE + 0x000C;
+	/// <summary> Unable to get the Audio Receiver status. </summary>
+	const int WCL_E_BT_AUDIO_RECEIVER_GET_STATUS_FAILED = WCL_E_BT_AUDIO_RECEIVER_BASE + 0x000D;
 
 	/// <summary> The base exception class for all Audio exceptions. </summary>
 	/// <seealso cref="wclCommon::wclException" />
 	class wclEAudio : public wclException
 	{
 	public:
-		/// <summary> Creates new exception object. </summary>
+		/// <summary> Creates a new exception object. </summary>
 		/// <param name="msg"> The exception message. </param>
 		wclEAudio(const char* msg) : wclException(msg) { };
 	};

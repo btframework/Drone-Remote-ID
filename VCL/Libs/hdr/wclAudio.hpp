@@ -27,6 +27,7 @@ namespace Wclaudio
 {
 //-- forward type declarations -----------------------------------------------
 struct TwclAudioDevice;
+struct TwclAudioFormat;
 class DELPHICLASS TwclCustomAudio;
 class DELPHICLASS TwclCustomAudioEndpoint;
 class DELPHICLASS TwclAudioSwitcher;
@@ -69,6 +70,16 @@ typedef System::DynamicArray<TwclAudioDevice> TwclAudioDevices;
 typedef System::DynamicArray<float> TwclAudioPeakValues;
 
 enum DECLSPEC_DENUM TwclBluetoothAudioReceiverState : unsigned int { arClosed, arOpening, arListen, arConnecting, arConnected, arClosing };
+
+struct DECLSPEC_DRECORD TwclAudioFormat
+{
+public:
+	unsigned SampleRate;
+	System::Word Channels;
+	System::Word BitsPerSample;
+	bool IsFloat;
+};
+
 
 typedef void __fastcall (__closure *TwclAudioDefaultDeviceChangedEvent)(System::TObject* Sender, const System::UnicodeString Id, const TwclAudioDeviceDataFlow Flow, const TwclAudioDeviceRole Role);
 

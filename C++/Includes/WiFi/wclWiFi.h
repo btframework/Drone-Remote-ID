@@ -38,10 +38,10 @@ using namespace wclSync;
 namespace wclWiFi
 {
 	/// <summary> The base component class for all WCL WiFi Framework
-	///   components </summary>
-	/// <remarks> The class implements the basic operations such us initializing
+	///   components. </summary>
+	/// <remarks> The class implements the basic operations such as initializing
 	///   and finalizing underlying WLAN subsystem, manages privileges and
-	///   others common operations. </remarks>
+	///   other common operations. </remarks>
 	class CwclCustomWiFiComponent
 	{
 		DISABLE_COPY(CwclCustomWiFiComponent);
@@ -52,7 +52,7 @@ namespace wclWiFi
 	protected:
 		/// <summary> The function requests access to the WiFi features on Win 11
 		///   24H2 and above. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int RequestAccess();
@@ -63,7 +63,7 @@ namespace wclWiFi
 		///   <para> If the derived class does not need any extra finalization then
 		///   the method must return <see cref="wclCommon::WCL_E_SUCCESS" /> result
 		///   code. </para> </remarks>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		virtual int InternalClose() = 0;
@@ -73,7 +73,7 @@ namespace wclWiFi
 		///   <para> If the derived class does not need any extra initialization
 		///   then the method must return <see cref="wclCommon::WCL_E_SUCCESS" /> result
 		///   code. </para> </remarks>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		virtual int InternalOpen() = 0;
@@ -97,12 +97,12 @@ namespace wclWiFi
 		virtual ~CwclCustomWiFiComponent();
 		
 		/// <summary> Closes the component. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Close();
 		/// <summary> Opens the component. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> Before using any of the methods of the component an
@@ -121,10 +121,10 @@ namespace wclWiFi
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <remarks> The event fires only if the <c>Open</c> method returns
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. If the <c>Open</c> method failed then
-		///   the even will not fire. </remarks>
+		///   the event will not fire. </remarks>
 		wclNotifyEvent(AfterOpen);
 		
-		/// <summary> The even fires before the component will be closed. </summary>
+		/// <summary> The event fires before the component will be closed. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		wclNotifyEvent(BeforeClose);
 	};
@@ -139,7 +139,7 @@ namespace wclWiFi
 		DISABLE_COPY(CwclCustomWiFiMemoryComponent);
 
 	public:
-		/// <summary> Creates new object. </summary>
+		/// <summary> Creates a new object. </summary>
 		CwclCustomWiFiMemoryComponent();
 
 		/// <summary> The method frees memory. </summary>
@@ -162,7 +162,7 @@ namespace wclWiFi
 		asConnected
 	} wclWiFiAdHocNetworkState;
 
-	/// <summary> Defines a basic service set (BSS) network type.. </summary>
+	/// <summary> Defines a basic service set (BSS) network type. </summary>
 	typedef enum
 	{
 		/// <summary> Specifies an infrastructure BSS network. </summary>
@@ -512,7 +512,7 @@ namespace wclWiFi
 		/// <seealso cref="wclWiFiOneXAuthStatus" />
 		wclWiFiOneXAuthStatus Status;
 		/// <summary> If an error occurred during 802.1X authentication, this
-		///   member contains the reason for the error  This member is normally
+		///   member contains the reason for the error. This member is normally
 		///   <see cref="WCL_E_SUCCESS" /> when 802.1X authentication is successful
 		///   and no error occurs. </summary>
 		int Reason;
@@ -578,7 +578,7 @@ namespace wclWiFi
 		oxAuthModeUnspecified,
 		/// <summary> Unknown or unsupported authentication mode. </summary>
 		oxAuthModeInvalid
-	} wclWiFiOnexXAuthMode;
+	} wclWiFiOneXAuthMode;
 
 	/// <summary> The structure contains information on the 802.1X connection
 	///   profile currently used for 802.1X authentication. </summary>
@@ -590,8 +590,8 @@ namespace wclWiFi
 		wclWiFiOneXSupplicantMode SupplicantMode;
 		/// <summary> The authMode element in the 802.1X schema that specifies the
 		///   type of credentials used for 802.1X authentication. </summary>
-		/// <seealso cref="wclWiFiOnexXAuthMode" />
-		wclWiFiOnexXAuthMode AuthMode;
+		/// <seealso cref="wclWiFiOneXAuthMode" />
+		wclWiFiOneXAuthMode AuthMode;
 		/// <summary> The heldPeriod element in the 802.1X schema that specifies the
 		///   length of time, in seconds, in which a client will not re-attempt
 		///   authentication after a failed authentication attempt. </summary>
@@ -700,7 +700,7 @@ namespace wclWiFi
 	///   802.1X authentication. </summary>
 	typedef struct
 	{
-		/// <summary> Indicates if a status update is pending for 802.X
+		/// <summary> Indicates if a status update is pending for 802.1X
 		///   authentication. </summary>
 		bool UpdatePending;
 		/// <summary> The 802.1X authentication connection profile. </summary>
@@ -722,7 +722,7 @@ namespace wclWiFi
 		tstring UserName;
 		/// <summary> The domain used for 802.1X authentication. </summary>
 		tstring Domain;
-	} wclWiFiOnexXAuthParams;
+	} wclWiFiOneXAuthParams;
 
 	/// <summary> The structure contains type and vendor identification
 	///   information for an EAP method. </summary>
@@ -749,7 +749,7 @@ namespace wclWiFi
 		unsigned long AuthorId;
 	} wclWiFiEapMethodType;
 
-	/// <summary> structure contains 802.1X EAP error when an error occurs with
+	/// <summary> The structure contains 802.1X EAP error when an error occurs with
 	///   802.1X authentication. </summary>
 	typedef struct
 	{
@@ -801,8 +801,8 @@ namespace wclWiFi
 		///   authentication server. </summary>
 		bool BackendEngaged;
 		/// <summary> The 802.1X authentication parameters. </summary>
-		/// <seealso cref="wclWiFiOnexXAuthParams" />
-		wclWiFiOnexXAuthParams AuthParams;
+		/// <seealso cref="wclWiFiOneXAuthParams" />
+		wclWiFiOneXAuthParams AuthParams;
 		/// <summary> An EAP error value. </summary>
 		/// <seealso cref="wclWiFiOneXEapError" />
 		wclWiFiOneXEapError EapError;
@@ -811,8 +811,8 @@ namespace wclWiFi
 	/// <summary> The <c>OnAcmAdHocNetworkStateChange</c> event handler
 	///   prototype. </summary>
 	/// <param name="Sender"> The object initiates the event. </param>
-	/// <param name="IfaceId"> The interface's ID on which the event
-	///   is for. </param>
+	/// <param name="IfaceId"> The interface's ID for which the event
+	///   occurred. </param>
 	/// <param name="State"> The new ad-hoc network state. </param>
 	/// <seealso cref="wclWiFiAdHocNetworkState" />
 	#define wclWiFiAcmAdHocNetworkStateChangeEvent(_event_name_) \
@@ -821,19 +821,19 @@ namespace wclWiFi
 	/// <summary> The <c>OnAcmBssTypeChange</c> event handler
 	///   prototype. </summary>
 	/// <param name="Sender"> The object initiates the event. </param>
-	/// <param name="IfaceId"> The interface's ID on which the event
-	///   is for. </param>
+	/// <param name="IfaceId"> The interface's ID for which the event
+	///   occurred. </param>
 	/// <param name="BssType"> The new basic service set (BSS) type. </param>
 	/// <seealso cref="wclWiFiBssType" />
 	#define wclWiFiAcmBssTypeChangeEvent(_event_name_) \
 		__event void _event_name_(void* Sender, const GUID& IfaceId,  \
 			const wclWiFiBssType BssType)
 	/// <summary> The event handler prototype for ACM connection related
-	///   events </summary>
+	///   events. </summary>
 	/// <param name="Sender"> The object initiates the event. </param>
-	/// <param name="IfaceId"> The interface's ID on which the event
-	///   is for. </param>
-	/// <param name="Data"> Contains information about connection related
+	/// <param name="IfaceId"> The interface's ID for which the event
+	///   occurred. </param>
+	/// <param name="Data"> Contains information about a connection-related
 	///   event. </param>
 	/// <seealso cref="wclWiFiAcmConnectionEventData" />
 	#define wclWiFiAcmConnectionEvent(_event_name_) \
@@ -842,8 +842,8 @@ namespace wclWiFi
 	/// <summary> The <c>OnAcmPowerSettingChange</c> event handler
 	///   prototype. </summary>
 	/// <param name="Sender"> The object initiates the event. </param>
-	/// <param name="IfaceId"> The interface's ID on which the event
-	///   is for. </param>
+	/// <param name="IfaceId"> The interface's ID for which the event
+	///   occurred. </param>
 	/// <param name="Setting"> The new power setting of an interface. </param>
 	/// <seealso cref="wclWiFiPowerSetting" />
 	#define wclWiFiAcmPowerSettingChangeEvent(_event_name_) \
@@ -852,8 +852,8 @@ namespace wclWiFi
 	/// <summary> The <c>OnAcmProfileNameChange</c> event handler
 	///   prototype. </summary>
 	/// <param name="Sender"> The object initiates the event. </param>
-	/// <param name="IfaceId"> The interface's ID on which the event
-	///   is for. </param>
+	/// <param name="IfaceId"> The interface's ID for which the event
+	///   occurred. </param>
 	/// <param name="OldName"> The old profile name. </param>
 	/// <param name="NewName"> The new profile name. </param>
 	#define wclWiFiAcmProfileNameChangeEvent(_event_name_) \
@@ -861,8 +861,8 @@ namespace wclWiFi
 		const tstring& OldName, const tstring& NewName)
 	/// <summary> The <c>OnAcmScanFail</c> event handler prototype. </summary>
 	/// <param name="Sender"> The object initiates the event. </param>
-	/// <param name="IfaceId"> The interface's ID on which the event
-	///   is for. </param>
+	/// <param name="IfaceId"> The interface's ID for which the event
+	///   occurred. </param>
 	/// <param name="Reason"> The reason the WLAN operation failed. </param>
 	#define wclWiFiAcmScanFailEvent(_event_name_) \
 		__event void _event_name_(void* Sender, const GUID& IfaceId, \
@@ -870,8 +870,8 @@ namespace wclWiFi
 	/// <summary> The <c>OnAcmScreenPowerChange</c> event handler
 	///   prototype. </summary>
 	/// <param name="Sender"> The object initiates the event. </param>
-	/// <param name="IfaceId"> The interface's ID on which the event
-	///   is for. </param>
+	/// <param name="IfaceId"> The interface's ID for which the event
+	///   occurred. </param>
 	/// <param name="SwitchedOn"> The value of the screen power change. When this
 	///   value is <c>True</c>, the screen changed to on. When this value is
 	///   <c>False</c>, the screen changed to off. </param>
@@ -882,8 +882,8 @@ namespace wclWiFi
 	/// <summary> The <c>OnHostednetworkPeerStateChange</c> event handler
 	///   prototype. </summary>
 	/// <param name="Sender"> The object initiates the event. </param>
-	/// <param name="IfaceId"> The interface's ID on which the event
-	///   is for. </param>
+	/// <param name="IfaceId"> The interface's ID for which the event
+	///   occurred. </param>
 	/// <param name="OldState"> The previous network state for a data peer on
 	///   the wireless Hosted Network. </param>
 	/// <param name="NewState"> The current network state for a data peer on the
@@ -898,8 +898,8 @@ namespace wclWiFi
 	/// <summary> The <c>OnHostedNetworkRadioStateChange</c> event handler
 	///   prototype. </summary>
 	/// <param name="Sender"> The object initiates the event. </param>
-	/// <param name="IfaceId"> The interface's ID on which the event
-	///   is for. </param>
+	/// <param name="IfaceId"> The interface's ID for which the event
+	///   occurred. </param>
 	/// <param name="SoftwareState"> The software radio state of the wireless
 	///   Hosted Network. </param>
 	/// <param name="HardwareState"> The hardware radio state of the wireless
@@ -911,8 +911,8 @@ namespace wclWiFi
 	/// <summary> The <c>OnHostedNetworkStateChange</c> event handler
 	///   prototype. </summary>
 	/// <param name="Sender"> The object initiates the event. </param>
-	/// <param name="IfaceId"> The interface's ID on which the event
-	///   is for. </param>
+	/// <param name="IfaceId"> The interface's ID for which the event
+	///   occurred. </param>
 	/// <param name="OldState"> The previous network state on the wireless
 	///   Hosted Network. </param>
 	/// <param name="NewState"> The current network state on the wireless
@@ -927,19 +927,19 @@ namespace wclWiFi
 	/// <summary> The <c>OnMsmAdapterOperationModeChange</c> event handler
 	///   prototype. </summary>
 	/// <param name="Sender"> The object initiates the event. </param>
-	/// <param name="IfaceId"> The interface's ID on which the event
-	///   is for. </param>
+	/// <param name="IfaceId"> The interface's ID for which the event
+	///   occurred. </param>
 	/// <param name="Mode"> The new operation mode. </param>
 	/// <seealso cref="wclWiFiOperationMode" />
 	#define wclWiFiMsmAdapterOperationModeChangeEvent(_event_name_) \
 		__event void _event_name_(void* Sender, const GUID& IfaceId, \
 		const wclWiFiOperationMode Mode)
 	/// <summary> The event handler prototype for MSM connection related
-	///   events </summary>
+	///   events. </summary>
 	/// <param name="Sender"> The object initiates the event. </param>
-	/// <param name="IfaceId"> The interface's ID on which the event
-	///   is for. </param>
-	/// <param name="Data"> Contains information about connection related
+	/// <param name="IfaceId"> The interface's ID for which the event
+	///   occurred. </param>
+	/// <param name="Data"> Contains information about a connection-related
 	///   event. </param>
 	/// <seealso cref="wclWiFiMsmConnectionEventData" />
 	#define wclWiFiMsmConnectionEvent(_event_name_) \
@@ -948,8 +948,8 @@ namespace wclWiFi
 	/// <summary> The <c>OnMsmRadioStateChange</c> event handler
 	///   prototype. </summary>
 	/// <param name="Sender"> The object initiates the event. </param>
-	/// <param name="IfaceId"> The interface's ID on which the event
-	///   is for. </param>
+	/// <param name="IfaceId"> The interface's ID for which the event
+	///   occurred. </param>
 	/// <param name="State"> The new radio state. </param>
 	/// <seealso cref="wclWiFiPhyRadioState" />
 	#define wclWiFiMsmRadioStateChangeEvent(_event_name_) \
@@ -958,8 +958,8 @@ namespace wclWiFi
 	/// <summary> The <c>OnMsmSignalQualityChange</c> event handler
 	///   prototype. </summary>
 	/// <param name="Sender"> The object initiates the event. </param>
-	/// <param name="IfaceId"> The interface's ID on which the event
-	///   is for. </param>
+	/// <param name="IfaceId"> The interface's ID for which the event
+	///   occurred. </param>
 	/// <param name="Quality"> The new signal quality. </param>
 	#define wclWiFiMsmSignalQualityChangeEvent(_event_name_) \
 		__event void _event_name_(void* Sender, const GUID& IfaceId, \
@@ -968,8 +968,8 @@ namespace wclWiFi
 	/// <summary> The <c>OnOneXAuthRestarted</c> event handler
 	///   prototype. </summary>
 	/// <param name="Sender"> The object initiates the event. </param>
-	/// <param name="IfaceId"> The interface's ID on which the event
-	///   is for. </param>
+	/// <param name="IfaceId"> The interface's ID for which the event
+	///   occurred. </param>
 	/// <param name="Reason"> The reason that 802.1X authentication was
 	///   restarted. </param>
 	#define wclWiFiOneXAuthRestartedEvent(_event_name_) \
@@ -977,8 +977,8 @@ namespace wclWiFi
 		const int Reason)
 	/// <summary> The <c>OnOneXAuthUpdate</c> event handler prototype. </summary>
 	/// <param name="Sender"> The object initiates the event. </param>
-	/// <param name="IfaceId"> The interface's ID on which the event
-	///   is for. </param>
+	/// <param name="IfaceId"> The interface's ID for which the event
+	///   occurred. </param>
 	/// <param name="State"> Contains information on a status change to 802.1X
 	///   authentication. </param>
 	/// <seealso cref="wclWiFiOneXStatusUpdate" />
@@ -997,10 +997,10 @@ namespace wclWiFi
 		const wclWiFiIpSettings& Old, const wclWiFiIpSettings& New)
 
 	/// <summary> The very basic WiFi event handler prototype. This
-	///   type used in lot of events of the WiFi components. </summary>
+	///   type is used in a lot of events of the WiFi components. </summary>
 	/// <param name="Sender"> The object initiates the event. </param>
-	/// <param name="IfaceId"> The interface's ID on which the event
-	///   is for. </param>
+	/// <param name="IfaceId"> The interface's ID for which the event
+	///   occurred. </param>
 	#define wclWiFiEvent(_event_name_) \
 		__event void _event_name_(void* Sender, const GUID& IfaceId)
 
@@ -1024,12 +1024,12 @@ namespace wclWiFi
 		/* Internal methods. */
 
 		/// <summary> Executes additional finalization procedures. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		virtual int InternalClose() override;
 		/// <summary> Executes additional initialization procedures. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		virtual int InternalOpen() override;
@@ -1038,39 +1038,39 @@ namespace wclWiFi
 		
 		/// <summary> Fires the <c>OnAcmAdHocNetworkStateChange</c>
 		///   event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="State"> The new ad-hoc network state. </param>
 		/// <seealso cref="wclWiFiAdHocNetworkState" />
 		virtual void DoAcmAdHocNetworkStateChange(const GUID& IfaceId, 
 			const wclWiFiAdHocNetworkState State);
 		/// <summary> Fires the <c>OnAcmAutoconfDisabled</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		virtual void DoAcmAutoconfDisabled(const GUID& IfaceId);
 		/// <summary> Fires the <c>OnAcmAutoconfEnabled</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		virtual void DoAcmAutoconfEnabled(const GUID& IfaceId);
 		/// <summary> Fires the <c>OnAcmBackgroundScanDisabled</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		virtual void DoAcmBackgroundScanDisabled(const GUID& IfaceId);
 		/// <summary> Fires the <c>OnAcmBackgroundScanEnabled</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		virtual void DoAcmBackgroundScanEnabled(const GUID& IfaceId);
 		/// <summary> Fires the <c>OnAcmBssTypeChange</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="BssType"> The new basic service set (BSS) type. </param>
 		/// <seealso cref="wclWiFiBssType" />
 		virtual void DoAcmBssTypeChange(const GUID& IfaceId, 
 			const wclWiFiBssType BssType);
 		/// <summary> Fires the <c>OnAcmConnectionAttemptFail</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
-		/// <param name="Data"> Contains information about connection related
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
+		/// <param name="Data"> Contains information about a connection-related
 		///   event. </param>
 		/// <remarks> A connection consists of one or more connection attempts. An
 		///   application may receive zero or more <c>OnAcmConnectionAttemptFail</c>
@@ -1080,9 +1080,9 @@ namespace wclWiFi
 		virtual void DoAcmConnectionAttemptFail(const GUID& IfaceId, 
 			const wclWiFiAcmConnectionEventData& Data);
 		/// <summary> Fires the <c>OnAcmConnectionComplete</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
-		/// <param name="Data"> Contains information about connection related
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
+		/// <param name="Data"> Contains information about a connection-related
 		///   event. </param>
 		/// <remarks> The connection succeeded if the <c>Reason</c> field of the
 		///   <c>Data</c> parameter is <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise,
@@ -1091,99 +1091,99 @@ namespace wclWiFi
 		virtual void DoAcmConnectionComplete(const GUID& IfaceId, 
 			const wclWiFiAcmConnectionEventData& Data);
 		/// <summary> Fires the <c>OnAcmConnectionStart</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
-		/// <param name="Data"> Contains information about connection related
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
+		/// <param name="Data"> Contains information about a connection-related
 		///   event. </param>
 		/// <seealso cref="wclWiFiAcmConnectionEventData" />
 		virtual void DoAcmConnectionStart(const GUID& IfaceId, 
 			const wclWiFiAcmConnectionEventData& Data);
 		/// <summary> Fires the <c>OnAcmDisconnected</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
-		/// <param name="Data"> Contains information about connection related
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
+		/// <param name="Data"> Contains information about a connection-related
 		///   event. </param>
 		/// <seealso cref="wclWiFiAcmConnectionEventData" />
 		virtual void DoAcmDisconnected(const GUID& IfaceId, 
 			const wclWiFiAcmConnectionEventData& Data);
 		/// <summary> Fires the <c>OnAcmDisconnecting</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
-		/// <param name="Data"> Contains information about connection related
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
+		/// <param name="Data"> Contains information about a connection-related
 		///   event. </param>
 		/// <seealso cref="wclWiFiAcmConnectionEventData" />
 		virtual void DoAcmDisconnecting(const GUID& IfaceId, 
 			const wclWiFiAcmConnectionEventData& Data);
 		/// <summary> Fires the <c>OnAcmFilterListChange</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		virtual void DoAcmFilterListChange(const GUID& IfaceId);
 		/// <summary> Fires the <c>OnAcmInterfaceArrival</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		virtual void DoAcmInterfaceArrival(const GUID& IfaceId);
 		/// <summary> Fires the <c>OnAcmInterfaceRemoval</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		virtual void DoAcmInterfaceRemoval(const GUID& IfaceId);
 		/// <summary> Fires the <c>OnAcmNetworkAvailable</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		virtual void DoAcmNetworkAvailable(const GUID& IfaceId);
 		/// <summary> Fires the <c>OnAcmNetworkNotAvailable</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		virtual void DoAcmNetworkNotAvailable(const GUID& IfaceId);
 		/// <summary> Fires the <c>OnAcmOperationalStateChange</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		virtual void DoAcmOperationalStateChange(const GUID& IfaceId);
 		/// <summary> Fires the <c>OnAcmPowerSettingChange</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="Setting"> The new power setting of an interface. </param>
 		/// <seealso cref="wclWiFiPowerSetting" />
 		virtual void DoAcmPowerSettingChange(const GUID& IfaceId, 
 			const wclWiFiPowerSetting Setting);
 		/// <summary> Fires the <c>OnAcmProfileBlocked</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		virtual void DoAcmProfileBlocked(const GUID& IfaceId);
 		/// <summary> Fires the <c>OnAcmProfileChange</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		virtual void DoAcmProfileChange(const GUID& IfaceId);
-		/// <summary> Fires then <c>OnAcmProfileNameChange</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <summary> Fires the <c>OnAcmProfileNameChange</c> event. </summary>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="OldName"> The old profile name. </param>
 		/// <param name="NewName"> The new profile name. </param>
 		virtual void DoAcmProfileNameChange(const GUID& IfaceId, 
 			const tstring& OldName, const tstring& NewName);
 		/// <summary> Fires the <c>OnAcmProfilesExhausted</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		virtual void DoAcmProfilesExhausted(const GUID& IfaceId);
 		/// <summary> Fires the <c>OnAcmProfileUnblocked</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		virtual void DoAcmProfileUnblocked(const GUID& IfaceId);
 		/// <summary> Fires the <c>OnAcmScanComplete</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		virtual void DoAcmScanComplete(const GUID& IfaceId);
 		/// <summary> Fires the <c>OnAcmScanFail</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="Reason"> The reason the WLAN operation failed. </param>
 		virtual void DoAcmScanFail(const GUID& IfaceId, const int Reason);
 		/// <summary> Fires the <c>OnAcmScanListRefresh</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		virtual void DoAcmScanListRefresh(const GUID& IfaceId);
 		/// <summary> Fires the <c>OnAcmScreenPowerChange</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="SwitchedOn"> The value of the screen power change. When
 		///   this value is <c>True</c>, the screen changed to on. When this value
 		///   is <c>False</c>, the screen changed to off. </param>
@@ -1194,8 +1194,8 @@ namespace wclWiFi
 
 		/// <summary> Fires the <c>OnHostednetworkPeerStateChange</c>
 		///   event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="OldState"> The previous network state for a data peer on
 		///   the wireless Hosted Network. </param>
 		/// <param name="NewState"> The current network state for a data peer on the
@@ -1209,8 +1209,8 @@ namespace wclWiFi
 			const int Reason);
 		/// <summary> Fires the <c>OnHostedNetworkRadioStateChange</c>
 		///   event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="SoftwareState"> The software radio state of the wireless
 		///   Hosted Network. </param>
 		/// <param name="HardwareState"> The hardware radio state of the wireless
@@ -1219,8 +1219,8 @@ namespace wclWiFi
 		virtual void DoHostedNetworkRadioStateChange(const GUID& IfaceId, 
 			const wclWiFiRadioState SoftwareState, const wclWiFiRadioState HardwareState);
 		/// <summary> Fires the <c>OnHostedNetworkStateChange</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="OldState"> The previous network state on the wireless
 		///   Hosted Network. </param>
 		/// <param name="NewState"> The current network state on the wireless
@@ -1235,108 +1235,108 @@ namespace wclWiFi
 
 		/// <summary> Fires the <c>OnMsmAdapterOperationModeChange</c>
 		///   event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="Mode"> The new operation mode. </param>
 		/// <seealso cref="wclWiFiOperationMode" />
 		virtual void DoMsmAdapterOperationModeChange(const GUID& IfaceId, 
 			const wclWiFiOperationMode Mode);
 		
 		/// <summary> Fires the <c>OnMsmAdapterRemoval</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="Data"> The connection-related information. </param>
 		/// <seealso cref="wclWiFiMsmConnectionEventData" />
 		virtual void DoMsmAdapterRemoval(const GUID& IfaceId, 
 			const wclWiFiMsmConnectionEventData& Data);
 		/// <summary> Fires the <c>OnMsmAssociated</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="Data"> The connection-related information. </param>
 		/// <seealso cref="wclWiFiMsmConnectionEventData" />
 		virtual void DoMsmAssociated(const GUID& IfaceId, 
 			const wclWiFiMsmConnectionEventData& Data);
 		/// <summary> Fires the <c>OnMsmAssociating</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="Data"> The connection-related information. </param>
 		/// <seealso cref="wclWiFiMsmConnectionEventData" />
 		virtual void DoMsmAssociating(const GUID& IfaceId, 
 			const wclWiFiMsmConnectionEventData& Data);
-		/// <summary> Fires the "OnMsmAuthenticating" event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <summary> Fires the <c>OnMsmAuthenticating</c> event. </summary>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="Data"> The connection-related information. Refer to
 		///   <see cref="wclWiFiMsmConnectionEventData" />. </param>
 		virtual void DoMsmAuthenticating(const GUID& IfaceId, 
 			const wclWiFiMsmConnectionEventData& Data);
 		/// <summary> Fires the <c>OnMsmConnected</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="Data"> The connection-related information. </param>
 		/// <seealso cref="wclWiFiMsmConnectionEventData" />
 		virtual void DoMsmConnected(const GUID& IfaceId, 
 			const wclWiFiMsmConnectionEventData& Data);
 		/// <summary> Fires the <c>OnMsmDisassociating</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="Data"> The connection-related information. </param>
 		/// <seealso cref="wclWiFiMsmConnectionEventData" />
 		virtual void DoMsmDisassociating(const GUID& IfaceId, 
 			const wclWiFiMsmConnectionEventData& Data);
 		/// <summary> Fires the <c>OnMsmDisconnected</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="Data"> The connection-related information. </param>
 		/// <seealso cref="wclWiFiMsmConnectionEventData" />
 		virtual void DoMsmDisconnected(const GUID& IfaceId, 
 			const wclWiFiMsmConnectionEventData& Data);
 		/// <summary> Fires the <c>OnMsmLinkDegraded</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		virtual void DoMsmLinkDegraded(const GUID& IfaceId);
 		/// <summary> Fires the <c>OnMsmLinkImproved</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		virtual void DoMsmLinkImproved(const GUID& IfaceId);
 		/// <summary> Fires the <c>OnMsmPeerJoin</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="Data"> The connection-related information. </param>
 		/// <seealso cref="wclWiFiMsmConnectionEventData" />
 		virtual void DoMsmPeerJoin(const GUID& IfaceId, 
 			const wclWiFiMsmConnectionEventData& Data);
 		/// <summary> Fires the <c>OnMsmPeerLeave</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="Data"> The connection-related information. </param>
 		/// <seealso cref="wclWiFiMsmConnectionEventData" />
 		virtual void DoMsmPeerLeave(const GUID& IfaceId, 
 			const wclWiFiMsmConnectionEventData& Data);
 		/// <summary> Fires the <c>OnMsmRadioStateChange</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="State"> The new radio state. </param>
 		/// <seealso cref="wclWiFiPhyRadioState" />
 		virtual void DoMsmRadioStateChange(const GUID& IfaceId, 
 			const wclWiFiPhyRadioState& State);
 		/// <summary> Fires the <c>OnMsmRoamingEnd</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="Data"> The connection-related information. </param>
 		/// <seealso cref="wclWiFiMsmConnectionEventData" />
 		virtual void DoMsmRoamingEnd(const GUID& IfaceId, 
 			const wclWiFiMsmConnectionEventData& Data);
 		/// <summary> Fires the <c>OnMsmRoamingStart</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="Data"> The connection-related information. </param>
 		/// <seealso cref="wclWiFiMsmConnectionEventData" />
 		virtual void DoMsmRoamingStart(const GUID& IfaceId, 
 			const wclWiFiMsmConnectionEventData& Data);
-		/// <summary> Fires when <c>OnMsmSignalQualityChange</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <summary> Fires the <c>OnMsmSignalQualityChange</c> event. </summary>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="Quality"> The new signal quality. </param>
 		virtual void DoMsmSignalQualityChange(const GUID& IfaceId, 
 			const unsigned long Quality);
@@ -1344,14 +1344,14 @@ namespace wclWiFi
 		/* OneX events dispatchers. */
 
 		/// <summary> Fires the <c>OnOneXAuthRestarted</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="Reason"> The reason that 802.1X authentication was
 		///   restarted. </param>
 		virtual void DoOneXAuthRestarted(const GUID& IfaceId, const int Reason);
 		/// <summary> Fires the <c>OnOneXAuthUpdate</c> event. </summary>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="State"> Contains information on a status change to 802.1X
 		///   authentication. </param>
 		/// <seealso cref="wclWiFiOneXStatusUpdate" />
@@ -1396,40 +1396,40 @@ namespace wclWiFi
 		/// <summary> The event fires when a state change has occurred for an
 		///   ad-hoc network. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="State"> The new ad-hoc network state. </param>
 		/// <seealso cref="wclWiFiAdHocNetworkState" />
 		wclWiFiAcmAdHocNetworkStateChangeEvent(OnAcmAdHocNetworkStateChange);
 		/// <summary> The event fires when auto configuration is disabled on the
 		///   auto configuration module (ACM). </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		wclWiFiEvent(OnAcmAutoconfDisabled);
 		/// <summary> The event fires when auto configuration is enabled on the
 		///   auto configuration module (ACM). </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		wclWiFiEvent(OnAcmAutoconfEnabled);
 		/// <summary> The event fires when background scans are disabled on the
 		///   auto configuration module (ACM). </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		wclWiFiEvent(OnAcmBackgroundScanDisabled);
 		/// <summary> The event fires when background scans are enabled on the
 		///   auto configuration module (ACM). </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		wclWiFiEvent(OnAcmBackgroundScanEnabled);
 		/// <summary> The event fires when the BSS type for an interface
 		///   has changed. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="BssType"> The new basic service set (BSS) type. </param>
 		/// <seealso cref="wclWiFiBssType" />
 		wclWiFiAcmBssTypeChangeEvent(OnAcmBssTypeChange);
@@ -1440,9 +1440,9 @@ namespace wclWiFi
 		///   events between receiving the <c>OnAcmConnectionStart</c> event and the
 		///   <c>OnAcmConnectionComplete</c> event. </remarks>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
-		/// <param name="Data"> Contains information about connection related
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
+		/// <param name="Data"> Contains information about a connection-related
 		///   event. </param>
 		/// <seealso cref="wclWiFiAcmConnectionEventData" />
 		wclWiFiAcmConnectionEvent(OnAcmConnectionAttemptFail);
@@ -1451,141 +1451,141 @@ namespace wclWiFi
 		///   <c>Data</c> parameter is <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise,
 		///   the connection has failed. </remarks>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
-		/// <param name="Data"> Contains information about connection related
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
+		/// <param name="Data"> Contains information about a connection-related
 		///   event. </param>
 		/// <seealso cref="wclWiFiAcmConnectionEventData" />
 		wclWiFiAcmConnectionEvent(OnAcmConnectionComplete);
 		/// <summary> The event fires when a connection has started to a network
 		///   in range. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
-		/// <param name="Data"> Contains information about connection related
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
+		/// <param name="Data"> Contains information about a connection-related
 		///   event. </param>
 		/// <seealso cref="wclWiFiAcmConnectionEventData" />
 		wclWiFiAcmConnectionEvent(OnAcmConnectionStart);
 		/// <summary> The event fires when the wireless service has disconnected
 		///   from a connectable network. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
-		/// <param name="Data"> Contains information about connection related
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
+		/// <param name="Data"> Contains information about a connection-related
 		///   event. </param>
 		/// <seealso cref="wclWiFiAcmConnectionEventData" />
 		wclWiFiAcmConnectionEvent(OnAcmDisconnected);
 		/// <summary> The event fires when the wireless service is disconnecting
 		///   from a connectable network. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
-		/// <param name="Data"> Contains information about connection related
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
+		/// <param name="Data"> Contains information about a connection-related
 		///   event. </param>
 		/// <seealso cref="wclWiFiAcmConnectionEventData" />
 		wclWiFiAcmConnectionEvent(OnAcmDisconnecting);
 		/// <summary> The event fires when a change in the filter list has occurred,
-		///   either through group policy or a call to the WiFI
+		///   either through group policy or a call to the Wi-Fi
 		///   functions. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		wclWiFiEvent(OnAcmFilterListChange);
-		/// <summary> The event fires when a wireless LAN interface is been added
+		/// <summary> The event fires when a wireless LAN interface has been added
 		///   to or enabled on the local computer. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		wclWiFiEvent(OnAcmInterfaceArrival);
 		/// <summary> The event fires when a wireless LAN interface has been
 		///   removed or disabled on the local computer. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		wclWiFiEvent(OnAcmInterfaceRemoval);
 		/// <summary> The event fires when the wireless service found a connectable
 		///   network after a scan, the interface was in the disconnected state,
 		///   and there is no compatible auto-connect profile that the wireless
 		///   service can use to connect. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		wclWiFiEvent(OnAcmNetworkAvailable);
 		/// <summary> The event fires when the wireless service cannot find any
 		///   connectable network after a scan. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		wclWiFiEvent(OnAcmNetworkNotAvailable);
 		/// <summary> The event fires when the operational state has
 		///   changed. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		wclWiFiEvent(OnAcmOperationalStateChange);
 		/// <summary> The event fires when the power setting for an interface
 		///   has changed. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="Setting"> The new power setting of an interface. </param>
 		/// <seealso cref="wclWiFiPowerSetting" />
 		wclWiFiAcmPowerSettingChangeEvent(OnAcmPowerSettingChange);
 		/// <summary> The event fires when a profile has been blocked. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		wclWiFiEvent(OnAcmProfileBlocked);
 		/// <summary> The event fires when a change in a profile or the profile
 		///   list has occurred, either through group policy or by calls to Native
 		///   Wi-Fi functions. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		wclWiFiEvent(OnAcmProfileChange);
 		/// <summary> The event fires when a profile name has changed, either
 		///   through group policy or by calls to Native Wi-Fi
 		///   functions. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="OldName"> The old profile name. </param>
 		/// <param name="NewName"> The new profile name. </param>
 		wclWiFiAcmProfileNameChangeEvent(OnAcmProfileNameChange);
 		/// <summary> The event fires when all profiles were exhausted in an
 		///   attempt to auto connect. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		wclWiFiEvent(OnAcmProfilesExhausted);
 		/// <summary> The event fires when a profile has been unblocked. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		wclWiFiEvent(OnAcmProfileUnblocked);
 		/// <summary> The event fires when a scan for networks has
 		///   completed. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		wclWiFiEvent(OnAcmScanComplete);
 		/// <summary> The event fires when a scan for connectable networks
 		///   failed. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="Reason"> The reason the WLAN operation failed. </param>
 		wclWiFiAcmScanFailEvent(OnAcmScanFail);
 		/// <summary> The event fires when a scan list has been
 		///   refreshed. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		wclWiFiEvent(OnAcmScanListRefresh);
 		/// <summary> The event fires when the screen power has changed. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="SwitchedOn"> The value of the screen power change. When this
 		///   value is <c>True</c>, the screen changed to on. When this value is
 		///   <c>False</c>, the screen changed to off. </param>
@@ -1596,8 +1596,8 @@ namespace wclWiFi
 		/// <summary> The event fires when the wireless Hosted Network peer state
 		///   has changed. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="OldState"> The previous network state for a data peer on
 		///   the wireless Hosted Network. </param>
 		/// <param name="NewState"> The current network state for a data peer on the
@@ -1609,8 +1609,8 @@ namespace wclWiFi
 		/// <summary> The event fires when the wireless Hosted Network radio state
 		///   has changed. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="SoftwareState"> The software radio state of the wireless
 		///   Hosted Network. </param>
 		/// <param name="HardwareState"> The hardware radio state of the wireless
@@ -1620,8 +1620,8 @@ namespace wclWiFi
 		/// <summary> The event fires when the wireless Hosted Network state has
 		///   changed. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="OldState"> The previous network state on the wireless
 		///   Hosted Network. </param>
 		/// <param name="NewState"> The current network state on the wireless
@@ -1635,44 +1635,44 @@ namespace wclWiFi
 		/// <summary> The event fires when the operation mode of the wireless
 		///   device has changed. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="Mode"> The new operation mode. </param>
 		/// <seealso cref="wclWiFiOperationMode" />
 		wclWiFiMsmAdapterOperationModeChangeEvent(OnMsmAdapterOperationModeChange);
 		/// <summary> The event fires when a wireless adapter has been removed from
 		///   the local computer. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
-		/// <param name="Data"> Contains information about connection related
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
+		/// <param name="Data"> Contains information about a connection-related
 		///   event. </param>
 		/// <seealso cref="wclWiFiMsmConnectionEventData" />
 		wclWiFiMsmConnectionEvent(OnMsmAdapterRemoval);
 		/// <summary> The event fires when the wireless device has associated
 		///   with an access point or a peer station. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
-		/// <param name="Data"> Contains information about connection related
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
+		/// <param name="Data"> Contains information about a connection-related
 		///   event. </param>
 		/// <seealso cref="wclWiFiMsmConnectionEventData" />
 		wclWiFiMsmConnectionEvent(OnMsmAssociated);
 		/// <summary> The event fires when a wireless device is in the process of
 		///   associating with an access point or a peer station. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
-		/// <param name="Data"> Contains information about connection related
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
+		/// <param name="Data"> Contains information about a connection-related
 		///   event. </param>
 		/// <seealso cref="wclWiFiMsmConnectionEventData" />
 		wclWiFiMsmConnectionEvent(OnMsmAssociating);
 		/// <summary> The event fires when the wireless device is in the process
 		///   of authenticating. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
-		/// <param name="Data"> Contains information about connection related
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
+		/// <param name="Data"> Contains information about a connection-related
 		///   event. </param>
 		/// <seealso cref="wclWiFiMsmConnectionEventData" />
 		wclWiFiMsmConnectionEvent(OnMsmAuthenticating);
@@ -1680,55 +1680,55 @@ namespace wclWiFi
 		///   an access point or a peer station, keys have been exchanged, and
 		///   the wireless device is available to send data. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
-		/// <param name="Data"> Contains information about connection related
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
+		/// <param name="Data"> Contains information about a connection-related
 		///   event. </param>
 		/// <seealso cref="wclWiFiMsmConnectionEventData" />
 		wclWiFiMsmConnectionEvent(OnMsmConnected);
 		/// <summary> The event fires when a wireless device is in the process of
 		///   disassociating from an access point or a peer station. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
-		/// <param name="Data"> Contains information about connection related
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
+		/// <param name="Data"> Contains information about a connection-related
 		///   event. </param>
 		/// <seealso cref="wclWiFiMsmConnectionEventData" />
 		wclWiFiMsmConnectionEvent(OnMsmDisassociating);
 		/// <summary> The event fires when the wireless device is not associated
 		///   with an access point or a peer station. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
-		/// <param name="Data"> Contains information about connection related
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
+		/// <param name="Data"> Contains information about a connection-related
 		///   event. </param>
 		/// <seealso cref="wclWiFiMsmConnectionEventData" />
 		wclWiFiMsmConnectionEvent(OnMsmDisconnected);
 		/// <summary> The event fires when the link was degraded. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		wclWiFiEvent(OnMsmLinkDegraded);
 		/// <summary> The event fires when the link was improved. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		wclWiFiEvent(OnMsmLinkImproved);
 		/// <summary> The event fires when a peer has joined an ad-hoc
 		///   network. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
-		/// <param name="Data"> Contains information about connection related
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
+		/// <param name="Data"> Contains information about a connection-related
 		///   event. </param>
 		/// <seealso cref="wclWiFiMsmConnectionEventData" />
 		wclWiFiMsmConnectionEvent(OnMsmPeerJoin);
 		/// <summary> The event fires when a peer has left an ad-hoc
 		///   network. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
-		/// <param name="Data"> Contains information about connection related
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
+		/// <param name="Data"> Contains information about a connection-related
 		///   event. </param>
 		/// <seealso cref="wclWiFiMsmConnectionEventData" />
 		wclWiFiMsmConnectionEvent(OnMsmPeerLeave);
@@ -1737,8 +1737,8 @@ namespace wclWiFi
 		///   radio for an adapter is switched off when the radio state
 		///   of every PHY is off. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="State"> The new radio state. </param>
 		/// <seealso cref="wclWiFiPhyRadioState" />
 		wclWiFiMsmRadioStateChangeEvent(OnMsmRadioStateChange);
@@ -1746,9 +1746,9 @@ namespace wclWiFi
 		///   an access point and has completed roaming to another access
 		///   point. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
-		/// <param name="Data"> Contains information about connection related
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
+		/// <param name="Data"> Contains information about a connection-related
 		///   event. </param>
 		/// <seealso cref="wclWiFiMsmConnectionEventData" />
 		wclWiFiMsmConnectionEvent(OnMsmRoamingEnd);
@@ -1756,17 +1756,17 @@ namespace wclWiFi
 		///   access point and has initiated roaming to another access
 		///   point. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
-		/// <param name="Data"> Contains information about connection related
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
+		/// <param name="Data"> Contains information about a connection-related
 		///   event. </param>
 		/// <seealso cref="wclWiFiMsmConnectionEventData" />
 		wclWiFiMsmConnectionEvent(OnMsmRoamingStart);
-		/// <summary> The event fires when a signal quality change for the
-		///   currently associated access point or peer station. </summary>
+		/// <summary> The event fires when the signal quality of the
+		///   currently associated access point or peer station changes. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="Quality"> The new signal quality. </param>
 		wclWiFiMsmSignalQualityChangeEvent(OnMsmSignalQualityChange);
 
@@ -1775,16 +1775,16 @@ namespace wclWiFi
 		/// <summary> The event fires when the 802.1X authentication process
 		///   was restarted. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="Reason"> The reason that 802.1X authentication was
 		///   restarted. </param>
 		wclWiFiOneXAuthRestartedEvent(OnOneXAuthRestarted);
 		/// <summary> The event fires when the 802.1X authentication status has
 		///   been updated. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="IfaceId"> The interface's ID on which the event
-		///   is for. </param>
+		/// <param name="IfaceId"> The interface's ID for which the event
+		///   occurred. </param>
 		/// <param name="State"> Contains information on a status change to 802.1X
 		///   authentication. </param>
 		/// <seealso cref="wclWiFiOneXStatusUpdate" />
@@ -1792,7 +1792,7 @@ namespace wclWiFi
 
 		/* IP change events. */
 
-		/// <summary> The event fires when IP settings has been changed. </summary>
+		/// <summary> The event fires when IP settings have been changed. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="IfaceId"> The WLAN interface ID. </param>
 		/// <param name="Old"> The old IP settings. </param>
@@ -1808,7 +1808,7 @@ namespace wclWiFi
 		GUID	Id;
 		/// <summary> The WLAN interface description. </summary>
 		tstring	Description;
-		/// <summary> <c>true</c> if the interface is primary, <c>false</c> if the
+		/// <summary> <c>True</c> if the interface is primary, <c>False</c> if the
 		///   interface is secondary. </summary>
 		bool	Primary;
 	} wclWiFiInterfaceData;
@@ -1846,7 +1846,7 @@ namespace wclWiFi
 		///   requires the use of a pre-shared Wired Equivalent Privacy (WEP)
 		///   key for the 802.11 authentication. </summary>
 		auSharedKey,
-		/// <summary> <para> Specifies a WiFi Protected Access (WPA) algorithm.
+		/// <summary> <para> Specifies a Wi-Fi Protected Access (WPA) algorithm.
 		///   IEEE 802.1X port authentication is performed by the supplicant,
 		///   authenticator, and authentication server. Cipher keys are dynamically
 		///   derived through the authentication process. </para>
@@ -1895,7 +1895,7 @@ namespace wclWiFi
 		///   <c>bssInfrastructure</c>. </para>
 		///   <para> When the RSNA PSK algorithm is enabled, the 802.11 station will
 		///   associate only with an access point whose beacon or probe responses
-		///   contain the authentication suite of type 2(pre-shared key) within
+		///   contain the authentication suite of type 2 (pre-shared key) within
 		///   the RSN IE. </para> </summary>
 		/// <seealso cref="wclWiFiBssType" />
 		auRsnaPsk,
@@ -1939,7 +1939,7 @@ namespace wclWiFi
 		/// <summary> Specifies a WEP cipher algorithm with a 104-bit cipher
 		///   key. </summary>
 		caWep104,
-		/// <summary> Specifies a WiFi Protected Access (WPA) Use Group Key cipher
+		/// <summary> Specifies a Wi-Fi Protected Access (WPA) Use Group Key cipher
 		///   suite. For more information about the Use Group Key cipher suite,
 		///   refer to Clause 7.3.2.25.1 of the IEEE 802.11i-2004
 		///   standard. </summary>
@@ -2064,7 +2064,7 @@ namespace wclWiFi
 		///   networks (LANs) that appears as a single BSS to the logical link
 		///   control layer at any station associated with one of those
 		///   BSSs. </para>
-		///   <para> An AP set the ESS subfield to 1 and the IBSS subfield to 0
+		///   <para> An AP sets the ESS subfield to 1 and the IBSS subfield to 0
 		///   within transmitted Beacon or Probe Response frames. A peer station
 		///   within an IBSS (ad hoc network) sets the ESS subfield to 0 and the
 		///   IBSS subfield to 1 in transmitted Beacon or Probe Response
@@ -2092,7 +2092,7 @@ namespace wclWiFi
 		///   for all data type frames exchanged within the BSS. If WEP, WPA, or
 		///   WPA2 encryption is not required, the Privacy subfield
 		///   is set to 0. </para>
-		///   <para> A peer station within and IBSS sets the Privacy subfield to 1
+		///   <para> A peer station within an IBSS sets the Privacy subfield to 1
 		///   within transmitted Beacon and Probe Response frames if WEP, WPA, or
 		///   WPA2 encryption is required for all data type frames exchanged within
 		///   the IBSS. If WEP, WPA, or WPA2 encryption is not required, the
@@ -2305,7 +2305,7 @@ namespace wclWiFi
 		/// <remarks> The DSSS parameter set element contains information to allow
 		///   channel number identification for STAs. </remarks>
 		/// <summary> CF parameter set element. </summary>
-		/// <remarks> <para>The CF Parameter Set element contains the set of
+		/// <remarks> <para> The CF Parameter Set element contains the set of
 		///   parameters necessary to support the PCF.</para>
 		///   <para><c>The PCF mechanism is obsolete. Consequently, this subclause
 		///   might be removed in a later revision of the
@@ -2335,7 +2335,7 @@ namespace wclWiFi
 		/// <remarks> The BSS load element contains information on the current STA
 		///   population and traffic levels in the BSS. </remarks>
 		eidBssLoad = 11,
-		/// <summary> EDCA parameter set elemen. </summary>
+		/// <summary> EDCA parameter set element. </summary>
 		/// <remarks> The EDCA Parameter Set element provides information needed by
 		///   STAs for proper operation of the QoS facility during the
 		///   CP. </remarks>
@@ -2406,7 +2406,7 @@ namespace wclWiFi
 		/// <remarks> The Measurement Request element contains a request that the
 		///   receiving STA undertake the specified measurement action. </remarks>
 		eidMeasureRequest = 38,
-		/// <summary> Measurement report elemen. </summary>
+		/// <summary> Measurement report element. </summary>
 		/// <remarks> The Measurement Report element contains a measurement
 		///   report. </remarks>
 		eidMeasureReport = 39,
@@ -2441,7 +2441,7 @@ namespace wclWiFi
 		///   optionally present in the ADDTS Request and ADDTS Response frames if
 		///   there are no TCLAS elements. Together with the TCLAS element(s), if
 		///   present, it indicates how a PDU or MSDU should be processed by the
-		///   classifie. </remarks>
+		///   classifier. </remarks>
 		eidTclasProcessing = 44,
 		/// <summary> HT capabilities element. </summary>
 		/// <remarks> The HT Capabilities element contains a number of fields that
@@ -2497,7 +2497,7 @@ namespace wclWiFi
 		/// <remarks> The TIE specifies time intervals and timeouts. </remarks>
 		eidTimeoutInterval = 56,
 		/// <summary> RIC Data element (RDE). </summary>
-		/// <remarks> <para>The RIC refers to a collection of elements that are used
+		/// <remarks> <para> The RIC refers to a collection of elements that are used
 		///   to express a resource request and to convey responses to the
 		///   corresponding requests.</para>
 		///   <para>A RIC is a sequence of one or more Resource Requests, or a
@@ -2510,7 +2510,7 @@ namespace wclWiFi
 		///   configuration information (LCI), which contains latitude, longitude,
 		///   and altitude information. </remarks>
 		eidDseRegisteredLocation = 58,
-		/// <summary> Supported pperating classes element. </summary>
+		/// <summary> Supported operating classes element. </summary>
 		/// <remarks> The Supported Operating Classes element is used by a STA to
 		///   advertise the operating classes that it is capable of operating with
 		///   in this country. </remarks>
@@ -2537,7 +2537,7 @@ namespace wclWiFi
 		///   Access Delay, which is a measure of load in the BSS and is available
 		///   in both QoS APs and non-QoS APs. </remarks>
 		eidBssAverageAccessDelay = 63,
-		/// <summary>  Antenna element. </summary>
+		/// <summary> Antenna element. </summary>
 		/// <remarks> The Antenna element contains the Antenna ID field. </remarks>
 		eidAntenna = 64,
 		/// <summary> RSNI element. </summary>
@@ -2884,7 +2884,7 @@ namespace wclWiFi
 		/// <summary> Authenticated mesh peering exchange element. </summary>
 		/// <remarks> The Authenticated Mesh Peering Exchange element includes
 		///   information needed to perform the authentication sequence during an
-		///   authenticated mesh peering exchang. </remarks>
+		///   authenticated mesh peering exchange. </remarks>
 		eidAmpe = 139,
 		/// <summary> MIC element. </summary>
 		/// <remarks> The MIC element provides message integrity to mesh peering
@@ -2920,7 +2920,7 @@ namespace wclWiFi
 		///   parameters needed to create or modify an airtime allocation. The DMG
 		///   TSPEC element is also present in the ADDTS Response frame sent by a
 		///   DMG AP or PCP and reflects the parameters, possibly modified, by which
-		///   the allocation was create. </remarks>
+		///   the allocation was created. </remarks>
 		eidDmgTspec = 146,
 		/// <summary> Next DMG ATI element. </summary>
 		/// <remarks> The Next DMG ATI element indicates the earliest start time for
@@ -2990,7 +2990,7 @@ namespace wclWiFi
 		///   frame. </remarks>
 		eidDynamicTonePairingReport = 165,
 		/// <summary> Cluster report element. </summary>
-		/// <remarks> The Cluster Report element is included Action frames, such as
+		/// <remarks> The Cluster Report element is included in Action frames, such as
 		///   Announce and Information Response frames, transmitted to the AP or PCP
 		///   of the BSS. Because the Length field supports only 255 octets of
 		///   information in an element, the STA can split the content of the
@@ -3047,10 +3047,10 @@ namespace wclWiFi
 		///   information from the AP that received the Quiet Period Request
 		///   element. </remarks>
 		eidQuietPeriodResponse = 177,
-		/// <summary>  Quality-of-Service management frame policy
+		/// <summary> Quality-of-Service management frame policy
 		///   element. </summary>
 		/// <remarks> The Quality-of-Service Management Frame (QMF) Policy element
-		///   defines a QMF access category mapping QACM) of Management frames and
+		///   defines a QMF access category mapping (QACM) of management frames and
 		///   is used to advertise and exchange QMF policy between STAs. </remarks>
 		eidQmfPolicy = 181,
 		/// <summary> ECAPC policy element. </summary>
@@ -3194,16 +3194,16 @@ namespace wclWiFi
 		DISABLE_COPY(CwclWiFiInformationElementParser);
 
 	public:
-		/// <summary> Creates new Information Element parser object. </summary>
+		/// <summary> Creates a new Information Element parser object. </summary>
 		CwclWiFiInformationElementParser();
 		/// <summary> Frees the object. </summary>
 		virtual ~CwclWiFiInformationElementParser();
 
 		/// <summary> Extracts information elements from WiFi BSS data. </summary>
 		/// <param name="Bss"> The WiFi BSS data. </param>
-		/// <param name="Elements"> If the method completed with success and at
-		///   least one IE was found on output contains the array of IEs. </param>
-		/// <returns> If the function succeed the return value is
+		/// <param name="Elements"> If the method completes successfully and at
+		///   least one IE is found, on output it contains the array of IEs. </param>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclWiFiBss" />
@@ -3213,9 +3213,9 @@ namespace wclWiFi
 		/// <summary> Extracts information elements from WiFi frame IE raw
 		///   data. </summary>
 		/// <param name="Raw"> The WiFi frame IE raw bytes array. </param>
-		/// <param name="Elements"> If the method completed with success and at
-		///   least one IE was found on output contains the array of IEs. </param>
-		/// <returns> If the function succeed the return value is
+		/// <param name="Elements"> If the method completes successfully and at
+		///   least one IE is found, on output it contains the array of IEs. </param>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclWiFiIeRawData" />
@@ -3223,35 +3223,35 @@ namespace wclWiFi
 		int ExtractInformationElements(const wclWiFiIeRawData& Raw,
 			wclWiFiInformationElements& Elements) const;
 
-		/// <summary> Extracts information elements with specified ID from WiFi
+		/// <summary> Extracts information elements with the specified ID from WiFi
 		///   BSS data. </summary>
 		/// <param name="Id"> The required Information Element ID. </param>
 		/// <param name="Bss"> The WiFi BSS data. </param>
-		/// <param name="Elements"> If the method completed with success and at
-		///   least one IE was found on output contains the array of IEs. </param>
-		/// <returns> If the function succeed the return value is
+		/// <param name="Elements"> If the method completes successfully and at
+		///   least one IE is found, on output it contains the array of IEs. </param>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> As Windows may combine multiple Information Elements received
-		///   in different Beacon advertisement in a single raw data stream there
-		///   can be more than one IE with given ID. </remarks>
+		///   in different Beacon advertisements in a single raw data stream, there
+		///   can be more than one IE with the given ID. </remarks>
 		/// <seealso cref="wclWiFiInformationElementId" />
 		/// <seealso cref="wclWiFiBss" />
 		/// <seealso cref="wclWiFiInformationElements" />
 		int ExtractInformationElements(const wclWiFiInformationElementId Id,
 			const wclWiFiBss& Bss, wclWiFiInformationElements& Elements) const;
-		/// <summary> Extracts information elements with specified ID from WiFi
+		/// <summary> Extracts information elements with the specified ID from WiFi
 		///   frame IE raw data. </summary>
 		/// <param name="Id"> The required Information Element ID. </param>
 		/// <param name="Raw"> The WiFi frame IE raw bytes array. </param>
-		/// <param name="Elements"> If the method completed with success and at
-		///   least one IE was found on output contains the array of IEs. </param>
-		/// <returns> If the function succeed the return value is
+		/// <param name="Elements"> If the method completes successfully and at
+		///   least one IE is found, on output it contains the array of IEs. </param>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> As Windows may combine multiple Information Elements received
-		///   in different Beacon advertisement in a single raw data stream there
-		///   can be more than one IE with given ID. </remarks>
+		///   in different Beacon advertisements in a single raw data stream, there
+		///   can be more than one IE with the given ID. </remarks>
 		/// <seealso cref="wclWiFiInformationElementId" />
 		/// <seealso cref="wclWiFiIeRawData" />
 		/// <seealso cref="wclWiFiInformationElements" />
@@ -3279,24 +3279,24 @@ namespace wclWiFi
 
 	protected:
 		/// <summary> Executes additional finalization procedures. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		virtual int InternalClose() override;
 		/// <summary> Executes additional initialization procedures. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		virtual int InternalOpen() override;
 		
 	public:
-		/// <summary> Creates new object. </summary>
+		/// <summary> Creates a new object. </summary>
 		CwclWiFiClient();
 
 		/// <summary> Enumerates all of the wireless LAN interfaces currently
 		///   enabled on the local computer. </summary>
 		/// <param name="Ifaces"> The dynamic array of the
-		///   <see cref="wclWiFiInterfaceData" /> structures which receives the
+		///   <see cref="wclWiFiInterfaceData" /> structures that receive the
 		///   returned list of wireless LAN interfaces. </param>
 		/// <returns> <para> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. </para>
@@ -3315,11 +3315,11 @@ namespace wclWiFi
 		///   returned in the list. </param>
 		/// <param name="Networks"> A dynamic array to receive the returned list
 		///   of visible networks. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
-		/// <remarks> The caller is responsible to dispose the memory allocated for
-		///   the dynamic array contains the available network list. </remarks>
+		/// <remarks> The caller is responsible for disposing the memory allocated for
+		///   the dynamic array containing the available network list. </remarks>
 		/// <seealso cref="wclWiFiAvailableNetworkFilters" />
 		/// <seealso cref="wclWiFiAvailableNetworks" />
 		int EnumAvailableNetworks(const GUID& IfaceId, const wclWiFiAvailableNetworkFilters& Filters,
@@ -3331,10 +3331,10 @@ namespace wclWiFi
 		///   be queried. </param>
 		/// <param name="Ssid"> <para> The SSID of the network from which the BSS
 		///   list is requested. This parameter is optional. When set to the empty
-		///   string, the returned list contains all of available BSS entries on a
+		///   string, the returned list contains all available BSS entries on a
 		///   wireless LAN interface. </para>
 		///   <para> In addition, the <c>BssType</c> parameter must be set to either
-		///   <c>bssInfrastructure</c> or <c>bssindependent</c> and the
+		///   <c>bssInfrastructure</c> or <c>bssIndependent</c> and the
 		///   <c>SecurityEnabled</c> parameter must be specified. </para> </param>
 		/// <param name="BssType"> The BSS type of the network. This parameter is
 		///   ignored if the SSID of the network for the BSS list is unspecified
@@ -3346,11 +3346,11 @@ namespace wclWiFi
 		/// <param name="BssList"> A storage to receive the returned list of BSS
 		///   entries. The caller is responsible to dispose the allocated
 		///   memory. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
-		/// <remarks> The caller is responsible to dispose the memory allocated for
-		///   the dynamic array contains the BSS list. </remarks>
+		/// <remarks> The caller is responsible for disposing the memory allocated for
+		///   the dynamic array containing the BSS list. </remarks>
 		/// <seealso cref="wclWiFiBssType" />
 		/// <seealso cref="wclWiFiBssArray" />
 		int EnumBss(const GUID& IfaceId, const tstring& Ssid, const wclWiFiBssType BssType, 
@@ -3431,7 +3431,7 @@ namespace wclWiFi
 		///   or <c>cmDiscoveryUnsecure</c>, then <c>Profile</c> should
 		///   be set to an empty string. </para> </param>
 		/// <param name="Ssid"> Specifies the SSID of the network to connect to.
-		///   This parameter is optional. When set to and empty string, all SSIDs
+		///   This parameter is optional. When set to an empty string, all SSIDs
 		///   in the profile will be tried. This parameter must not be an empty
 		///   string if <c>Mode</c> is set to <c>cmDiscoverySecure</c> or
 		///   <c>cmDiscoveryUnsecure</c>. </param>
@@ -3474,7 +3474,7 @@ namespace wclWiFi
 		///   or <c>cmDiscoveryUnsecure</c>, then <c>Profile</c> should
 		///   be set to an empty string. </para> </param>
 		/// <param name="Ssid"> Specifies the SSID of the network to connect to.
-		///   This parameter is optional. When set to and empty string, all SSIDs
+		///   This parameter is optional. When set to an empty string, all SSIDs
 		///   in the profile will be tried. This parameter must not be an empty
 		///   string if <c>Mode</c> is set to <c>cmDiscoverySecure</c> or
 		///   <c>cmDiscoveryUnsecure</c>. </param>
@@ -3516,7 +3516,7 @@ namespace wclWiFi
 		///   or <c>cmDiscoveryUnsecure</c>, then <c>Profile</c> should
 		///   be set to an empty string. </para> </param>
 		/// <param name="Ssid"> Specifies the SSID of the network to connect to.
-		///   This parameter is optional. When set to and empty string, all SSIDs
+		///   This parameter is optional. When set to an empty string, all SSIDs
 		///   in the profile will be tried. This parameter must not be an empty
 		///   string if <c>Mode</c> is set to <c>cmDiscoverySecure</c> or
 		///   <c>cmDiscoveryUnsecure</c>. </param>
@@ -3568,7 +3568,7 @@ namespace wclWiFi
 		///   return codes. </para> </returns>
 		int AcmGetShowDeniedNetworks(bool& Show) const;
 		/// <summary> Reads the WLAN ACM Power Setting. </summary>
-		/// <param name="Setting"> The ACM the power settings. </param>
+		/// <param name="Setting"> The ACM power settings. </param>
 		/// <returns> <para> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. </para>
 		///   <para> If the function fails, the return value may be one of the WCL
@@ -3595,7 +3595,7 @@ namespace wclWiFi
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. If the function fails, the return value
 		///   may be one of the WCL return codes. </returns>
 		int AcmGetAllowExplicitCreds(bool& Allow) const;
-		/// <summary> Read the ACM value that indicates the blocked period setting
+		/// <summary> Reads the ACM value that indicates the blocked period setting
 		///   for the current wireless interface. </summary>
 		/// <param name="Period"> The blocked period setting for the current
 		///   wireless interface. The blocked period is the amount of time, in
@@ -3695,7 +3695,7 @@ namespace wclWiFi
 		/// <summary> Indicates whether 802.11d is supported by the interface.
 		///   If <c>True</c>, 802.11d is supported. </summary>
 		bool Dot11dSupport;
-		///<summary> The maximum size of the SSID list supported by this
+		/// <summary> The maximum size of the SSID list supported by this
 		///   interface. </summary>
 		unsigned long MaxDesiredSsidListSize;
 		/// <summary> The maximum size of the basic service set (BSS) identifier
@@ -3802,7 +3802,7 @@ namespace wclWiFi
 		/// <summary> The parameter default value. </summary>
 		tstring		Default;
 	} wclWiFiInterfaceParameter;
-	/// <summary> Array of the Wi-Fi interface paramaters. </summary>
+	/// <summary> Array of the Wi-Fi interface parameters. </summary>
 	/// <seealso cref="wclWiFiInterfaceParameter" />
 	typedef std::vector<wclWiFiInterfaceParameter> wclWiFiInterfaceParameters;
 
@@ -3857,36 +3857,36 @@ namespace wclWiFi
 		
 		/// <summary> Reads the supported authentication and cipher
 		///   pairs. </summary>
-		/// <param name="AdHoc"> If this parameter set to <c>True</c> the method
+		/// <param name="AdHoc"> If this parameter is set to <c>True</c> the method
 		///   returns the pairs for the ad hoc mode. Otherwise the method returns
 		///   pairs for the infrastructure mode. </param>
 		/// <param name="Pairs"> The method fills this parameter with the array of
 		///   the supported authentication and cipher pairs. If no pairs were found
-		///   the <c>Pairs</c> parameter will set to <c>NULL</c>. </param>
-		/// <returns> If the method succeed the return value is
+		///   the <c>Pairs</c> parameter will be set to <c>NULL</c>. </param>
+		/// <returns> If the method succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
-		/// <remarks> The caller is responsible for clear memory allocated for the
+		/// <remarks> The caller is responsible for clearing the memory allocated for the
 		///   <c>Pairs</c> dynamic array. </remarks>
 		/// <seealso cref="wclWiFiAuthCipherPairs" />
 		int GetAuthCipherPairs(const bool AdHoc, wclWiFiAuthCipherPairs& Pairs) const;
 		/// <summary> Reads the interface's auto configuration setting. </summary>
 		/// <param name="Enabled"> The auto configuration state. If <c>True</c> then
 		///   the auto configuration is enabled. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetAutoConfState(bool& Enabled) const;
 		/// <summary> Reads the interface's background scan setting. </summary>
 		/// <param name="Enabled"> The background scan state. If <c>True</c> then
 		///   the background scan is enabled. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetBackgroundScanState(bool& Enabled) const;
 		/// <summary> Reads the interface's BSS type. </summary>
 		/// <param name="BssType"> The BSS type. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclWiFiBssType" />
@@ -3895,26 +3895,26 @@ namespace wclWiFi
 		/// <param name="Capability"> A
 		///   <see cref="wclWiFiInterfaceCapability" /> record
 		///   which will be filled with the interface's capabilities. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetCapability(wclWiFiInterfaceCapability& Capability) const;
 		/// <summary> Reads the interface's certified safe mode support. </summary>
 		/// <param name="Supported"> The certified safe mode support. <c>True</c> if
 		///   the certified safe mode is supported. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetCertifiedSafeMode(bool& Supported) const;
 		/// <summary> Reads the interface's channel number. </summary>
 		/// <param name="Channel"> The channel number. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetChannel(unsigned long& Channel) const;
-		/// <summary> Read the interface's connection attributes. </summary>
+		/// <summary> Reads the interface's connection attributes. </summary>
 		/// <param name="Attributes"> The connection attributes. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclWiFiConnectionAttributes" />
@@ -3922,10 +3922,10 @@ namespace wclWiFi
 		/// <summary> Reads the WiFi interface supported Countries or Regions
 		///   list. </summary>
 		/// <param name="List"> The supported Countries and Regions List. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
-		/// <remarks> The caller is responsible for clear memory allocated for the
+		/// <remarks> The caller is responsible for clearing the memory allocated for the
 		///   <c>List</c> dynamic array. </remarks>
 		/// <seealso cref="wclWiFiCountryOrRegions" />
 		int GetCountryOrRegions(wclWiFiCountryOrRegions& List) const;
@@ -3933,7 +3933,7 @@ namespace wclWiFi
 		///   interface. </summary>
 		/// <param name="Supported"> The Hosted network support. <c>True</c> if the
 		///   Hosted Network is supported. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetHostedNetworkCapable(bool& Supported) const;
@@ -3941,21 +3941,21 @@ namespace wclWiFi
 		///   interface. </summary>
 		/// <param name="Supported"> The Management Frame Protection support.
 		///  <c>True</c> if the Management Frame Protection is supported. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetManagementFrameProtectionCapable(bool& Supported) const;
 		/// <summary> Reads the interface's media streaming setting. </summary>
 		/// <param name="Enabled"> The media streaming state. <c>True</c> if the
 		///   media streaming is enabled. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetMediaStreaming(bool& Enabled) const;
 		/// <summary> Reads the interface's current operation mode. </summary>
 		/// <param name="Mode"> The WiFi interface's current operation
 		///   mode. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclWiFiOperationMode" />
@@ -3963,30 +3963,30 @@ namespace wclWiFi
 		/// <summary> Reads the interface's radio states for each supported
 		///   PHY. </summary>
 		/// <param name="States"> The array of radios states. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
-		/// <remarks> The caller is responsible for clear memory allocated for the
+		/// <remarks> The caller is responsible for clearing the memory allocated for the
 		///   <c>States</c> dynamic array. </remarks>
 		/// <seealso cref="wclWiFiPhyRadioStates" />
 		int GetRadioState(wclWiFiPhyRadioStates& States) const;
 		/// <summary> Reads the RSSI value. </summary>
 		/// <param name="Rssi"> The RSSI value. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetRssi(int& Rssi) const;
 		/// <summary> Reads the interface's safe mode support. </summary>
 		/// <param name="Supported"> The safe mode support. <c>True</c> if the safe
 		///   mode is supported. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetSafeMode(bool& Supported) const;
-		/// <summary> Querying dual-STA synchronized connections state. </summary>
+		/// <summary> Queries the dual-STA synchronized connection state. </summary>
 		/// <param name="Enabled"> A <c>bool</c> value indicating whether the
 		///   primary and secondary STA connections are synchronized. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> To determine whether an adapter will automatically connect
@@ -3996,7 +3996,7 @@ namespace wclWiFi
 		int GetSecondarySta(bool& Enabled) const;
 		/// <summary> Reads the interface's state. </summary>
 		/// <param name="State"> The interface state. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclWiFiInterfaceState" />
@@ -4005,34 +4005,34 @@ namespace wclWiFi
 		/// <summary> Sets the interface's auto configuration setting. </summary>
 		/// <param name="Enable"> If <c>True</c> then the auto configuration will be
 		///   enabled. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int SetAutoConfState(const bool Enable);
 		/// <summary> Sets the interface's background scan setting. </summary>
 		/// <param name="Enable"> If <c>True</c> then the background scan will be
 		///   enabled. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int SetBackgroundScanState(const bool Enable);
 		/// <summary> Sets the interface's BSS type. </summary>
 		/// <param name="BssType"> The BSS type. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclWiFiBssType" />
 		int SetBssType(const wclWiFiBssType BssType);
 		/// <summary> Sets the interface's media streaming setting. </summary>
-		/// <param name="Enable"> <c>True</c> to enable then media
+		/// <param name="Enable"> <c>True</c> to enable the media
 		///   streaming. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int SetMediaStreaming(const bool Enable);
 		/// <summary> Sets the interface's operation mode. </summary>
 		/// <param name="Mode"> The WiFi interface's operation mode.  </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclWiFiOperationMode" />
@@ -4040,16 +4040,16 @@ namespace wclWiFi
 		/// <summary> Sets the software radio state of a specific physical layer
 		///   (PHY) for the interface. </summary>
 		/// <param name="State"> The radio state. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclWiFiPhyRadioState" />
 		int SetRadioState(const wclWiFiPhyRadioState& State);
 		/// <summary> Enables or disables secondary STA on the given
 		///   interface. </summary>
-		/// <param name="Enable"> Set this parameter to <c>true</c> to enable
+		/// <param name="Enable"> Set this parameter to <c>True</c> to enable
 		///   a secondary STA on the given interface. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int SetSecondarySta(const bool Enable);
@@ -4062,7 +4062,7 @@ namespace wclWiFi
 		/// <param name="Gateway"> The default gateway address. </param>
 		/// <param name="Dns1"> The first DNS server address. </param>
 		/// <param name="Dns2"> The second DNS server address. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetCurrentIp(bool& Static, tstring& Address, tstring& Mask,
@@ -4075,7 +4075,7 @@ namespace wclWiFi
 		/// <param name="Gateway"> The default gateway address. </param>
 		/// <param name="Dns1"> The first DNS server address. </param>
 		/// <param name="Dns2"> The second DNS server address. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetIpSettings(bool& Static, tstring& Address, tstring& Mask,
@@ -4086,13 +4086,13 @@ namespace wclWiFi
 		/// <param name="Gateway"> The default gateway address. </param>
 		/// <param name="Dns1"> The first DNS server address. </param>
 		/// <param name="Dns2"> The second DNS server address. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int SetStaticIp(const tstring& Address, const tstring& Mask, 
 			const tstring& Gateway, const tstring& Dns1, const tstring& Dns2);
 		/// <summary> Enables DHCP configuration for the interface. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int EnableDhcp();
@@ -4111,7 +4111,7 @@ namespace wclWiFi
 		/// <summary> Enumerate secondary interfaces of the current WLAN
 		///   adapter. </summary>
 		/// <param name="Ifaces"> The dynamic array of the
-		///   <see cref="wclWiFiInterfaceData" /> structures which receives the
+		///   <see cref="wclWiFiInterfaceData" /> structures that receive the
 		///   returned list of wireless LAN interfaces. </param>
 		/// <returns> <para> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. </para>
@@ -4124,7 +4124,7 @@ namespace wclWiFi
 
 		/// <summary> Enumerates supported interface parameters. </summary>
 		/// <param name="Params"> The dynamic array of the
-		///   <see cref="wclWiFiInterfaceParameter" /> structures which receives
+		///   <see cref="wclWiFiInterfaceParameter" /> structures that receive
 		///   the returned list of the interface supported parameters. </param>
 		/// <returns> <para> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. </para>
@@ -4190,7 +4190,7 @@ namespace wclWiFi
 		__declspec(property(get = GetId)) GUID Id;
 	};
 
-	/// <summary> he structure contains information about the status of the
+	/// <summary> The structure contains information about the status of the
 	///   wireless Hosted Network. </summary>
 	typedef struct
 	{
@@ -4203,7 +4203,7 @@ namespace wclWiFi
 		wclWiFiHostedNetworkState State;
 		/// <summary> <para> The actual network Device ID used for the wireless
 		///   Hosted Network. </para>
-		///   <para> This is member is the GUID of a virtual wireless device which
+		///   <para> This member is the GUID of a virtual wireless device which
 		///   would not be available through calls to the <c>EnumInterfaces</c>
 		///   method of the <see cref="CwclWiFiClient" /> component. This GUID can
 		///   be used for calling other higher layer networking functions that use
@@ -4250,7 +4250,7 @@ namespace wclWiFi
 
 	/// <summary> The <c>CwclWiFiHostedNetwork</c> component provides access to
 	///   the WiFi Hosted Network features. </summary>
-	/// <remarks> In order to receiver the Hosted Network notifications an
+	/// <remarks> In order to receive the Hosted Network notifications an
 	///   application must use the <see cref="CwclWiFiEvents" />
 	///   component. </remarks>
 	/// <seealso cref="CwclCustomWiFiMemoryComponent" />
@@ -4276,12 +4276,12 @@ namespace wclWiFi
 
 	protected:
 		/// <summary> Executes additional finalization procedures. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		virtual int InternalClose() override;
 		/// <summary> Executes additional initialization procedures. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		virtual int InternalOpen() override;
@@ -4300,7 +4300,7 @@ namespace wclWiFi
 		int GetConnectionSettings(wclWiFiHostedNetworkConnectionSettings& Settings) const;
 		/// <summary> Reads the secondary security key that is configured to be
 		///   used by the wireless Hosted Network. </summary>
-		/// <param name="KeyLength"> <para> A value that specifies number of valid
+		/// <param name="KeyLength"> <para> A value that specifies the number of valid
 		///   data bytes in the key data array pointed to by the <c>KeyData</c>
 		///   parameter, if the call to the method succeeds. </para>
 		///   <para> This key length includes the terminating <c>0</c> if the key is
@@ -4334,7 +4334,7 @@ namespace wclWiFi
 		///   key is a binary key if the value of the "IsPassPhrase" parameter is
 		///   <c>False</c>. </para>
 		///   <para> The secondary security key returned in the buffer pointed to
-		//		by the <c>KeyData</c> parameter is used with WPA2-Personal
+		///   by the <c>KeyData</c> parameter is used with WPA2-Personal
 		///   authentication and is in one of the following formats: </para>
 		///   <list type="bullet">
 		///		 <item> A key passphrase that consists of an array of ASCII
@@ -4342,7 +4342,7 @@ namespace wclWiFi
 		///						<c>KeyLength</c> parameter includes the terminating <c>0</c>
 		///						in the passphrase. The value of the <c>KeyLength</c>
 		///						parameter should be in the range of 9 to 64. </item>
-		///		 <item> A binary key that consist of 32 bytes of binary key data.
+		///		 <item> A binary key that consists of 32 bytes of binary key data.
 		///						The value of the <c>KeyLength</c> parameter should be 32
 		///						for binary key. </item>
 		///   </list>
@@ -4368,14 +4368,14 @@ namespace wclWiFi
 			bool& Persistent) const;
 		/// <summary> Gets the local IP address for the Hosted Network Virtual
 		///   WiFi adapter. </summary>
-		/// <param name="Address"> If the method completed with success on output
+		/// <param name="Address"> If the method completes successfully, on output it
 		///   contains the Hosted Network local IP address. </param>
 		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. If the function fails, the return value
 		///   may be one of the WCL return codes. </returns>
 		int GetLocalIp(tstring& Address) const;
 		/// <summary> Gets the list of currently connected peers. </summary>
-		/// <param name="Peers"> If the method completed with success on output
+		/// <param name="Peers"> If the method completes successfully, on output it
 		///   contains the list of current connected peers. </param>
 		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. If the function fails, the return value
@@ -4392,7 +4392,7 @@ namespace wclWiFi
 		/// <summary> Gets the remote IP address for the device connected to Hosted
 		///   Network Virtual WiFi adapter. </summary>
 		/// <param name="Mac"> The remote device's MAC address. </param>
-		/// <param name="Address"> If the method completed with success on output
+		/// <param name="Address"> If the method completes successfully, on output it
 		///   contains the remote IP address. </param>
 		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. If the function fails, the return value
@@ -4411,7 +4411,7 @@ namespace wclWiFi
 		///   wireless Hosted Network. </summary>
 		/// <param name="Status"> Receives a current status of the wireless Hosted
 		///   Network, if the call to the GetStatus method succeeds. The current
-		///		status is returned in a <see cref="wclWiFiHostedNetworkStatus" />
+		///   status is returned in a <see cref="wclWiFiHostedNetworkStatus" />
 		///   record. </param>
 		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. If the function fails, the return value
@@ -4429,7 +4429,7 @@ namespace wclWiFi
 		
 		/// <summary> Writes the information about the connection settings on the
 		///   wireless Hosted Network. </summary>
-		/// <param name="Settings"> The hosted network connection settings.</param>
+		/// <param name="Settings"> The hosted network connection settings. </param>
 		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. If the function fails, the return value
 		///   may be one of the WCL return codes. </returns>
@@ -4686,18 +4686,18 @@ namespace wclWiFi
 		
 	protected:
 		/// <summary> Executes additional finalization procedures. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int InternalClose();
 		/// <summary> Executes additional initialization procedures. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int InternalOpen();
 		
 	public:
-		/// <summary> Creates new object. </summary>
+		/// <summary> Creates a new object. </summary>
 		CwclWiFiProfilesManager();
 
 		/// <summary> The method retrieves all information about a specified
@@ -4746,7 +4746,7 @@ namespace wclWiFi
 		///   order. </summary>
 		/// <param name="IfaceId"> The ID of the wireless interface. </param>
 		/// <param name="Profiles"> A dynamic array that contains the list of
-		///   profile information. The caller is responsible to free the memory
+		///   profile information. The caller is responsible for freeing the memory
 		///   allocated for the dynamic array. </param>
 		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. If the function fails, the return value
@@ -4927,7 +4927,7 @@ namespace wclWiFi
 		/// <param name="AllUsers"> If this parameter is <c>True</c> on Windows 7,
 		///   Windows Server 2008 R2, and later, the EAP host data will be set for
 		///   all users of this profile. </param>
-		/// <param name="UserData"> An XML string represents a data used to set the
+		/// <param name="UserData"> An XML string that represents the data used to set the
 		///   user credentials. </param>
 		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. If the function fails, the return value
@@ -4954,10 +4954,10 @@ namespace wclWiFi
 		/// <param name="Data"> <para> A pointer to the raw EAP data used to set the
 		///   user credentials. </para>
 		///   <para> On Windows Vista and Windows Server 2008, this parameter must
-		///   not be <c>nil</c>. </para>
+		///   not be <c>NULL</c>. </para>
 		///   <para> On Windows 7, Windows Server 2008 R2, and later, this parameter
 		///   can be set to <c>NULL</c> to delete the stored credentials for this
-		///   profile if the <c>AllUsers</c> parameter contains set to <c>true</c>
+		///   profile if the <c>AllUsers</c> parameter is set to <c>True</c>
 		///   and the <c>Size</c> parameter is 0. </para> </param>
 		/// <param name="Size"> The size, in bytes, of the data pointed to by
 		///   <c>Data</c>. </param>
@@ -4990,8 +4990,553 @@ namespace wclWiFi
 		/// <summary> The function creates a HEX representation for the provided
 		///   SSID. </summary>
 		/// <param name="Ssid"> The SSID. </param>
-		/// <returns> The HEX that can be used in XML profile. </returns>
+		/// <returns> The HEX string that can be used in an XML profile. </returns>
 		tstring SsidToHex(const tstring& Ssid) const;
+	};
+	
+	/// <summary> The profile connection mode (connectionMode element). </summary>
+	typedef enum
+	{
+		/// <summary> The profile is used for automatic connection. </summary>
+		pcmAuto,
+		/// <summary> The profile is used for manual connection only. </summary>
+		pcmManual
+	} wclWiFiProfileConnectionMode;
+	
+	/// <summary> The profile key type (keyType element). </summary>
+	typedef enum
+	{
+		/// <summary> The key material is a passphrase. </summary>
+		pktPassPhrase,
+		/// <summary> The key material is a network key (PSK or WEP key). </summary>
+		pktNetworkKey
+	} wclWiFiProfileKeyType;
+	
+	/// <summary> The EAP method used for enterprise profiles. </summary>
+	typedef enum
+	{
+		/// <summary> No EAP method is specified. </summary>
+		emNone,
+		/// <summary> PEAP (Protected EAP). </summary>
+		emPeap,
+		/// <summary> EAP-TLS. </summary>
+		emEapTls,
+		/// <summary> EAP-TTLS. </summary>
+		emTtls,
+		/// <summary> EAP-TEAP. </summary>
+		emTeap,
+		/// <summary> Custom EAP configuration (<c>EapCustomConfig</c>). </summary>
+		emCustom
+	} wclWiFiEapMethod;
+	
+	/// <summary> The inner (phase 2) EAP method for PEAP/TTLS/TEAP. </summary>
+	typedef enum
+	{
+		/// <summary> Inner method is not defined. </summary>
+		eimNone,
+		/// <summary> MSCHAPv2. For PEAP and TEAP it is EAP-MSCHAPv2. </summary>
+		eimMschapV2,
+		/// <summary> EAP-MSCHAPv2 (for the EAP-TTLS inner EAP method). </summary>
+		eimEapMschapV2,
+		/// <summary> EAP-TLS. </summary>
+		eimEapTls,
+		/// <summary> PAP (EAP-TTLS only). </summary>
+		eimPap,
+		/// <summary> CHAP (EAP-TTLS only). </summary>
+		eimChap,
+		/// <summary> MSCHAP (EAP-TTLS only). </summary>
+		eimMschap
+	} wclWiFiEapInnerMethod;
+
+	/// <summary> Defines a string list class used to store EAP server
+	///   names. </summary>
+	typedef std::list<tstring> WCL_EAP_SERVER_NAMES;
+
+	/// <summary> The WLAN XML profile builder. </summary>
+	/// <remarks> <para> The class builds the XML profile that can be passed to
+	///   the <c>WlanSetProfile</c> function or used as a temporary profile for
+	///   the <c>WlanConnect</c> function. The class also builds the EAP user
+	///   credentials XML for the <c>WlanSetProfileEapXmlUserData</c>
+	///   function. </para>
+	///   <para> The profile name is always equal to the SSID. </para>
+	///   <para> All methods return <c>WCL_E_SUCCESS</c> on success and a WCL
+	///   error code on error. </para> </remarks>
+	class CwclWiFiProfileBuilder
+	{
+		DISABLE_COPY(CwclWiFiProfileBuilder);
+
+	private:
+		/* Common profile properties. */
+		
+		bool							FAutoSwitch;
+		wclWiFiBssType					FBssType;
+		wclWiFiProfileConnectionMode	FConnectionMode;
+		bool							FNonBroadcast;
+		tstring							FSsid;
+		
+		/* Authentication properties. */
+		
+		wclWiFiAuthAlgorithm			FAuthentication;
+		wclWiFiCipherAlgorithm			FEncryption;
+		bool							FFipsMode;
+		unsigned char					FKeyIndex;
+		tstring							FKeyMaterial;
+		bool							FKeyProtected;
+		wclWiFiProfileKeyType			FKeyType;
+		bool							FMacRandomization;
+		bool							FTransitionMode;
+		
+		/* OneX (EAP) properties. */
+		
+		wclWiFiOneXAuthMode				FOneXAuthMode;
+		tstring							FEapAnonymousIdentity;
+		tstring							FEapCustomConfig;
+		tstring							FEapCustomUserData;
+		tstring							FEapDomain;
+		tstring							FEapIdentity;
+		wclWiFiEapInnerMethod			FEapInnerMethod;
+		wclWiFiEapMethod				FEapMethod;
+		tstring							FEapPassword;
+		WCL_EAP_SERVER_NAMES*			FEapServerNames;
+		tstring							FEapTlsCertThumbprint;
+		bool							FEapTlsSimpleCertSelection;
+		tstring							FEapTrustedRootCA;
+		bool							FEapValidateServerCertificate;
+		
+		/* Conversion methods. */
+		
+		const TCHAR* const BoolStr(const bool Value) const;
+		
+		const TCHAR* const AuthToXml() const;
+		const TCHAR* const BssToXml(const wclWiFiBssType BssType) const;
+		const TCHAR* const CipherToXml() const;
+		const TCHAR* const ConnectionModeToXml(const wclWiFiProfileConnectionMode Mode) const;
+		const TCHAR* const KeyTypeToXml() const;
+		const TCHAR* const OneXModeToXml() const;
+		
+		/* Helper methods. */
+		
+		bool IsEnterpriseAuth() const;
+		bool IsHexStr(const tstring& Str) const;
+		bool IsPskAuth() const;
+		
+		tstring HexSpaced(const tstring& Value) const;
+		tstring NormalizeHex(const tstring& Str) const;
+		
+		tstring EscapeXml(const tstring& Value) const;
+		
+		/* Profile validation methods. */
+		
+		int ValidateAuthentication() const;
+		int ValidateBssType() const;
+		int ValidateEapConfig() const;
+		int ValidateFipsMode() const;
+		int ValidateOneXAuthMode() const;
+		int ValidateSsid() const;
+		int ValidateTlsCertThumbprint() const;
+		int ValidateTransitionMode() const;
+		
+		/* XML building methods. */
+		
+		tstring JoinServerNames() const;
+		
+		tstring BuildAuthEncryption() const;
+		tstring BuildEapConfig() const;
+		tstring BuildEapTlsConfig() const;
+		tstring BuildOneX() const;
+		tstring BuildPeapConfig() const;
+		tstring BuildPeapInner() const;
+		tstring BuildPeapServerValidation() const;
+		tstring BuildPeapUserData() const;
+		tstring BuildSharedKey() const;
+		tstring BuildTeapConfig() const;
+		tstring BuildTeapPhase2() const;
+		tstring BuildTeapServerValidation() const;
+		tstring BuildTlsEapType() const;
+		tstring BuildTlsInner(const int EapType) const;
+		tstring BuildTlsServerValidation() const;
+		tstring BuildTlsUserData() const;
+		tstring BuildTtlsConfig() const;
+		tstring BuildTtlsPhase2() const;
+		tstring BuildTtlsServerValidation() const;
+		tstring BuildTtlsUserData() const;
+		tstring BuildUserData() const;
+		
+		tstring GetProfileXml() const;
+		
+	public:
+		/// <summary> Creates a new profile builder object. </summary>
+		CwclWiFiProfileBuilder();
+		/// <summary> Frees the object. </summary>
+		~CwclWiFiProfileBuilder();
+		
+		/// <summary> Resets all properties to their default values. </summary>
+		void Clear();
+		
+		/// <summary> Builds the profile XML and the EAP user credentials
+		///   XML. </summary>
+		/// <param name="ProfileXml"> The profile XML. </param>
+		/// <param name="EapUserData"> The EAP user credentials XML. Empty if the
+		///   profile does not use EAP user credentials. </param>
+		/// <returns> <see cref="WCL_E_SUCCESS" /> on success, one of the WCL error
+		///   codes on error. </returns>
+		int Build(tstring& ProfileXml, tstring& EapUserData) const;
+		/// <summary> Builds the profile XML. </summary>
+		/// <param name="ProfileXml"> The profile XML. </param>
+		/// <returns> <see cref="WCL_E_SUCCESS" /> on success, one of the WCL error
+		///   codes on error. </returns>
+		int Build(tstring& ProfileXml) const;
+		
+		/// <summary> Validates the profile properties. </summary>
+		/// <returns> <see cref="WCL_E_SUCCESS" /> if the profile is valid, one of
+		///   the WCL error codes otherwise. </returns>
+		int Validate() const;
+		
+		/// <summary> Gets the auto switch flag. </summary>
+		/// <returns> <c>True</c> if auto switch is enabled. <c>False</c>
+		///   otherwise. </returns>
+		bool GetAutoSwitch() const;
+		/// <summary> Sets the auto switch flag. </summary>
+		/// <param name="Value"> <c>True</c> if auto switch is enabled. <c>False</c>
+		///   otherwise. </param>
+		void SetAutoSwitch(const bool Value);
+		/// <summary> Gets and sets the auto switch flag. </summary>
+		/// <value> <c>True</c> if auto switch is enabled. <c>False</c>
+		///   otherwise. </value>
+		__declspec(property(get = GetAutoSwitch, put = SetAutoSwitch)) bool AutoSwitch;
+		
+		/// <summary> Gets the BSS type. </summary>
+		/// <returns> The BSS type. </returns>
+		/// <seealso cref="wclWiFiBssType" />
+		wclWiFiBssType GetBssType() const;
+		/// <summary> Sets the BSS type. </summary>
+		/// <param name="Value"> The BSS type. </param>
+		/// <seealso cref="wclWiFiBssType" />
+		void SetBssType(const wclWiFiBssType Value);
+		/// <summary> Gets and sets the BSS type. </summary>
+		/// <value> The BSS type. </value>
+		/// <seealso cref="wclWiFiBssType" />
+		__declspec(property(get = GetBssType, put = SetBssType)) wclWiFiBssType BssType;
+
+		/// <summary> Gets the profile connection mode. </summary>
+		/// <returns> The profile connection mode. </returns>
+		/// <seealso cref="wclWiFiProfileConnectionMode" />
+		wclWiFiProfileConnectionMode GetConnectionMode() const;
+		/// <summary> Sets the profile connection mode. </summary>
+		/// <param name="Value"> The profile connection mode. </param>
+		/// <seealso cref="wclWiFiProfileConnectionMode" />
+		void SetConnectionMode(const wclWiFiProfileConnectionMode Value);
+		/// <summary> Gets and sets the profile connection mode. </summary>
+		/// <value> The profile connection mode. </value>
+		/// <seealso cref="wclWiFiProfileConnectionMode" />
+		__declspec(property(get = GetConnectionMode, put = SetConnectionMode)) wclWiFiProfileConnectionMode ConnectionMode;
+
+		/// <summary> Gets the hidden network flag. </summary>
+		/// <returns> <c>True</c> if the network is hidden. <c>False</c>
+		///   otherwise. </returns>
+		bool GetNonBroadcast() const;
+		/// <summary> Sets the hidden network flag. </summary>
+		/// <param name="Value"> <c>True</c> if the network is hidden. <c>False</c>
+		///   otherwise. </param>
+		void SetNonBroadcast(const bool Value);
+		/// <summary> Gets and sets the hidden network flag. </summary>
+		/// <value> <c>True</c> if the network is hidden. <c>False</c>
+		///   otherwise. </value>
+		__declspec(property(get = GetNonBroadcast, put = SetNonBroadcast)) bool NonBroadcast;
+
+		/// <summary> Gets the profile SSID. </summary>
+		/// <returns> The profile SSID. </returns>
+		/// <remarks> The SSID is also used as the profile name. </remarks>
+		tstring GetSsid() const;
+		/// <summary> Sets the profile SSID. </summary>
+		/// <param name="Value"> The profile SSID. </param>
+		/// <remarks> The SSID is also used as the profile name. </remarks>
+		void SetSsid(const tstring& Value);
+		/// <summary> Gets and sets the profile SSID. </summary>
+		/// <value> The profile SSID. </value>
+		/// <remarks> The SSID is also used as the profile name. </remarks>
+		__declspec(property(get = GetSsid, put = SetSsid)) tstring Ssid;
+
+		/// <summary> Gets the authentication algorithm. </summary>
+		/// <returns> The authentication algorithm. </returns>
+		/// <seealso cref="wclWiFiAuthAlgorithm" />
+		wclWiFiAuthAlgorithm GetAuthentication() const;
+		/// <summary> Sets the authentication algorithm. </summary>
+		/// <param name="Value"> The authentication algorithm. </param>
+		/// <seealso cref="wclWiFiAuthAlgorithm" />
+		void SetAuthentication(wclWiFiAuthAlgorithm Value);
+		/// <summary> Gets and sets the authentication algorithm. </summary>
+		/// <value> The authentication algorithm. </value>
+		/// <seealso cref="wclWiFiAuthAlgorithm" />
+		__declspec(property(get = GetAuthentication, put = SetAuthentication)) wclWiFiAuthAlgorithm Authentication;
+
+		/// <summary> Gets the encryption algorithm. </summary>
+		/// <returns> The encryption algorithm. </returns>
+		/// <seealso cref="wclWiFiCipherAlgorithm" />
+		wclWiFiCipherAlgorithm GetEncryption() const;
+		/// <summary> Gets and sets the encryption algorithm. </summary>
+		/// <param name="Value"> The encryption algorithm. </param>
+		/// <seealso cref="wclWiFiCipherAlgorithm" />
+		void SetEncryption(const wclWiFiCipherAlgorithm Value);
+		/// <summary> Gets and sets the encryption algorithm. </summary>
+		/// <value> The encryption algorithm. </value>
+		/// <seealso cref="wclWiFiCipherAlgorithm" />
+		__declspec(property(get = GetEncryption, put = SetEncryption)) wclWiFiCipherAlgorithm Encryption;
+
+		/// <summary> Gets the FIPS mode flag. </summary>
+		/// <returns> <c>True</c> if the FIPS mode is enabled. <c>False</c>
+		///   otherwise. </returns>
+		bool GetFipsMode() const;
+		/// <summary> Sets the FIPS mode flag. </summary>
+		/// <param name="Value"> <c>True</c> if the FIPS mode is enabled. <c>False</c>
+		///   otherwise. </param>
+		void SetFipsMode(const bool Value);
+		/// <summary> Gets and sets the FIPS mode flag. </summary>
+		/// <value> <c>True</c> if the FIPS mode is enabled. <c>False</c>
+		///   otherwise. </value>
+		__declspec(property(get = GetFipsMode, put = SetFipsMode)) bool FipsMode;
+
+		/// <summary> Gets the WEP key index. </summary>
+		/// <returns> The WEP key index in range [1..4]. </returns>
+		unsigned char GetKeyIndex() const;
+		/// <summary> Sets the WEP key index. </summary>
+		/// <param name="Value"> The WEP key index in range [1..4]. </param>
+		void SetKeyIndex(const unsigned char Value);
+		/// <summary> Gets and sets the WEP key index. </summary>
+		/// <value> The WEP key index in range [1..4]. </value>
+		__declspec(property(get = GetKeyIndex, put = SetKeyIndex)) unsigned char KeyIndex;
+
+		/// <summary> Gets the key material. </summary>
+		/// <returns> The key material (passphrase, PSK or WEP key). </returns>
+		tstring GetKeyMaterial() const;
+		/// <summary> Sets the key material. </summary>
+		/// <param name="Value"> The key material (passphrase, PSK or WEP key). </param>
+		void SetKeyMaterial(const tstring& Value);
+		/// <summary> Gets and sets the key material. </summary>
+		/// <value> The key material (passphrase, PSK or WEP key). </value>
+		__declspec(property(get = GetKeyMaterial, put = SetKeyMaterial)) tstring KeyMaterial;
+
+		/// <summary> Gets the key material protection flag. </summary>
+		/// <returns> <c>True</c> if the key material is already protected.
+		///   <c>False</c> otherwise. </returns>
+		bool GetKeyProtected() const;
+		/// <summary> Sets the key material protection flag. </summary>
+		/// <param name="Value"> <c>True</c> if the key material is already protected.
+		///   <c>False</c> otherwise. </param>
+		void SetKeyProtected(const bool Value);
+		/// <summary> Gets and sets the key material protection flag. </summary>
+		/// <value> <c>True</c> if the key material is already protected.
+		///   <c>False</c> otherwise. </value>
+		__declspec(property(get = GetKeyProtected, put = SetKeyProtected)) bool KeyProtected;
+
+		/// <summary> Gets the key type. </summary>
+		/// <returns> The key type. </returns>
+		/// <seealso cref="wclWiFiProfileKeyType" />
+		wclWiFiProfileKeyType GetKeyType() const;
+		/// <summary> Sets the key type. </summary>
+		/// <param name="Value"> The key type. </param>
+		/// <seealso cref="wclWiFiProfileKeyType" />
+		void SetKeyType(const wclWiFiProfileKeyType Value);
+		/// <summary> Gets and sets the key type. </summary>
+		/// <value> The key type. </value>
+		/// <seealso cref="wclWiFiProfileKeyType" />
+		__declspec(property(get = GetKeyType, put = SetKeyType)) wclWiFiProfileKeyType KeyType;
+
+		/// <summary> Gets the MAC randomization flag. </summary>
+		/// <returns> <c>True</c> if the MAC randomization is enabled. <c>False</c>
+		///   otherwise. </returns>
+		bool GetMacRandomization() const;
+		/// <summary> Sets the MAC randomization flag. </summary>
+		/// <param name="Value"> <c>True</c> if the MAC randomization is enabled. <c>False</c>
+		///   otherwise. </param>
+		void SetMacRandomization(const bool Value);
+		/// <summary> Gets and sets the MAC randomization flag. </summary>
+		/// <value> <c>True</c> if the MAC randomization is enabled. <c>False</c>
+		///   otherwise. </value>
+		__declspec(property(get = GetMacRandomization, put = SetMacRandomization)) bool MacRandomization;
+
+		/// <summary> Gets the WPA3 transition mode flag. </summary>
+		/// <returns> <c>True</c> if the WPA3 transition mode is enabled. <c>False</c>
+		///   otherwise. </returns>
+		bool GetTransitionMode() const;
+		/// <summary> Sets the WPA3 transition mode flag. </summary>
+		/// <param name="Value"> <c>True</c> if the WPA3 transition mode is enabled. <c>False</c>
+		///   otherwise. </param>
+		void SetTransitionMode(const bool Value);
+		/// <summary> Gets and sets the WPA3 transition mode flag. </summary>
+		/// <value> <c>True</c> if the WPA3 transition mode is enabled. <c>False</c>
+		///   otherwise. </value>
+		__declspec(property(get = GetTransitionMode, put = SetTransitionMode)) bool TransitionMode;
+
+		/// <summary> Gets the OneX authentication mode. </summary>
+		/// <returns> The OneX authentication mode. </returns>
+		/// <seealso cref="wclWiFiOneXAuthMode" />
+		wclWiFiOneXAuthMode GetOneXAuthMode() const;
+		/// <summary> Sets the OneX authentication mode. </summary>
+		/// <param name="Value"> The OneX authentication mode. </param>
+		/// <seealso cref="wclWiFiOneXAuthMode" />
+		void SetOneXAuthMode(const wclWiFiOneXAuthMode Value);
+		/// <summary> Gets and sets the OneX authentication mode. </summary>
+		/// <value> The OneX authentication mode. </value>
+		/// <seealso cref="wclWiFiOneXAuthMode" />
+		__declspec(property(get = GetOneXAuthMode, put = SetOneXAuthMode)) wclWiFiOneXAuthMode OneXAuthMode;
+
+		/// <summary> Gets the EAP anonymous identity. </summary>
+		/// <returns> The EAP anonymous identity. </returns>
+		tstring GetEapAnonymousIdentity() const;
+		/// <summary> Sets the EAP anonymous identity. </summary>
+		/// <param name="Value"> The EAP anonymous identity. </param>
+		void SetEapAnonymousIdentity(const tstring& Value);
+		/// <summary> Gets and sets the EAP anonymous identity. </summary>
+		/// <value> The EAP anonymous identity. </value>
+		__declspec(property(get = GetEapAnonymousIdentity, put = SetEapAnonymousIdentity)) tstring EapAnonymousIdentity;
+
+		/// <summary> Gets the custom EAP configuration. </summary>
+		/// <returns> The custom EAP configuration (the EAPConfig element content). </returns>
+		/// <remarks> The value is used as is. </remarks>
+		tstring GetEapCustomConfig() const;
+		/// <summary> Sets the custom EAP configuration. </summary>
+		/// <param name="Value"> The custom EAP configuration (the EAPConfig element content). </param>
+		/// <remarks> The value is used as is. </remarks>
+		void SetEapCustomConfig(const tstring& Value);
+		/// <summary> Gets and sets the custom EAP configuration. </summary>
+		/// <value> The custom EAP configuration (the EAPConfig element content). </value>
+		/// <remarks> The value is used as is. </remarks>
+		__declspec(property(get = GetEapCustomConfig, put = SetEapCustomConfig)) tstring EapCustomConfig;
+
+		/// <summary> Gets the custom EAP user credentials XML. </summary>
+		/// <returns> The custom EAP user credentials XML. </returns>
+		/// <remarks> The value is used as is. For TEAP profiles use this
+		///   property to provide the credentials; otherwise Windows prompts the
+		///   user. </remarks>
+		tstring GetEapCustomUserData() const;
+		/// <summary> Sets the custom EAP user credentials XML. </summary>
+		/// <param name="Value"> The custom EAP user credentials XML. </param>
+		/// <remarks> The value is used as is. For TEAP profiles use this
+		///   property to provide the credentials; otherwise Windows prompts the
+		///   user. </remarks>
+		void SetEapCustomUserData(const tstring& Value);
+		/// <summary> Gets and sets the custom EAP user credentials XML. </summary>
+		/// <value> The custom EAP user credentials XML. </value>
+		/// <remarks> The value is used as is. For TEAP profiles use this
+		///   property to provide the credentials; otherwise Windows prompts the
+		///   user. </remarks>
+		__declspec(property(get = GetEapCustomUserData, put = SetEapCustomUserData)) tstring EapCustomUserData;
+
+		/// <summary> Gets the EAP domain name. </summary>
+		/// <returns> The EAP domain name. </returns>
+		tstring GetEapDomain() const;
+		/// <summary> Sets the EAP domain name. </summary>
+		/// <param name="Value"> The EAP domain name. </param>
+		void SetEapDomain(const tstring& Value);
+		/// <summary> Gets and sets the EAP domain name. </summary>
+		/// <value> The EAP domain name. </value>
+		__declspec(property(get = GetEapDomain, put = SetEapDomain)) tstring EapDomain;
+
+		/// <summary> Gets the EAP identity. </summary>
+		/// <returns> The EAP identity (user name). </returns>
+		tstring GetEapIdentity() const;
+		/// <summary> Sets the EAP identity. </summary>
+		/// <param name="Value"> The EAP identity (user name). </param>
+		void SetEapIdentity(const tstring& Value);
+		/// <summary> Gets and sets the EAP identity. </summary>
+		/// <value> The EAP identity (user name). </value>
+		__declspec(property(get = GetEapIdentity, put = SetEapIdentity)) tstring EapIdentity;
+
+		/// <summary> Gets the inner EAP method. </summary>
+		/// <returns> The inner (phase 2) EAP method. </returns>
+		/// <seealso cref="wclWiFiEapInnerMethod" />
+		wclWiFiEapInnerMethod GetEapInnerMethod() const;
+		/// <summary> Sets the inner EAP method. </summary>
+		/// <param name="Value"> The inner (phase 2) EAP method. </param>
+		/// <seealso cref="wclWiFiEapInnerMethod" />
+		void SetEapInnerMethod(const wclWiFiEapInnerMethod Value);
+		/// <summary> Gets and sets the inner EAP method. </summary>
+		/// <value> The inner (phase 2) EAP method. </value>
+		/// <seealso cref="wclWiFiEapInnerMethod" />
+		__declspec(property(get = GetEapInnerMethod, put = SetEapInnerMethod)) wclWiFiEapInnerMethod EapInnerMethod;
+
+		/// <summary> Gets the EAP method. </summary>
+		/// <returns> The EAP method. </returns>
+		/// <seealso cref="wclWiFiEapMethod" />
+		wclWiFiEapMethod GetEapMethod() const;
+		/// <summary> Sets the EAP method. </summary>
+		/// <param name="Value"> The EAP method. </param>
+		/// <seealso cref="wclWiFiEapMethod" />
+		void SetEapMethod(const wclWiFiEapMethod Value);
+		/// <summary> Gets and sets the EAP method. </summary>
+		/// <value> The EAP method. </value>
+		/// <seealso cref="wclWiFiEapMethod" />
+		__declspec(property(get = GetEapMethod, put = SetEapMethod)) wclWiFiEapMethod EapMethod;
+
+		/// <summary> Gets the EAP password. </summary>
+		/// <returns> The EAP password. </returns>
+		tstring GetEapPassword() const;
+		/// <summary> Sets the EAP password. </summary>
+		/// <param name="Value"> The EAP password. </param>
+		void SetEapPassword(const tstring& Value);
+		/// <summary> Gets and sets the EAP password. </summary>
+		/// <value> The EAP password. </value>
+		__declspec(property(get = GetEapPassword, put = SetEapPassword)) tstring EapPassword;
+
+		/// <summary> Gets the list of the allowed EAP server names. </summary>
+		/// <returns> The list of the allowed EAP server names. </returns>
+		/// <remarks> The builder owns the list. Use <c>Add</c>, <c>Clear</c> or
+		///   <c>Assign</c> to modify it. Do not free the list. </remarks>
+		/// <seealso cref="WCL_EAP_SERVER_NAMES" />
+		WCL_EAP_SERVER_NAMES& GetEapServerNames() const;
+		/// <summary> Gets the list of the allowed EAP server names. </summary>
+		/// <value> The list of the allowed EAP server names. </value>
+		/// <remarks> The builder owns the list. Use <c>Add</c>, <c>Clear</c> or
+		///   <c>Assign</c> to modify it. Do not free the list. </remarks>
+		/// <seealso cref="WCL_EAP_SERVER_NAMES" />
+		__declspec(property(get = GetEapServerNames)) WCL_EAP_SERVER_NAMES& EapServerNames;
+
+		/// <summary> Gets the client certificate thumbprint used by EAP-TLS. </summary>
+		/// <returns> The client certificate thumbprint (SHA-1 hash) used by EAP-TLS. </returns>
+		tstring GetEapTlsCertThumbprint() const;
+		/// <summary> Sets the client certificate thumbprint used by EAP-TLS. </summary>
+		/// <param name="Value"> The client certificate thumbprint (SHA-1 hash) used by EAP-TLS. </param>
+		void SetEapTlsCertThumbprint(const tstring& Value);
+		/// <summary> Gets and sets the client certificate thumbprint used by EAP-TLS. </summary>
+		/// <value> The client certificate thumbprint (SHA-1 hash) used by EAP-TLS. </value>
+		__declspec(property(get = GetEapTlsCertThumbprint, put = SetEapTlsCertThumbprint)) tstring EapTlsCertThumbprint;
+
+		/// <summary> Gets the SimpleCertSelection flag used by EAP-TLS. </summary>
+		/// <returns> The SimpleCertSelection flag used by EAP-TLS. </returns>
+		bool GetEapTlsSimpleCertSelection() const;
+		/// <summary> Sets the SimpleCertSelection flag used by EAP-TLS. </summary>
+		/// <param name="Value"> The SimpleCertSelection flag used by EAP-TLS. </param>
+		void SetEapTlsSimpleCertSelection(const bool Value);
+		/// <summary> Gets and sets the SimpleCertSelection flag used by EAP-TLS. </summary>
+		/// <value> The SimpleCertSelection flag used by EAP-TLS. </value>
+		__declspec(property(get = GetEapTlsSimpleCertSelection, put = SetEapTlsSimpleCertSelection)) bool EapTlsSimpleCertSelection;
+
+		/// <summary> Gets the trusted root CA thumbprint. </summary>
+		/// <returns> The trusted root CA thumbprint (SHA-1 hash). </returns>
+		tstring GetEapTrustedRootCA() const;
+		/// <summary> Sets the trusted root CA thumbprint. </summary>
+		/// <param name="Value"> The trusted root CA thumbprint (SHA-1 hash). </param>
+		void SetEapTrustedRootCA(const tstring& Value);
+		/// <summary> Gets and sets the trusted root CA thumbprint. </summary>
+		/// <value> The trusted root CA thumbprint (SHA-1 hash). </value>
+		__declspec(property(get = GetEapTrustedRootCA, put = SetEapTrustedRootCA)) tstring EapTrustedRootCA;
+
+		/// <summary> Gets the server certificate validation flag. </summary>
+		/// <returns> <c>True</c> if the server certificate is validated without
+		///   prompting the user. <c>False</c> if the user may be prompted to
+		///   accept an untrusted server certificate. </returns>
+		bool GetEapValidateServerCertificate() const;
+		/// <summary> Sets the server certificate validation flag. </summary>
+		/// <param name="Value"> <c>True</c> if the server certificate is validated without
+		///   prompting the user. <c>False</c> if the user may be prompted to
+		///   accept an untrusted server certificate. </param>
+		void SetEapValidateServerCertificate(const bool Value);
+		/// <summary> Gets and sets the server certificate validation flag. </summary>
+		/// <value> <c>True</c> if the server certificate is validated without
+		///   prompting the user. <c>False</c> if the user may be prompted to
+		///   accept an untrusted server certificate. </value>
+		__declspec(property(get = GetEapValidateServerCertificate, put = SetEapValidateServerCertificate)) bool EapValidateServerCertificate;
 	};
 
 	/// <summary> The PHY types used by the WiFi Sniffer. </summary>
@@ -5142,34 +5687,34 @@ namespace wclWiFi
 		virtual ~CwclWiFiSniffer();
 
 		/// <summary> Stops capturing WiFi frames and closes the sniffer. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Close();
-		/// <summary> Opens the sniffer and starts capturing WiFI frames. </summary>
+		/// <summary> Opens the sniffer and starts capturing Wi-Fi frames. </summary>
 		/// <param name="Id"> The WiFi interface ID that should be used for
 		///   capturing. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Open(const GUID& Id);
 		
-		/// <summary> Get the current channel. </summary>
+		/// <summary> Gets the current channel. </summary>
 		/// <param name="Channel"> On output the currently used channel. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetChannel(unsigned long& Channel) const;
 		/// <summary> Gets the WiFi adapter current MAC address. </summary>
 		/// <param name="Address"> On output the current MAC address of the WiFi
 		///   adapter used for frame capturing. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetMacAddr(__int64& Address) const;
 		/// <summary> Gets the current adapter's PHY. </summary>
 		/// <param name="Phy"> On output the currently used PHY. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclWiFiSnifferPhy" />
@@ -5177,16 +5722,16 @@ namespace wclWiFi
 		
 		/// <summary> Sets the current channel. </summary>
 		/// <param name="Channel"> The new RF channel number. </param>
-		/// <remarks> Not all adapters allow to change the channel
+		/// <remarks> Not all adapters allow changing the channel
 		///   number. </remarks>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int SetChannel(const unsigned long Channel);
 		/// <summary> Sets the current PHY. </summary>
 		/// <param name="Phy"> The new PHY. </param>
-		/// <remarks> Not all adapters allow to change the PHY. </remarks>
-		/// <returns> If the function succeed the return value is
+		/// <remarks> Not all adapters allow changing the PHY. </remarks>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="wclCommon::WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclWiFiSnifferPhy" />
@@ -5217,19 +5762,19 @@ namespace wclWiFi
 		/// <seealso cref="wclWiFiOperationMode" />
 		__declspec(property(get = GetMode)) wclWiFiOperationMode Mode;
 
-		/// <summary> Gets the value controlled how the Sniffer will work
+		/// <summary> Gets the value that controls how the Sniffer works
 		///   with the WiFi hardware interface. </summary>
-		/// <returns> The boolean controls how to work with the WiFi hardware
+		/// <returns> The Boolean value that controls how to work with the WiFi hardware
 		///   interface. </returns>
-		/// <remarks> <c>True</c> indicates that the automatically switch the given
-		///   WiFi hardware interface to the monitoring mode is disable. </remarks>
+		/// <remarks> <c>True</c> indicates that automatic switching of the given
+		///   WiFi hardware interface to the monitoring mode is disabled. </remarks>
 		bool GetDoNotChangeMode() const;
 		/// <summary> Sets the value controlled how the Sniffer will work
 		///   with the WiFi hardware interface. </summary>
-		/// <param name="Value"> The boolean controls how to work with the WiFi hardware
+		/// <param name="Value"> The Boolean value that controls how to work with the WiFi hardware
 		///   interface. </param>
-		/// <remarks> Set this property to <c>True</c> to disable automatically
-		///   switch the given WiFi hardware interface to the monitoring mode.
+		/// <remarks> Set this property to <c>True</c> to disable automatic
+		///   switching of the given WiFi hardware interface to the monitoring mode.
 		///   If this property is <c>False</c> (the default value) the Sniffer will
 		///   try to switch the given WiFi hardware interface to the
 		///   monitoring mode. </remarks>
@@ -5237,10 +5782,10 @@ namespace wclWiFi
 		void SetDoNotChangeMode(const bool Value);
 		/// <summary> Gets and sets the value controlled how the Sniffer will work
 		///   with the WiFi hardware interface. </summary>
-		/// <value> The boolean controls how to work with the WiFi hardware
+		/// <value> The Boolean value that controls how to work with the WiFi hardware
 		///   interface. </value>
-		/// <remarks> Set this property to <c>True</c> to disable automatically
-		///   switch the given WiFi hardware interface to the monitoring mode.
+		/// <remarks> Set this property to <c>True</c> to disable automatic
+		///   switching of the given WiFi hardware interface to the monitoring mode.
 		///   If this property is <c>False</c> (the default value) the Sniffer will
 		///   try to switch the given WiFi hardware interface to the
 		///   monitoring mode. </remarks>
@@ -5268,13 +5813,13 @@ namespace wclWiFi
 			wclMessageProcessingMethod MessageProcessing;
 
 		/// <summary> The event fires after the Sniffer was opened with
-		///   success. </summary>
+		///   successfully. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		wclNotifyEvent(AfterOpen);
 		/// <summary> The event fires before the Sniffer will be closed. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		wclNotifyEvent(BeforeClose);
-		/// <summary> The event fires when a new frame received. </summary>
+		/// <summary> The event fires when a new frame is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Meta"> The frame's meta data. </param>
 		/// <param name="Buffer"> The pointer to the received frame data buffer.
@@ -5287,7 +5832,7 @@ namespace wclWiFi
 		///   application's buffer. </remarks>
 		/// <seealso cref="wclWiFiSnifferFrameMetaData" />
 		wclWiFiSnifferFrameReceived(OnFrameReceived);
-		/// <summary> The event fires when a new frame received. </summary>
+		/// <summary> The event fires when a new frame is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Buffer"> The pointer to the received frame data buffer.
 		///   The pointer is valid only inside the event handler. </param>
@@ -5405,7 +5950,7 @@ namespace wclWiFi
 		
 		/* WinRT thread. */
 		
-		// Used to synchronize access to IWiFiDirectDevice object.
+		// Used to synchronize access to the IWiFiDirectDevice object.
 		CwclCriticalSection*						FCS;
 		CwclManualResetEvent*						FTerminationEvent;
 		HANDLE										FThread;
@@ -5458,7 +6003,7 @@ namespace wclWiFi
 		bool Accept(wclCommon::WinApi::IDeviceInformation* const Info);
 		// Connect to WiFi Direct device with its Device Information object.
 		int Connect(wclCommon::WinApi::IDeviceInformation* const Info);
-		// Connects to WiFi Direct device with given ID.
+		// Connects to WiFi Direct device with the given ID.
 		int Connect(const tstring& Id);
 		
 		/* Reference counting. */
@@ -5467,7 +6012,7 @@ namespace wclWiFi
 		void Release();
 		
 	public:
-		/// <summary> Creates new WiFi Direct device object. </summary>
+		/// <summary> Creates a new WiFi Direct device object. </summary>
 		/// <param name="ReceiverId"> The message receiver ID. </param>
 		/// <param name="Legacy"> The device's legacy mode. </param>
 		/// <remarks> An application must not create or destroy objects of this
@@ -5479,7 +6024,7 @@ namespace wclWiFi
 		virtual ~CwclWiFiDirectDevice();
 		
 		/// <summary> Disconnects a WiFi Direct device. </summary>
-		/// <returns> If the function succeeded the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Disconnect();
@@ -5491,20 +6036,20 @@ namespace wclWiFi
 		/// <value> The WiFi Direct device's ID. </value>
 		__declspec(property(get = GetId)) tstring Id;
 		
-		/// <summary> gets the legacy setting. </summary>
+		/// <summary> Gets the legacy setting. </summary>
 		/// <returns> <c>True</c> if the device is legacy WiFi device. <c>False</c>
 		///   if the device is WiFi Direct device. </returns>
 		bool GetLegacy() const;
-		/// <summary> gets the legacy setting. </summary>
+		/// <summary> Gets the legacy setting. </summary>
 		/// <value> <c>True</c> if the device is legacy WiFi device. <c>False</c>
 		///   if the device is WiFi Direct device. </value>
 		__declspec(property(get = GetLegacy)) bool Legacy;
 		
 		/// <summary> Gets the local IP address. </summary>
-		/// <returns> The connection's local IPD address. </returns>
+		/// <returns> The connection's local IP address. </returns>
 		tstring GetLocalAddress() const;
 		/// <summary> Gets the local IP address. </summary>
-		/// <value> The connection's local IPD address. </value>
+		/// <value> The connection's local IP address. </value>
 		__declspec(property(get = GetLocalAddress)) tstring LocalAddress;
 		
 		/// <summary> Gets the device's name. </summary>
@@ -5532,12 +6077,12 @@ namespace wclWiFi
 		
 		/// <summary> Gets the system device ID. </summary>
 		/// <returns> The WiFi Direct system device ID. </returns>
-		/// <remarks> The system device ID is how system detected the
+		/// <remarks> The system device ID is how the system detected the
 		///  device. </remarks>
 		tstring GetSystemDeviceId() const;
 		/// <summary> Gets the system device ID. </summary>
 		/// <value> The WiFi Direct system device ID. </value>
-		/// <remarks> The system device ID is how system detected the
+		/// <remarks> The system device ID is how the system detected the
 		///  device. </remarks>
 		__declspec(property(get = GetSystemDeviceId)) tstring SystemDeviceId;
 	};
@@ -5554,21 +6099,21 @@ namespace wclWiFi
 		CwclMessageReceiver*		FReceiver;
 
 	protected:
-		/// <summary> The method called when WiFi hardware has been switched off
+		/// <summary> The method is called when the WiFi hardware has been switched off
 		///   or removed. </summary>
 		/// <remarks> A derived class must override this method to handle WiFi
 		///   hardware changes. </remarks>
 		virtual void HardwareRemoved();
 		
 		/// <summary> Initializes native WLAN subsystem. </summary>
-		/// <returns> If the function succeeded the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int InitWlan();
 		/// <summary> Uninitializes native WLAN subsystem. </summary>
 		void UninitWlan();
 		
-		/// <summary> The method called when a new notification message
+		/// <summary> The method is called when a new notification message
 		///   received. </summary>
 		/// <param name="Message"> A <see cref="CwclMessage" /> object
 		///   represents a notification message. </param>
@@ -5607,18 +6152,18 @@ namespace wclWiFi
 		virtual ~CwclCustomWiFiDirectComponent();
 
 		/// <summary> Gets a message processing method that should be
-		///   used by the WiFi Sniffer. </summary>
+		///   used by the WiFi Direct Advertiser. </summary>
 		/// <returns> The message processing method. </returns>
 		/// <seealso cref="wclMessageProcessingMethod" />
 		wclMessageProcessingMethod GetMessageProcessing() const;
 		/// <summary> Sets a message processing method that should be
-		///   used by the WiFi Sniffer. </summary>
+		///   used by the WiFi Direct Advertiser. </summary>
 		/// <param name="Value"> The message processing method. </param>
 		/// <seealso cref="wclMessageProcessingMethod" />
 		/// <exception cref="wclEWiFiDirect"></exception>
 		void SetMessageProcessing(const wclMessageProcessingMethod Value);
 		/// <summary> Gets and sets a message processing method that should be
-		///   used by the WiFi Sniffer. </summary>
+		///   used by the WiFi Direct Advertiser. </summary>
 		/// <value> The message processing method. </value>
 		/// <seealso cref="wclMessageProcessingMethod" />
 		/// <exception cref="wclEWiFiDirect"></exception>
@@ -5654,8 +6199,8 @@ namespace wclWiFi
 	/// <param name="Sender"> The object initiates the event. </param>
 	/// <param name="Device"> The WiFi Direct device object. </param>
 	/// <param name="Reason"> The disconnection reason. If the <c>Reason</c>
-	///   is <see cref="WCL_E_SUCCESS" /> then the client disconnected
-	///   by call the <c>Disconnect</c> method. </param>
+	///   is <see cref="WCL_E_SUCCESS" /> the client was disconnected
+	///   by a call to the <c>Disconnect</c> method. </param>
 	/// <seealso cref="CwclWiFiDirectDevice" />
 	#define wclWiFiDirectDisconnectedEvent(_event_name_) \
 		__event void _event_name_(void* Sender, CwclWiFiDirectDevice* const Device, \
@@ -5665,7 +6210,7 @@ namespace wclWiFi
 	/// <param name="Sender"> The object initiates the event. </param>
 	/// <param name="Device"> The WiFi Direct device object. </param>
 	/// <param name="Result"> The pairing result code. If pairing completed
-	///   with success the <c>Result</c> is <see cref="WCL_E_SUCCESS" />. </param>
+	///   successfully, the <c>Result</c> is <see cref="WCL_E_SUCCESS" />. </param>
 	/// <seealso cref="CwclWiFiDirectDevice" />
 	#define wclWiFiDirectPairCompletedEvent(_event_name_) \
 		__event void _event_name_(void* Sender, CwclWiFiDirectDevice* const Device, \
@@ -5675,7 +6220,7 @@ namespace wclWiFi
 	/// <param name="Sender"> The object initiates the event. </param>
 	/// <param name="Device"> The WiFi Direct device object. </param>
 	/// <param name="Confirm"> An application must set this parameter to
-	///   <c>True</c> to confirm paring. To reject pairing an application
+	///   <c>True</c> to confirm pairing. To reject pairing an application
 	///   must set this parameter to <c>False</c>. </param>
 	/// <seealso cref="CwclWiFiDirectDevice" />
 	#define wclWiFiDirectPairConfirmEvent(_event_name_) \
@@ -5713,7 +6258,7 @@ namespace wclWiFi
 	///   prototype. </summary>
 	/// <param name="Sender"> The object initiates the event. </param>
 	/// <param name="Device"> The WiFi Direct device object. </param>
-	/// <param name="Pin"> An application must provide PIN for pairing. </param>
+	/// <param name="Pin"> An application must provide a PIN for pairing. </param>
 	/// <seealso cref="CwclWiFiDirectDevice" />
 	#define wclWiFiDirectPairProvidePinEvent(_event_name_) \
 		__event void _event_name_(void* Sender, CwclWiFiDirectDevice* const Device, \
@@ -5726,14 +6271,14 @@ namespace wclWiFi
 	protected:
 		/// <summary> Gets device object by its ID. </summary>
 		/// <param name="Id"> The WiFi Direct device's ID. </param>
-		/// <returns> If the device with given ID was found the function returns
+		/// <returns> If the device with the given ID was found the function returns
 		///   the <see cref="CwclWiFiDirectDevice" /> object. Otherwise the function
 		///   returns <c>NULL</c>. </returns>
 		/// <remarks> A derived class must override this method. </remarks>
 		/// <seealso cref="CwclWiFiDirectDevice" />
 		virtual CwclWiFiDirectDevice* FindDevice(const tstring& Id) const = 0;
 		
-		/// <summary> The method called when a new notification message
+		/// <summary> The method is called when a new notification message
 		///   received. </summary>
 		/// <param name="Message"> A <see cref="CwclMessage" /> object
 		///   represents a notification message. </param>
@@ -5754,15 +6299,15 @@ namespace wclWiFi
 		/// <summary> Fires the <c>OnDeviceDisconnected</c> event. </summary>
 		/// <param name="Device"> The WiFi Direct device object. </param>
 		/// <param name="Reason"> The disconnection reason. If the <c>Reason</c>
-		///   is <see cref="WCL_E_SUCCESS" /> then the client disconnected
-		///   by call the <c>Disconnect</c> method. </param>
+		///   is <see cref="WCL_E_SUCCESS" /> the client was disconnected
+		///   by a call to the <c>Disconnect</c> method. </param>
 		/// <seealso cref="CwclWiFiDirectDevice" />
 		virtual void DoDeviceDisconnected(CwclWiFiDirectDevice* const Device, 
 			const int Reason);
 		/// <summary> Fires the <c>OnPairComplete</c> event. </summary>
 		/// <param name="Device"> The WiFi Direct device object. </param>
 		/// <param name="Result"> The pairing result code. If pairing completed
-		///   with success the <c>Result</c> is
+		///   successfully, the <c>Result</c> is
 		///   <see cref="WCL_E_SUCCESS" />. </param>
 		/// <seealso cref="CwclWiFiDirectDevice" />
 		virtual void DoPairCompleted(CwclWiFiDirectDevice* const Device, 
@@ -5770,7 +6315,7 @@ namespace wclWiFi
 		/// <summary> Fires the <c>OnPairConfirm</c> event. </summary>
 		/// <param name="Device"> The WiFi Direct device object. </param>
 		/// <param name="Confirm"> An application must set this parameter to
-		///   <c>True</c> to confirm paring. To reject pairing an application
+		///   <c>True</c> to confirm pairing. To reject pairing an application
 		///   must set this parameter to <c>False</c>. </param>
 		/// <seealso cref="CwclWiFiDirectDevice" />
 		virtual void DoPairConfirm(CwclWiFiDirectDevice* const Device, bool& Confirm);
@@ -5798,7 +6343,7 @@ namespace wclWiFi
 			wclWiFiDirectPairingProcedure& PairingProcedure);
 		/// <summary> Fires the <c>OnPairProvidePin</c> event. </summary>
 		/// <param name="Device"> The WiFi Direct device object. </param>
-		/// <param name="Pin"> An application must provide PIN for pairing. </param>
+		/// <param name="Pin"> An application must provide a PIN for pairing. </param>
 		/// <seealso cref="CwclWiFiDirectDevice" />
 		virtual void DoPairProvidePin(CwclWiFiDirectDevice* const Device, 
 			tstring& Pin);
@@ -5821,8 +6366,8 @@ namespace wclWiFi
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Device"> The WiFi Direct device object. </param>
 		/// <param name="Reason"> The disconnection reason. If the <c>Reason</c>
-		///   is <see cref="WCL_E_SUCCESS" /> then the client disconnected
-		///   by call the <c>Disconnect</c> method. </param>
+		///   is <see cref="WCL_E_SUCCESS" /> the client was disconnected
+		///   by a call to the <c>Disconnect</c> method. </param>
 		/// <seealso cref="CwclWiFiDirectDevice" />
 		wclWiFiDirectDisconnectedEvent(OnDeviceDisconnected);
 		/// <summary> The event fires when pairing with a remote WiFi enabled device
@@ -5830,7 +6375,7 @@ namespace wclWiFi
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Device"> The WiFi Direct device object. </param>
 		/// <param name="Result"> The pairing result code. If pairing completed
-		///   with success the <c>Result</c> is <see cref="WCL_E_SUCCESS" />. </param>
+		///   successfully, the <c>Result</c> is <see cref="WCL_E_SUCCESS" />. </param>
 		/// <seealso cref="CwclWiFiDirectDevice" />
 		wclWiFiDirectPairCompletedEvent(OnPairCompleted);
 		/// <summary> The event fires when a remote WiFi enabled device requests
@@ -5838,7 +6383,7 @@ namespace wclWiFi
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Device"> The WiFi Direct device object. </param>
 		/// <param name="Confirm"> An application must set this parameter to
-		///   <c>True</c> to confirm paring. To reject pairing an application
+		///   <c>True</c> to confirm pairing. To reject pairing an application
 		///   must set this parameter to <c>False</c>. </param>
 		/// <seealso cref="CwclWiFiDirectDevice" />
 		wclWiFiDirectPairConfirmEvent(OnPairConfirm);
@@ -5870,12 +6415,12 @@ namespace wclWiFi
 		///   for pairing. An application must provide Pin. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Device"> The WiFi Direct device object. </param>
-		/// <param name="Pin"> An application must provide PIN for pairing. </param>
+		/// <param name="Pin"> An application must provide a PIN for pairing. </param>
 		/// <seealso cref="CwclWiFiDirectDevice" />
 		wclWiFiDirectPairProvidePinEvent(OnPairProvidePin);
 	};
 
-	/// <summary> The class allows to publish WiFi Direct advertisements. </summary>
+	/// <summary> The class allows publishing WiFi Direct advertisements. </summary>
 	/// <remarks> <para> Windows 10, version 1607, supports Mobile HotSpot, an
 	///   enhanced version of the mobile broadband tethering feature. If Mobile
 	///   HotSpot is running, the functionality of this class is not supported.
@@ -5931,9 +6476,9 @@ namespace wclWiFi
 		int StartListener();
 		void StopListener();
 
-		// Checks is Mobile HotSpot is running.
+		// Checks if Mobile HotSpot is running.
 		int IsHotspotRunning() const;
-		// Checks is x32 app runs on x64 platform.
+		// Checks if the x32 app runs on the x64 platform.
 		bool IsWow64() const;
 		
 		/* WinRT thread. */
@@ -5950,18 +6495,18 @@ namespace wclWiFi
 		static UINT __stdcall IsMobileHotspotRunningThread(LPVOID lpParam);
 		
 	protected:
-		/// <summary> The method called when WiFi hardware has been switched off
+		/// <summary> The method is called when the WiFi hardware has been switched off
 		///   or removed. </summary>
 		virtual void HardwareRemoved() override;
 		
 		/// <summary> Gets device object by its ID. </summary>
 		/// <param name="Id"> The WiFi Direct device's ID. </param>
-		/// <returns> If the device with given ID was found the function returns
+		/// <returns> If the device with the given ID was found the function returns
 		///   the <see cref="CwclWiFiDirectDevice" /> object. Otherwise the function
 		///   returns <c>NULL</c>. </returns>
 		virtual CwclWiFiDirectDevice* FindDevice(const tstring& Id) const override;
 		
-		/// <summary> The method called when a new notification message
+		/// <summary> The method is called when a new notification message
 		///   received. </summary>
 		/// <param name="Message"> A <see cref="CwclMessage" /> object
 		///   represents a notification message. </param>
@@ -5985,17 +6530,17 @@ namespace wclWiFi
 		///   parameter is <see cref="WCL_E_SUCCESS" /> the connection has
 		///   been established. </param>
 		/// <remarks> A derived class must always call the inherited method
-		///   if this one is override. </remarks>
+		///   if this one is overridden. </remarks>
 		/// <seealso cref="CwclWiFiDirectDevice" />
 		virtual void DoDeviceConnected(CwclWiFiDirectDevice* const Device, 
 			const int Error) override;
 		/// <summary> Fires the <c>OnDeviceDisconnected</c> event. </summary>
 		/// <param name="Device"> The WiFi Direct device object. </param>
 		/// <param name="Reason"> The disconnection reason. If the <c>Reason</c>
-		///   is <see cref="WCL_E_SUCCESS" /> then the client disconnected
-		///   by call the <c>Disconnect</c> method. </param>
+		///   is <see cref="WCL_E_SUCCESS" /> the client was disconnected
+		///   by a call to the <c>Disconnect</c> method. </param>
 		/// <remarks> A derived class must always call the inherited method
-		///   if this one is override. </remarks>
+		///   if this one is overridden. </remarks>
 		/// <seealso cref="CwclWiFiDirectDevice" />
 		virtual void DoDeviceDisconnected(CwclWiFiDirectDevice* const Device, 
 			const int Reason) override;
@@ -6011,12 +6556,12 @@ namespace wclWiFi
 		virtual ~CwclWiFiDirectAdvertiser();
 		
 		/// <summary> Starts the WiFi Direct Advertisement. </summary>
-		/// <returns> If the function succeeded the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Start();
 		/// <summary> Stops the WiFi Direct Advertisement. </summary>
-		/// <returns> If the function succeeded the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Stop();
@@ -6030,15 +6575,15 @@ namespace wclWiFi
 		///   advertising is not running. </value>
 		__declspec(property(get = GetActive)) bool Active;
 
-		/// <summary> Gets connected devices number. </summary>
+		/// <summary> Gets the connected devices number. </summary>
 		/// <returns> Number of connected WiFi Direct enabled devices. </returns>
 		size_t GetCount() const;
-		/// <summary> Gets connected devices number. </summary>
+		/// <summary> Gets the connected devices number. </summary>
 		/// <value> Number of connected WiFi Direct enabled devices. </value>
 		__declspec(property(get = GetCount)) size_t Count;
 
 		/// <summary> Gets connected device. </summary>
-		/// <param name="Index"> A connected devices' index. </param>
+		/// <param name="Index"> The connected device index. </param>
 		/// <returns> The WiFi Direct Device object. If device with given index was
 		///   not found the value is <c>NULL</c>. </returns>
 		/// <seealso cref="CwclWiFiDirectDevice" />
@@ -6050,7 +6595,7 @@ namespace wclWiFi
 		__declspec(property(get = GetDevices)) CwclWiFiDirectDevice* Devices[];
 		
 		/// <summary> Gets the autonomous group owner state. </summary>
-		/// <returns> <c>True</c> if the autonomous group owner enabled.
+		/// <returns> <c>True</c> if the autonomous group owner is enabled.
 		///   <c>False</c> otherwise. </returns>
 		/// <remarks> <para> If the Advertiser is not running reading the property returns
 		///   its default value. </para>
@@ -6058,18 +6603,18 @@ namespace wclWiFi
 		///   current value used by the Advertiser. </para> </remarks>
 		bool GetAutonomousGroupOwnerEnabled() const;
 		/// <summary> Sets the autonomous group owner state. </summary>
-		/// <param name="value"> <c>True</c> if the autonomous group owner enabled.
+		/// <param name="value"> <c>True</c> if the autonomous group owner is enabled.
 		///   <c>False</c> otherwise. </param>
-		/// <remarks> <para> If the Advertiser is not running settings this property
+		/// <remarks> <para> If the Advertiser is not running setting this property
 		///   to <c>False</c> will also set the <c>Legacy</c> property to
 		///   <c>False</c>. </para>
 		///   <para> If the Advertiser is running setting this property does
 		///   nothing and new value will be ignored. </para> </remarks>
 		void SetAutonomousGroupOwnerEnabled(const bool value);
 		/// <summary> Gets and sets the autonomous group owner state. </summary>
-		/// <value> <c>True</c> if the autonomous group owner enabled.
+		/// <value> <c>True</c> if the autonomous group owner is enabled.
 		///   <c>False</c> otherwise. </value>
-		/// <remarks> <para> If the Advertiser is not running settings this property
+		/// <remarks> <para> If the Advertiser is not running setting this property
 		///   to <c>False</c> will also set the <c>Legacy</c> property to
 		///   <c>False</c>. Reading the property returns its default value. </para>
 		///   <para> If the Advertiser is running setting this property does
@@ -6112,7 +6657,7 @@ namespace wclWiFi
 		__declspec(property(get = GetDiscoverability, put = SetDiscoverability))
 			wclWiFiDirectAdvertisementDiscoverability Discoverability;
 		
-		/// <summary> Gets the WiFi Direct Advertiser legacy node state. </summary>
+		/// <summary> Gets the WiFi Direct Advertiser legacy mode state. </summary>
 		/// <returns> The current Legacy state of the WiFi Direct
 		///   Advertiser. </returns>
 		/// <remarks> <para> This property is used only if the
@@ -6125,7 +6670,7 @@ namespace wclWiFi
 		///   <para> If the Advertiser is running reading the property returns its value
 		///   used by the Advertiser. </para> </remarks>
 		bool GetLegacy() const;
-		/// <summary> Sets the WiFi Direct Advertiser legacy node
+		/// <summary> Sets the WiFi Direct Advertiser legacy mode
 		///   state. </summary>
 		/// <param name="value"> The current Legacy state of the WiFi Direct
 		///   Advertiser. </param>
@@ -6139,7 +6684,7 @@ namespace wclWiFi
 		///   <para> If the Advertiser is running changing the property does nothing
 		///   and new value will be ignored. </para> </remarks>
 		void SetLegacy(const bool value);
-		/// <summary> Gets and sets the WiFi Direct Advertiser legacy node
+		/// <summary> Gets and sets the WiFi Direct Advertiser legacy mode
 		///   state. </summary>
 		/// <value> The current Legacy state of the WiFi Direct
 		///   Advertiser. </value>
@@ -6159,13 +6704,13 @@ namespace wclWiFi
 		/// <summary> Gets the Open Network flag. </summary>
 		/// <returns> A flag that turns Open Network mode on or off. </returns>
 		/// <remarks> <para> This property is used only if <c>Legacy</c> mode
-		///   set to <c>True</c>. If the <c>Legacy</c> is <c>False</c> the value
+		///   is set to <c>True</c>. If the <c>Legacy</c> is <c>False</c> the value
 		///   of the property will not be used. </para>
 		///   <para> Windows 10 and Windows 10 Mobile can be configured to allow
 		///   embedded mode, which allows a device to run a single app. If embedded
 		///   mode is configured, the pass phrase can be empty to support Open/None
 		///   Authentication. </para>
-		///   <para> Instead of settings the <c>Passphrase</c> property to an
+		///   <para> Instead of setting the <c>Passphrase</c> property to an
 		///   empty string an application must set <c>OpenAuth</c> property to
 		///   <c>True</c> to turn Open Authentication On. Or set the
 		///   <c>OpenAuth</c> to <c>False</c> to switch to common authentication
@@ -6179,13 +6724,13 @@ namespace wclWiFi
 		/// <summary> Sets the Open Network flag. </summary>
 		/// <param name="value"> A flag that turns Open Network mode on or off. </param>
 		/// <remarks> <para> This property is used only if <c>Legacy</c> mode
-		///   set to <c>True</c>. If the <c>Legacy</c> is <c>False</c> the value
+		///   is set to <c>True</c>. If the <c>Legacy</c> is <c>False</c> the value
 		///   of the property will not be used. </para>
 		///   <para> Windows 10 and Windows 10 Mobile can be configured to allow
 		///   embedded mode, which allows a device to run a single app. If embedded
 		///   mode is configured, the pass phrase can be empty to support Open/None
 		///   Authentication. </para>
-		///   <para> Instead of settings the <c>Passphrase</c> property to an
+		///   <para> Instead of setting the <c>Passphrase</c> property to an
 		///   empty string an application must set <c>OpenAuth</c> property to
 		///   <c>True</c> to turn Open Authentication On. Or set the
 		///   <c>OpenAuth</c> to <c>False</c> to switch to common authentication
@@ -6199,13 +6744,13 @@ namespace wclWiFi
 		/// <summary> Gets and sets the Open Network flag. </summary>
 		/// <value> A flag that turns Open Network mode on or off. </value>
 		/// <remarks> <para> This property is used only if <c>Legacy</c> mode
-		///   set to <c>True</c>. If the <c>Legacy</c> is <c>False</c> the value
+		///   is set to <c>True</c>. If the <c>Legacy</c> is <c>False</c> the value
 		///   of the property will not be used. </para>
 		///   <para> Windows 10 and Windows 10 Mobile can be configured to allow
 		///   embedded mode, which allows a device to run a single app. If embedded
 		///   mode is configured, the pass phrase can be empty to support Open/None
 		///   Authentication. </para>
-		///   <para> Instead of settings the <c>Passphrase</c> property to an
+		///   <para> Instead of setting the <c>Passphrase</c> property to an
 		///   empty string an application must set <c>OpenAuth</c> property to
 		///   <c>True</c> to turn Open Authentication On. Or set the
 		///   <c>OpenAuth</c> to <c>False</c> to switch to common authentication
@@ -6221,7 +6766,7 @@ namespace wclWiFi
 		/// <returns> A pass phrase used by non-WiFi Direct clients
 		///   to connect to this access point in "legacy mode". </returns>
 		/// <remarks> <para> This property is used only if <c>Legacy</c> mode
-		///   set to <c>True</c>. If the <c>Legacy</c> is <c>False</c> the value
+		///   is set to <c>True</c>. If the <c>Legacy</c> is <c>False</c> the value
 		///   of the property will not be used. </para>
 		///   <para> If the Advertiser is not running reading the property returns its current
 		///   value. </para>
@@ -6236,10 +6781,10 @@ namespace wclWiFi
 		/// <param name="value"> A pass phrase used by non-WiFi Direct clients
 		///   to connect to this access point in "legacy mode". </param>
 		/// <remarks> <para> This property is used only if <c>Legacy</c> mode
-		///   set to <c>True</c>. If the <c>Legacy</c> is <c>False</c> the value
+		///   is set to <c>True</c>. If the <c>Legacy</c> is <c>False</c> the value
 		///   of the property will not be used. </para>
 		///   <para> If the Advertiser is not running setting the property
-		///   changes it current value. </para>
+		///   changes its current value. </para>
 		///   <para> If the Advertiser is running settings the property does
 		///   nothing and new value will be ignored. </para> </remarks>
 		void SetPassphrase(const tstring& value);
@@ -6247,10 +6792,10 @@ namespace wclWiFi
 		/// <value> A pass phrase used by non-WiFi Direct clients
 		///   to connect to this access point in "legacy mode". </value>
 		/// <remarks> <para> This property is used only if <c>Legacy</c> mode
-		///   set to <c>True</c>. If the <c>Legacy</c> is <c>False</c> the value
+		///   is set to <c>True</c>. If the <c>Legacy</c> is <c>False</c> the value
 		///   of the property will not be used. </para>
 		///   <para> If the Advertiser is not running setting the property
-		///   changes it current value. Reading the property returns its current
+		///   changes its current value. Reading the property returns its current
 		///   value. </para>
 		///   <para> If the Advertiser is running settings the property does
 		///   nothing and new value will be ignored. If the <c>Legacy</c> is
@@ -6322,8 +6867,8 @@ namespace wclWiFi
 	///   prototype. </summary>
 	/// <param name="Sender"> The object initiates the event. </param>
 	/// <param name="Device"> The WiFi Direct device object. </param>
-	/// <param name="Accept"> An application must set this to <c>false</c> to
-	///   reject connection request. Setting it to <c>true</c> (the default value)
+	/// <param name="Accept"> An application must set this to <c>False</c> to
+	///   reject connection request. Setting it to <c>True</c> (the default value)
 	///   accepts connection. </param>
 	/// <seealso cref="CwclWiFiDirectDevice" />
 	#define wclWiFiDirectSoftAPAcceptEvent(_event_name_) \
@@ -6372,7 +6917,7 @@ namespace wclWiFi
 	typedef std::list<tstring> CwclWiFiDevicesList;
 
 	/// <summary> The component represents the WiFi Direct Legacy Soft AP. </summary>
-	/// <remarks> <para> An application can use the <c>TwclWiFiSoftAP</c>
+	/// <remarks> <para> An application can use the <c>CwclWiFiSoftAP</c>
 	///   component if needs to run Hosted Network (Legacy Soft AP) on a WiFi
 	///   adapter that does not support Native WiFi Hosted network features and
 	///   supports only WiFi Direct features. </para>
@@ -6409,8 +6954,8 @@ namespace wclWiFi
 		/// <summary> Fires the <c>OnDeviceAccept</c> event. </summary>
 		/// <param name="Device"> A <see cref="CwclWiFiDirectDevice" /> object
 		///   represents remote WiFi Direct enabled device. </param>
-		/// <param name="Accept"> An application must set this to <c>false</c> to
-		///   reject connection request. Setting it to <c>true</c> (the default
+		/// <param name="Accept"> An application must set this to <c>False</c> to
+		///   reject connection request. Setting it to <c>True</c> (the default
 		///   value) accepts connection. </param>
 		/// <seealso cref="CwclWiFiDirectDevice" />
 		virtual void DoDeviceAccept(CwclWiFiDirectDevice* const Device, bool& Accept);
@@ -6451,7 +6996,7 @@ namespace wclWiFi
 		///   empty string the auto generated random passphrase will be
 		///   used. An application ca read the current Passphrase of the Soft AP by
 		///   calling <c>GetPassphrase</c> method. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Start(const tstring& Ssid, const tstring& Passphrase);
@@ -6461,27 +7006,27 @@ namespace wclWiFi
 		///   string the auto generated SSID will be used. An application can read
 		///   the current SSID of the Soft AP by calling <c>GetSsid</c>
 		///   method. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Start(const tstring& Ssid);
 		/// <summary> Stops the WiFi Direct Legacy Soft AP. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Stop();
 		
 		/// <summary> Reads the Soft AP passphrase. </summary>
-		/// <param name="Passphrase"> If the function succeed on output contains
+		/// <param name="Passphrase"> If the function succeeds, on output it contains
 		///   the running Soft AP passphrase. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetPassphrase(tstring& Passphrase) const;
 		/// <summary> Reads the Soft AP SSID. </summary>
-		/// <param name="Ssid"> If the function succeed on output contains the
+		/// <param name="Ssid"> If the function succeeds, on output it contains the
 		///   running Soft AP SSID. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetSsid(tstring& Ssid) const;
@@ -6495,7 +7040,7 @@ namespace wclWiFi
 		/// <remarks> If the method returns
 		///   <c>WCL_E_WIFI_INTERFACE_IP_NOT_CONFIGURED</c> then the interface uses
 		///   system default settings. </remarks>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetIpSettings(tstring& Address, tstring& Mask, tstring& Gateway,
@@ -6506,13 +7051,13 @@ namespace wclWiFi
 		/// <param name="Gateway"> The default gateway address. </param>
 		/// <param name="Dns1"> The first DNS server address. </param>
 		/// <param name="Dns2"> The second DNS server address. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int SetIpSettings(const tstring& Address, const tstring& Mask, const tstring& Gateway, 
 			const tstring& Dns1, const tstring& Dns2);
 		/// <summary> Resets IP settings to its system default values. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int ResetIpSettings();
@@ -6575,22 +7120,22 @@ namespace wclWiFi
 		__declspec(property(get = GetMessageProcessing, put = SetMessageProcessing))
 			wclMessageProcessingMethod MessageProcessing;
 
-		/// <summary> The event fires when new device is trying to connected to the
-		///   WiFI Direct Soft AP. </summary>
+		/// <summary> The event fires when new device is trying to connect to the
+		///   Wi-Fi Direct Soft AP. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Device"> The WiFi Direct device object. </param>
-		/// <param name="Accept"> An application must set this to <c>false</c> to
-		///   reject connection request. Setting it to <c>true</c> (the default value)
+		/// <param name="Accept"> An application must set this to <c>False</c> to
+		///   reject connection request. Setting it to <c>True</c> (the default value)
 		///   accepts connection. </param>
 		/// <seealso cref="CwclWiFiDirectDevice" />
 		wclWiFiDirectSoftAPAcceptEvent(OnDeviceAccept);
-		/// <summary> The event fires when new device is connected to the WiFI
+		/// <summary> The event fires when new device is connected to the Wi-Fi
 		///   Direct Soft AP. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Device"> The WiFi Direct device object. </param>
 		/// <seealso cref="CwclWiFiDirectDevice" />
 		wclWiFiDirectSoftAPConnectedEvent(OnDeviceConnected);
-		/// <summary> The event fires when new device is connected to the WiFI
+		/// <summary> The event fires when new device is connected to the Wi-Fi
 		///   Direct Soft AP. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Device"> The WiFi Direct device object. </param>
@@ -6598,13 +7143,13 @@ namespace wclWiFi
 		/// <seealso cref="CwclWiFiDirectDevice" />
 		wclWiFiDirectSoftAPConnectErrorEvent(OnDeviceConnectError);
 		/// <summary> The event fires when the WiFi Direct device is disconnected
-		///   from the WiFI Direct Soft AP. </summary>
+		///   from the Wi-Fi Direct Soft AP. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Device"> The WiFi Direct device object. </param>
 		/// <seealso cref="CwclWiFiDirectDevice" />
 		wclWiFiDirectSoftAPDisconnectedEvent(OnDeviceDisconnected);
-		/// <summary> The event fires when the Soft AP has been started with
-		///   success. </summary>
+		/// <summary> The event fires when the Soft AP has been started
+		///   successfully. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		wclNotifyEvent(OnStarted);
 		/// <summary> The event fires when the Soft AP has been stopped. </summary>
@@ -6618,20 +7163,20 @@ namespace wclWiFi
 	/// <param name="Name"> The name of the remote WiFi Direct device. </param>
 	#define wclWiFiDirectDeviceFoundEvent(_event_name_) \
 		__event void _event_name_(void* Sender, const tstring& Id, const tstring& Name)
-	/// <summary> The <c>OnDiscovringCompleted</c> event handler
+	/// <summary> The <c>OnDiscoveringCompleted</c> event handler
 	///   prototype. </summary>
 	/// <param name="Sender"> The object initiates the event. </param>
 	/// <param name="Error"> The discovering result code. If the <c>Error</c>
-	///   parameter is <see cref="WCL_E_SUCCESS" /> the discovering completed with
-	///   success. </param>
+	///   parameter is <see cref="WCL_E_SUCCESS" /> the discovering completed
+	///   successfully. </param>
 	#define wclWiFiDirectDiscoveringCompletedEvent(_event_name_) \
 		__event void _event_name_(void* Sender, const int Error)
 
 	/// <summary> The type represents a paired WiFi Direct devices list. </summary>
 	typedef std::list<tstring>	WCL_WFD_DEVICES;
 
-	/// <summary> The component allows you application to enumerate (discover)
-	///   nearby WiFi Direct Devices, </summary>
+	/// <summary> The component allows your application to enumerate (discover)
+	///   nearby WiFi Direct Devices. </summary>
 	/// <seealso cref="CwclCustomWiFiDirectComponent" />
 	class CwclWiFiDirectDeviceWatcher : public CwclCustomWiFiDirectComponent
 	{
@@ -6670,11 +7215,11 @@ namespace wclWiFi
 		void EnumPairedDevicesThreadProc();
 		
 	protected:
-		/// <summary> The method called when WiFi hardware has been switched off
+		/// <summary> The method is called when the WiFi hardware has been switched off
 		///   or removed. </summary>
 		virtual void HardwareRemoved() override;
 		
-		/// <summary> The method called when a new notification message
+		/// <summary> The method is called when a new notification message
 		///   received. </summary>
 		/// <param name="Message"> A <see cref="CwclMessage" /> object
 		///   represents a notification message. </param>
@@ -6701,39 +7246,39 @@ namespace wclWiFi
 		CwclWiFiDirectDeviceWatcher();
 		
 		/// <summary> Starts discovering for nearby WiFi Direct devices. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Discover();
 		/// <summary> Terminates discovering for nearby WiFi Direct
 		///   devices. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Terminate();
 		
-		/// <summary> Gets The WiFi Direct device's pairing status. </summary>
+		/// <summary> Gets the WiFi Direct device's pairing status. </summary>
 		/// <param name="Id"> The WiFi Direct device's ID. </param>
-		/// <param name="Paired"> If the method completed with success on output
+		/// <param name="Paired"> If the method completes successfully, on output it
 		///   contains information about WiFi Direct pairing status. <c>True</c> if
 		///   the WiFi Direct device is paired. <c>False</c> otherwise. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int IsPaired(const tstring& Id, bool& Paired);
-		/// <summary> Unpair a WiFi  Direct device. </summary>
+		/// <summary> Unpairs a WiFi Direct device. </summary>
 		/// <param name="Id"> The WiFi Direct device's ID. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Unpair(const tstring& Id);
 		/// <summary> Enumerates paired WiFi Direct devices. </summary>
 		/// <param name="Devices"> The StringList object that will be filled with
 		///   found paired WiFi Direct devices IDs. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
-		/// <remarks> A called is responsible to create the <c>Devices</c>
+		/// <remarks> A caller is responsible to create the <c>Devices</c>
 		///   StringList object before calling the method and to destroy it after
 		///   usage. The <c>Devices</c> list will be cleared before filled with
 		///   found devices IDs. </remarks>
@@ -6759,8 +7304,8 @@ namespace wclWiFi
 		///   devices has been completed. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Error"> The discovering result code. If the <c>Error</c>
-		///   parameter is <see cref="WCL_E_SUCCESS" /> the discovering completed with
-		///   success. </param>
+		///   parameter is <see cref="WCL_E_SUCCESS" /> the discovering completed
+		///   successfully. </param>
 		wclWiFiDirectDiscoveringCompletedEvent(OnDiscoveringCompleted);
 		/// <summary> The event fires when discovering for nearby WiFi Direct
 		///   devices has been started. </summary>
@@ -6768,7 +7313,7 @@ namespace wclWiFi
 		wclNotifyEvent(OnDiscoveringStarted);
 	};
 
-	/// <summary> The WiFi Direct Client allows to connect to other WiFi Direct
+	/// <summary> The WiFi Direct Client allows connecting to other WiFi Direct
 	///   devices. </summary>
 	/// <seealso cref="CwclWiFiDirectConnectionComponent" />
 	class CwclWiFiDirectClient : public CwclWiFiDirectConnectionComponent
@@ -6779,13 +7324,13 @@ namespace wclWiFi
 		CwclWiFiDirectDevice*	FDevice;
 		
 	protected:
-		/// <summary> The method called when WiFi hardware has been switched off
+		/// <summary> The method is called when the WiFi hardware has been switched off
 		///   or removed. </summary>
 		virtual void HardwareRemoved() override;
 		
 		/// <summary> Gets device object by its ID. </summary>
 		/// <param name="Id"> The WiFi Direct device's ID. </param>
-		/// <returns> If the device with given ID was found the function returns
+		/// <returns> If the device with the given ID was found the function returns
 		///   the <see cref="CwclWiFiDirectDevice" /> object. Otherwise the function
 		///   returns <c>NULL</c>. </returns>
 		/// <seealso cref="CwclWiFiDirectDevice" />
@@ -6802,8 +7347,8 @@ namespace wclWiFi
 		/// <summary> Fires the <c>OnDeviceDisconnected</c> event. </summary>
 		/// <param name="Device"> The WiFi Direct device object. </param>
 		/// <param name="Reason"> The disconnection reason. If the <c>Reason</c>
-		///   is <see cref="WCL_E_SUCCESS" /> then the client disconnected
-		///   by call the <c>Disconnect</c> method. </param>
+		///   is <see cref="WCL_E_SUCCESS" /> the client was disconnected
+		///   by a call to the <c>Disconnect</c> method. </param>
 		/// <seealso cref="CwclWiFiDirectDevice" />
 		virtual void DoDeviceDisconnected(CwclWiFiDirectDevice* const Device, 
 			const int Reason) override;
@@ -6814,13 +7359,13 @@ namespace wclWiFi
 		
 		/// <summary> Connect to remote WiFi Direct device. </summary>
 		/// <param name="Id"> The WiFi Direct device's ID. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Connect(const tstring& Id);
 		/// <summary> Disconnect from the connected remote WiFi Direct
 		///   device. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Disconnect();
@@ -6856,7 +7401,7 @@ namespace wclWiFi
 		mhsUnknown,
 		/// <summary> Mobile HotSpot is up and running. </summary>
 		mhsOn,
-		/// <summary> Mobile HotSpot if turned off. </summary>
+		/// <summary> Mobile HotSpot is turned off. </summary>
 		mhsOff,
 		/// <summary> The Mobile HotSpot is currently in transition between the
 		///   <c>On</c> and <c>Off</c> states. </summary>
@@ -6890,7 +7435,7 @@ namespace wclWiFi
 	/// <seealso cref="wclMobileHotspotClient" />
 	typedef std::list<wclMobileHotspotClient> wclMobileHotspotClients;
 
-	/// <summary> The class allows to control Mobile HotSpot feature on Windows 10
+	/// <summary> The class allows controlling the Mobile HotSpot feature on Windows 10
 	///   platform. </summary>
 	class CwclMobileHotspot
 	{
@@ -6928,65 +7473,65 @@ namespace wclWiFi
 		
 		/// <summary> Closes the Mobile HotSpot API and uninitializes the
 		///   component. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> The method does not change current Mobile HotSpot state.
-		///   The method simple releases the Mobile HotSpot API. </remarks>
+		///   The method simply releases the Mobile HotSpot API. </remarks>
 		int Close();
 		/// <summary> Opens the Mobile HotSpot API and initializes the
 		///   component. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> The method does not change current Mobile HotSpot state.
-		///   The method simple initializes the Mobile HotSpot API. </remarks>
+		///   The method simply initializes the Mobile HotSpot API. </remarks>
 		int Open();
 		
 		/// <summary> Starts the Mobile HotSpot. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Start();
 		/// <summary> Stops the Mobile HotSpot. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Stop();
 		
 		/// <summary> Gets the current Mobile HotSpot state. </summary>
-		/// <param name="State"> If the function completed with success on output
-		///   the parameter contains the current Mobile HotSpot state. </param>
-		/// <returns> If the function succeed the return value is
+		/// <param name="State"> If the function completes successfully, on output it
+		///   contains the current Mobile HotSpot state. </param>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclMobileHotspotState" />
 		int GetState(wclMobileHotspotState& State) const;
 		
 		/// <summary> Gets the AP SSID. </summary>
-		/// <param name="Ssid"> If the method completed with success on output
+		/// <param name="Ssid"> If the method completes successfully, on output it
 		///   contains the current SSID. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetSsid(tstring& Ssid) const;
 		/// <summary> Sets the AP SSID. </summary>
 		/// <param name="Ssid"> The new SSID. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int SetSsid(const tstring& Ssid);
 		
 		/// <summary> Gets the AP passphrase. </summary>
-		/// <param name="Passphrase"> If the method completed with success on output
+		/// <param name="Passphrase"> If the method completes successfully, on output it
 		///   contains the current passphrase. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetPassphrase(tstring& Passphrase) const;
 		/// <summary> Sets the AP passphrase. </summary>
 		/// <param name="Passphrase"> The new passphrase. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int SetPassphrase(const tstring& Passphrase);
@@ -6995,14 +7540,14 @@ namespace wclWiFi
 		///   wireless frequency band. </summary>
 		/// <param name="Band"> A <see cref="wclMobileHotspotBand" /> constant,
 		///   specifying the frequency band to query about. </param>
-		/// <param name="Supported"> If the function completed with success
-		///   on output contains a Boolean indicates if specified band is supported
+		/// <param name="Supported"> If the function completes successfully
+		///   on output it contains a Boolean that indicates if the specified band is supported
 		///   or not. <c>True</c> if the frequency band is supported, otherwise
 		///   <c>False</c>. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
-		/// <remarks> <para> For single band WiFi adapter this method may returns
+		/// <remarks> <para> For single band WiFi adapter this method may return
 		///   <c>False</c> for both bands. </para>
 		///   <para> This feature is supported on Windows 10 2004 and
 		///   above. </para> </remarks>
@@ -7010,10 +7555,10 @@ namespace wclWiFi
 		int IsBandSupported(const wclMobileHotspotBand Band, bool& Supported) const;
 		/// <summary> Gets the wireless frequency band of the WiFi Mobile
 		///   HotSpot. </summary>
-		/// <param name="Band"> If the function completed with success on output
-		///   contain a <see cref="wclMobileHotspotBand" /> constant,
+		/// <param name="Band"> If the function completes successfully, on output it
+		///   contains a <see cref="wclMobileHotspotBand" /> constant,
 		///   specifying the current frequency band. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> This feature is supported on Windows 10 2004 and
@@ -7025,7 +7570,7 @@ namespace wclWiFi
 		///   adapter allows configuring a specific frequency band. </summary>
 		/// <param name="Band"> A <see cref="wclMobileHotspotBand" /> constant,
 		///   specifying the frequency band. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> This feature is supported on Windows 10 2004 and
@@ -7035,24 +7580,24 @@ namespace wclWiFi
 
 		/// <summary> Gets the maximum number of client connections over a
 		///   Mobile HotSpot. </summary>
-		/// <param name="Count"> If the method completed with success on output
+		/// <param name="Count"> If the method completes successfully, on output it
 		///   contains the maximum number of client connections. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetMaxClientCount(unsigned long& Count) const;
 		/// <summary> Gets the current number of connected clients on the Mobile
 		///   HotSpot. </summary>
-		/// <param name="Count"> If the method completed with success on output
+		/// <param name="Count"> If the method completes successfully, on output it
 		///   contains the current number of connected clients. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetClientCount(unsigned long& Count) const;
 		/// <summary> Gets the list of connected clients. </summary>
-		/// <param name="Clients"> If the function completed with success on output
+		/// <param name="Clients"> If the function completes successfully, on output it
 		///   contains the array for currently connected clients. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclMobileHotspotClients" />
@@ -7062,18 +7607,18 @@ namespace wclWiFi
 		///   enabled. If enabled, Mobile HotSpot turns off automatically in 5
 		///   minutes after the last peer of the tethering connection goes
 		///   away. </summary>
-		/// <param name="Enabled"> If the method completed with success on output
-		///   contains a Boolean indicates current NoConnectionTimeout state.
+		/// <param name="Enabled"> If the method completes successfully, on output it
+		///   contains a Boolean that indicates the current NoConnectionTimeout state.
 		///   <c>True</c> if the NoConnections timeout is enabled, otherwise
 		///   <c>False</c>. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> This feature is supported on Windows 10 2004 and
 		///   above. </remarks>
 		int IsNoConnectionsTimeoutEnabled(bool& Enabled);
 		/// <summary> Disables the NoConnections timeout. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> This feature is supported on Windows 10 2004 and
@@ -7082,7 +7627,7 @@ namespace wclWiFi
 		/// <summary> Enables the NoConnections timeout. This means that Mobile
 		///   HotSpot turns off automatically in 5 minutes after the last peer of
 		///   the tethering connection goes away. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> This feature is supported on Windows 10 2004 and
@@ -7093,14 +7638,14 @@ namespace wclWiFi
 		/// <returns> Returns <c>True</c> if the Mobile HotSpot component is
 		///   opened. </returns>
 		/// <remarks> This property does not indicate the real status of the
-		///   Mobile HotSpot on this system. To get Mobile HotSpot state use
+		///   Mobile HotSpot on this system. To get the Mobile HotSpot state use
 		///   <c>GetState</c> method. </remarks>
 		bool GetActive() const;
 		/// <summary> Gets the Mobile HotSpot component state. </summary>
 		/// <value> Returns <c>True</c> if the Mobile HotSpot component is
 		///   opened. </value>
 		/// <remarks> This property does not indicate the real status of the
-		///   Mobile HotSpot on this system. To get Mobile HotSpot state use
+		///   Mobile HotSpot on this system. To get the Mobile HotSpot state use
 		///   <c>GetState</c> method. </remarks>
 		__declspec(property(get = GetActive)) bool Active;
 		
@@ -7131,18 +7676,18 @@ namespace wclWiFi
 			wclWiFiInformationElements& Elements) const;
 		
 	public:
-		/// <summary> Creates new parser object. </summary>
+		/// <summary> Creates a new parser object. </summary>
 		CwclWiFiDriParser();
 		/// <summary> Frees the object. </summary>
 		virtual ~CwclWiFiDriParser();
 
 		/// <summary> Extracts DRI messages from BSS information elements. </summary>
 		/// <param name="Bss"> The WiFi BSS data. </param>
-		/// <param name="Messages"> If the method completed with success on output
-		///   contains the DRI messages list. An application is responsible to free
-		///   the returned list. If no one DRI message found the returning value
-		///   is the empty list. </param>
-		/// <returns> If the function succeed the return value is
+		/// <param name="Messages"> If the method completes successfully, on output it
+		///   contains the DRI messages list. An application is responsible for freeing
+		///   the returned list. If no DRI message is found, the return value
+		///   is an empty list. </param>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclWiFiBss" />
@@ -7151,11 +7696,11 @@ namespace wclWiFi
 		/// <summary> Extracts DRI messages from information elements raw
 		///   data. </summary>
 		/// <param name="Raw"> The IE raw data. </param>
-		/// <param name="Messages"> If the method completed with success on output
-		///   contains the DRI messages list. An application is responsible to free
-		///   the returned list. If no one DRI message found the returning value
-		///   is the empty list. </param>
-		/// <returns> If the function succeed the return value is
+		/// <param name="Messages"> If the method completes successfully, on output it
+		///   contains the DRI messages list. An application is responsible for freeing
+		///   the returned list. If no DRI message is found, the return value
+		///   is an empty list. </param>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclWiFiIeRawData" />

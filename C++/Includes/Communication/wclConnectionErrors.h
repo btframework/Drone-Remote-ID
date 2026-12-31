@@ -35,9 +35,9 @@ namespace wclCommunication
 	const int WCL_E_CONNECTION_UNABLE_CREATE_CONNECTION_COMPLETE_EVENT = WCL_E_CONNECTION_BASE + 0x0003;
 	/// <summary> Unable to create communication thread. </summary>
 	const int WCL_E_CONNECTION_UNABLE_START_COMMUNICATION = WCL_E_CONNECTION_BASE + 0x0004;
-	/// <summary> The connection has been terminated by unknown reason. </summary>
+	/// <summary> The connection has been terminated for an unknown reason. </summary>
 	const int WCL_E_CONNECTION_TERMINATED = WCL_E_CONNECTION_BASE + 0x0005;
-	/// <summary> The connection has been terminated by user. </summary>
+	/// <summary> The connection has been terminated by the user. </summary>
 	const int WCL_E_CONNECTION_TERMINATED_BY_USER = WCL_E_CONNECTION_BASE + 0x0006;
 	/// <summary> Unable to create a communication thread initialization event. </summary>
 	const int WCL_E_CONNECTION_UNABLE_CREATE_INIT_EVENT = WCL_E_CONNECTION_BASE + 0x0007;
@@ -45,7 +45,7 @@ namespace wclCommunication
 	const int WCL_E_CONNECTION_CLOSED = WCL_E_CONNECTION_BASE + 0x0008;
 	/// <summary> Unexpected error. </summary>
 	const int WCL_E_CONNECTION_UNEXPECTED = WCL_E_CONNECTION_BASE + 0x0009;
-	/// <summary> A server was not able to create or init client connection instance. </summary>
+	/// <summary> A server was not able to create or initialize a client connection instance. </summary>
 	const int WCL_E_CONNECTION_UNABLE_CREATE_OR_INIT_CLIENT = WCL_E_CONNECTION_BASE + 0x000A;
 	/// <summary> A server was not able to find a specific client connection class. </summary>
 	const int WCL_E_CONNECTION_UNABLE_FIND_CLIENT_CLASS = WCL_E_CONNECTION_BASE + 0x000B;
@@ -132,7 +132,7 @@ namespace wclCommunication
 	const int WCL_E_OBEX_SEE_OTHER = WCL_E_OBEX_BASE + 0x000D;
 	/// <summary> Indicates that the resource has not been modified since the
 	///   version specified by the request headers If-Modified-Since or
-	///   If-None-Match. In such case, there is no need to retransmit the resource
+	///   If-None-Match. In such a case, there is no need to retransmit the resource
 	///   since the client still has a previously-downloaded copy. </summary>
 	/// <remarks> This status code is not an error but indicates the client must
 	///   take additional action to complete the request. </remarks>
@@ -208,15 +208,14 @@ namespace wclCommunication
 	///   invalid response from the upstream server. </summary>
 	const int WCL_E_OBEX_BAD_GATEWAY = WCL_E_OBEX_BASE + 0x0022;
 	/// <summary> The server is currently unavailable (because it is overloaded or
-	///   down for maintenance). Generally, this is a temporary state.
-	///  Also this error indicates that wrong Connect ID or Target
-	///   used. </summary>
+	///   down for maintenance). Generally, this is a temporary state. Also,
+	///   this error indicates that a wrong Connect ID or Target was used. </summary>
 	const int WCL_E_OBEX_SERVICE_UNAVAILABLE = WCL_E_OBEX_BASE + 0x0023;
 	/// <summary> The server was acting as a gateway or proxy and did not receive
 	///   a timely response from the upstream server. </summary>
 	const int WCL_E_OBEX_GATEWAY_TIMEOUT = WCL_E_OBEX_BASE + 0x0024;
 	/// <summary> The server does not support the HTTP protocol version used in
-	///   the request.[ </summary>
+	///   the request. </summary>
 	const int WCL_E_OBEX_HTTP_VERSION_NOT_SUPPORTED = WCL_E_OBEX_BASE + 0x0025;
 	/// <summary> Indicates that the client requests that something be placed into
 	///   a database but the database is full (cannot take more data). </summary>
@@ -229,8 +228,8 @@ namespace wclCommunication
 	const int WCL_E_OBEX_OPERATION_TERMINATED_BY_DISCONNECT = WCL_E_OBEX_BASE + 0x0028;
 	/// <summary> The current operation has been terminated by a user. </summary>
 	const int WCL_E_OBEX_OPERATION_TERMINATED_BY_USER = WCL_E_OBEX_BASE + 0x0029;
-	/// <summary> The operation can not be executed at this time. This error
-	///   appears if for example an application calls Terminate for Connect,
+	/// <summary> The operation cannot be executed at this time. This error
+	///   appears if, for example, an application calls Terminate for Connect,
 	///   Disconnect or SetPath operations. </summary>
 	const int WCL_E_OBEX_INVALID_OPERATION_SEQUENCE = WCL_E_OBEX_BASE + 0x002A;
 	/// <summary> The error code indicates that the OBEX session has been
@@ -261,7 +260,7 @@ namespace wclCommunication
 	class wclEConnection : public wclException
 	{
 	public:
-		/// <summary> Creates new exception object. </summary>
+		/// <summary> Creates a new exception object. </summary>
 		/// <param name="msg"> The exception message. </param>
 		wclEConnection(const char* msg) : wclException(msg) { };
 	};
@@ -271,19 +270,19 @@ namespace wclCommunication
 	class wclEClientConnection : public wclEConnection
 	{
 	public:
-		/// <summary> Creates new exception object. </summary>
+		/// <summary> Creates a new exception object. </summary>
 		/// <param name="msg"> The exception message. </param>
 		wclEClientConnection(const char* msg) : wclEConnection(msg) { };
 	};
 
-	/// <summary> The exception raises when an application tries to change
+	/// <summary> The exception is raised when an application tries to change
 	///   any property of already active (connecting or connected) client
 	///   component. </summary>
 	/// <seealso cref="wclEClientConnection" />
 	class wclEClientActive : public wclEClientConnection
 	{
 	public:
-		/// <summary> Creates new exception object. </summary>
+		/// <summary> Creates a new exception object. </summary>
 		/// <param name="msg"> The exception message. </param>
 		wclEClientActive(const char* msg) : wclEClientConnection(msg) { };
 	};
@@ -293,18 +292,18 @@ namespace wclCommunication
 	class wclEServerConnection : public wclEConnection
 	{
 	public:
-		/// <summary> Creates new exception object. </summary>
+		/// <summary> Creates a new exception object. </summary>
 		/// <param name="msg"> The exception message. </param>
 		wclEServerConnection(const char* msg) : wclEConnection(msg) { };
 	};
 
-	/// <summary> The exception raises when an application tries to change
+	/// <summary> The exception is raised when an application tries to change
 	///   any property of already active (listening) server component. </summary>
 	/// <seealso cref="wclEServerConnection" />
 	class wclEServerActive : public wclEServerConnection
 	{
 	public:
-		/// <summary> Creates new exception object. </summary>
+		/// <summary> Creates a new exception object. </summary>
 		/// <param name="msg"> The exception message. </param>
 		wclEServerActive(const char* msg) : wclEServerConnection(msg) { };
 	};
@@ -314,7 +313,7 @@ namespace wclCommunication
 	class wclEServerClientConnection : public wclEServerConnection
 	{
 	public:
-		/// <summary> Creates new exception object. </summary>
+		/// <summary> Creates a new exception object. </summary>
 		/// <param name="msg"> The exception message. </param>
 		wclEServerClientConnection(const char* msg) : wclEServerConnection(msg) { };
 	};

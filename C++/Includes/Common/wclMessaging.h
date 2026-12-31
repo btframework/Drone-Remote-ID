@@ -76,7 +76,7 @@ namespace wclCommon
 		unsigned long		FProcessed;
 		
 	public:
-		/// <summary> Creates new message object. </summary>
+		/// <summary> Creates a new message object. </summary>
 		/// <param name="Id"> The message ID. </param>
 		/// <param name="Category"> The message category ID. </param>
 		/// <seealso cref="wclMessageCategory" />
@@ -111,30 +111,30 @@ namespace wclCommon
 		/// <value> The message ID. </value>
 		__declspec(property(get = GetId)) unsigned char Id;
 
-		/// <summary> Gets message created timestamp. </summary>
+		/// <summary> Gets the message creation timestamp. </summary>
 		/// <returns> The timestamp in ticks when the message was created. </returns>
 		unsigned long GetCreated() const;
-		/// <summary> Gets message created timestamp. </summary>
+		/// <summary> Gets the message creation timestamp. </summary>
 		/// <value> The timestamp in ticks when the message was created. </value>
 		__declspec(property(get = GetCreated)) unsigned long Created;
 		
 		/// <summary> Gets the message queued timestamp. </summary>
-		/// <returns> The timestamp in ticks when the message was placed to the
+		/// <returns> The timestamp in ticks when the message was placed in the
 		///   messages queue. If the value is 0 then the message was not
 		///   queued. </returns>
 		unsigned long GetQueued() const;
 		/// <summary> Gets the message queued timestamp. </summary>
-		/// <value> The timestamp in ticks when the message was placed to the
+		/// <value> The timestamp in ticks when the message was placed in the
 		///   messages queue. If the value is 0 then the message was not
 		///   queued. </value>
 		__declspec(property(get = GetQueued)) unsigned long Queued;
 		
 		/// <summary> Gets the message processed timestamp. </summary>
-		/// <returns> The timestamp on ticks when the message was processed. If the
+		/// <returns> The timestamp in ticks when the message was processed. If the
 		///   message was not processed the value is 0. </returns>
 		unsigned long GetProcessed() const;
 		/// <summary> Gets the message processed timestamp. </summary>
-		/// <value> The timestamp on ticks when the message was processed. If the
+		/// <value> The timestamp in ticks when the message was processed. If the
 		///   message was not processed the value is 0. </value>
 		__declspec(property(get = GetProcessed)) unsigned long Processed;
 	};
@@ -146,7 +146,7 @@ namespace wclCommon
 		DISABLE_COPY(CwclAudioCategoryMessage);
 
 	public:
-		/// <summary> Creates new Audio message object. </summary>
+		/// <summary> Creates a new Audio message object. </summary>
 		/// <param name="Id"> The message ID. </param>
 		CwclAudioCategoryMessage(const unsigned char Id);
 	};
@@ -158,7 +158,7 @@ namespace wclCommon
 		DISABLE_COPY(CwclBluetoothCategoryMessage);
 
 	public:
-		/// <summary> Creates new Bluetooth message object. </summary>
+		/// <summary> Creates a new Bluetooth message object. </summary>
 		/// <param name="Id"> The message ID. </param>
 		CwclBluetoothCategoryMessage(const unsigned char Id);
 	};
@@ -170,7 +170,7 @@ namespace wclCommon
 		DISABLE_COPY(CwclConnectionCategoryMessage);
 
 	public:
-		/// <summary> Creates new Connection message object. </summary>
+		/// <summary> Creates a new Connection message object. </summary>
 		/// <param name="Id"> The message ID. </param>
 		CwclConnectionCategoryMessage(const unsigned char Id);
 	};
@@ -182,7 +182,7 @@ namespace wclCommon
 		DISABLE_COPY(CwclPowerCategoryMessage);
 		
 	public:
-		/// <summary> Creates new Power message object. </summary>
+		/// <summary> Creates a new Power message object. </summary>
 		/// <param name="Id"> The message ID. </param>
 		CwclPowerCategoryMessage(const unsigned char Id);
 	};
@@ -194,7 +194,7 @@ namespace wclCommon
 		DISABLE_COPY(CwclSerialCategoryMessage);
 
 	public:
-		/// <summary> Creates new Serial message object. </summary>
+		/// <summary> Creates a new Serial message object. </summary>
 		/// <param name="Id"> The message ID. </param>
 		CwclSerialCategoryMessage(const unsigned char Id);
 	};
@@ -206,7 +206,7 @@ namespace wclCommon
 		DISABLE_COPY(CwclSystemCategoryMessage);
 		
 	public:
-		/// <summary> Create a new System message object. </summary>
+		/// <summary> Creates a new System message object. </summary>
 		/// <param name="Id"> The message ID. </param>
 		CwclSystemCategoryMessage(const unsigned char Id);
 	};
@@ -218,7 +218,7 @@ namespace wclCommon
 		DISABLE_COPY(CwclUsbCategoryMessage);
 
 	public:
-		/// <summary> Creates new USB message object. </summary>
+		/// <summary> Creates a new USB message object. </summary>
 		/// <param name="Id"> The message ID. </param>
 		CwclUsbCategoryMessage(const unsigned char Id);
 	};
@@ -230,7 +230,7 @@ namespace wclCommon
 		DISABLE_COPY(CwclUserDefinedCategoryMessage);
 
 	public:
-		/// <summary> Creates new User Defined message object. </summary>
+		/// <summary> Creates a new User Defined message object. </summary>
 		/// <param name="Id"> The message ID. </param>
 		CwclUserDefinedCategoryMessage(const unsigned char Id);
 	};
@@ -242,7 +242,7 @@ namespace wclCommon
 		DISABLE_COPY(CwclWiFiCategoryMessage);
 		
 	public:
-		/// <summary> Creates new WiFi message object. </summary>
+		/// <summary> Creates a new WiFi message object. </summary>
 		/// <param name="Id"> The message ID. </param>
 		CwclWiFiCategoryMessage(const unsigned char Id);
 	};
@@ -254,7 +254,7 @@ namespace wclCommon
 		DISABLE_COPY(CwclWiiRemoteCategoryMessage);
 
 	public:
-		/// <summary> Creates new Wii Remote message object. </summary>
+		/// <summary> Creates a new Wii Remote message object. </summary>
 		/// <param name="Id"> The message ID. </param>
 		CwclWiiRemoteCategoryMessage(const unsigned char Id);
 	};
@@ -277,7 +277,7 @@ namespace wclCommon
 		bool		FInserted;
 		
 	public:
-		/// <summary> Creates new Hardware Changed message object. </summary>
+		/// <summary> Creates a new Hardware Changed message object. </summary>
 		/// <param name="InterfaceClass"> The device interface class GUID. </param>
 		/// <param name="DeviceClass"> The device class GUID. </param>
 		/// <param name="Instance"> The device instance string. </param>
@@ -322,8 +322,8 @@ namespace wclCommon
 	typedef enum
 	{
 		/// <summary> Asynchronous message processing. All events are called in a
-		///   separate thread. An application is responsible for the synchronization
-		///   with UI thread. Must be used carefully. </summary>
+		///   separate thread. An application is responsible for synchronization
+		///   with the UI thread. Must be used carefully. </summary>
 		mpAsync,
 		/// <summary> Synchronous message processing method based on Windows
 		///   Messages. </summary>
@@ -335,9 +335,9 @@ namespace wclCommon
 	/* Message Receiver. */
 
 	/// <summary> The <c>OnMessage</c> event handler prototype. </summary>
-	/// <param name="Message"> The <see cref="CwclMessage" /> object represented
+	/// <param name="Message"> The <see cref="CwclMessage" /> object representing
 	///   a message. </param>
-	/// <remarks> <para> The event always fires in the same thread which was used
+	/// <remarks> <para> The event always fires in the same thread that was used
 	///   to create the receiver. </para>
 	///   <para> The <c>Message</c> object is valid only inside an event
 	///   handler. </para> </remarks>
@@ -361,7 +361,7 @@ namespace wclCommon
 
 		// Messages queue critical section.
 		CwclCriticalSection*		FCS;
-		// Recevier's ID.
+		// Receiver's ID.
 		long						FId;
 		// A message receiver status.
 		bool						FListening;
@@ -426,7 +426,7 @@ namespace wclCommon
 		
 	protected:
 
-		/// <summary> Calls the <c>OnMessage</c> event </summary>
+		/// <summary> Calls the <c>OnMessage</c> event. </summary>
 		/// <param name="Message"> The <see cref="CwclMessage" /> object. </param>
 		/// <remarks> The <c>Message</c> parameter is valid only inside the
 		///   method. </remarks>
@@ -434,48 +434,48 @@ namespace wclCommon
 		virtual void DoMessage(const CwclMessage* const Message);
 		
 	public:
-		/// <summary> Creates new message receiver object. </summary>
+		/// <summary> Creates a new message receiver object. </summary>
 		CwclMessageReceiver();
 		/// <summary> Frees the message receiver. </summary>
 		virtual ~CwclMessageReceiver();
 		
 		/// <summary> Closes the message receiver. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Close();
 		/// <summary> Opens the message receiver. </summary>
 		/// <param name="Method"> The message processing method that should be used
 		///   by the Message Receiver. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
-		/// <seealso cref="TwclMessageProcessingMethod" />
+		/// <seealso cref="wclMessageProcessingMethod" />
 		int Open(const wclMessageProcessingMethod Method);
 		
-		/// <summary> Places a message to the messages queue and starts processing
+		/// <summary> Places a message in the messages queue and starts processing
 		///   the messages. </summary>
 		/// <param name="Message"> The <see cref="CwclMessage" /> object. A caller
-		///   is responsible to dispose the message object passed into the
+		///   is responsible for disposing the message object passed into the
 		///   method. </param>
 		/// <param name="Sync"> <para> If the <c>Sync</c> parameter is <c>True</c>
-		///   and the thread that called the method is the same that used to call
-		///   the <c>Open</c> method the message will be delivered without placing
+		///   and the thread that called the method is the same that was used to call
+		///   the <c>Open</c> method, the message will be delivered without placing
 		///   it to the messages queue. </para>
-		///   <para> If the thread that posting the message is different from one
+		///   <para> If the thread that posts the message is different from the one
 		///   that was used to call the <c>Open</c> method or the <c>Sync</c>
 		///   parameter is <c>False</c> (the default value) the message will be
 		///   placed to the messages queue. </para> </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
-		/// <remarks> If sync messages is posted it can be processed before any
-		///   other messages in the queue. </remarks>
+		/// <remarks> If a sync message is posted it can be processed before any
+		///   other message in the queue. </remarks>
 		/// <seealso cref="CwclMessage" />
 		int Post(CwclMessage* const Message, const bool Sync = false);
 		
 		/// <summary> Processes all messages in the messages queue. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int ProcessAllMessages();
@@ -496,7 +496,7 @@ namespace wclCommon
 		///   messages. </value>
 		__declspec(property(get = GetListening)) bool Listening;
 		
-		/// <summary> Get a message processing method supported by the message
+		/// <summary> Gets a message processing method supported by the message
 		///   receiver. </summary>
 		/// <returns> A message processing method. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -509,19 +509,19 @@ namespace wclCommon
 		/// <seealso cref="wclMessageProcessingMethod" />
 		__declspec(property(get = GetMethod)) wclMessageProcessingMethod Method;
 		
-		/// <summary> Gets an ID of a thread that was used to call the <c>Open</c>
+		/// <summary> Gets the ID of the thread that was used to call the <c>Open</c>
 		///   method. </summary>
 		/// <returns> Thread ID. </returns>
 		ULONG GetOpenThreadId() const;
-		/// <summary> Gets an ID of a thread that was used to call the <c>Open</c>
+		/// <summary> Gets the ID of the thread that was used to call the <c>Open</c>
 		///   method. </summary>
 		/// <value> Thread ID. </value>
 		__declspec(property(get = GetOpenThreadId)) ULONG OpenThreadId;
 		
-		/// <summary> The event called when new message was received. </summary>
-		/// <param name="Message"> The <see cref="CwclMessage" /> object represented
+		/// <summary> The event is called when a new message is received. </summary>
+		/// <param name="Message"> The <see cref="CwclMessage" /> object representing
 		///   a message. </param>
-		/// <remarks> <para> The event always fires in the same thread which was used
+		/// <remarks> <para> The event always fires in the same thread that was used
 		///   to create the receiver. </para>
 		///   <para> The <c>Message</c> object is valid only inside an event
 		///   handler. </para> </remarks>
@@ -532,7 +532,7 @@ namespace wclCommon
 	/* Message Broadcaster. */
 
 	/// <summary> The message broadcaster manages broadcast messages between
-	///   subscribers (message receivers subscribed for broadcast messages).
+	///   subscribers (message receivers subscribed to broadcast messages).
 	///   Also the message broadcaster monitors changes in the hardware
 	///   configuration and notifies subscribers about the changes. </summary>
 	class CwclMessageBroadcaster
@@ -589,7 +589,7 @@ namespace wclCommon
 		void InternalProcessMessages();
 		
 	public:
-		/// <summary> Creates message broadcaster. </summary>
+		/// <summary> Creates a message broadcaster. </summary>
 		/// <remarks> An application must never create the broadcaster
 		///   directly. It is created when needed by the message
 		///   receivers. </remarks>
@@ -600,11 +600,11 @@ namespace wclCommon
 		///   receivers. </remarks>
 		virtual ~CwclMessageBroadcaster();
 
-		/// <summary> Broadcasts a Message to all message receivers. </summary>
-		/// <param name="Message"> The <see cref="CwclMessage" /> object represented
-		///   the message. A caller is responsible to free the <c>Message</c> object
+		/// <summary> Broadcasts a message to all message receivers. </summary>
+		/// <param name="Message"> The <see cref="CwclMessage" /> object representing
+		///   the message. A caller is responsible for freeing the <c>Message</c> object
 		///   after procedure call. </param>
-		/// <returns> If the function succeed the returns value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the function returns one
 		///   of the WCL error codes. </returns>
 		/// <seealso cref="CwclMessage" />
@@ -613,20 +613,20 @@ namespace wclCommon
 		///   ID. </summary>
 		/// <param name="Id"> A message receiver ID. </param>
 		/// <param name="Message"> The <see cref="CwclMessage" /> object represents
-		///   the message. A caller is responsible to free the <c>Message</c> object
-		///   after procedure the call. </param>
-		/// <returns> If the function succeed the returns value is
+		///   the message. A caller is responsible for freeing the <c>Message</c> object
+		///   after the procedure call. </param>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the function returns one
 		///   of the WCL error codes. </returns>
 		/// <seealso cref="CwclMessage" />
 		static int Post(const long Id, CwclMessage* const Message);
 
-		/// <summary> Force WCL message processing for current thread. </summary>
-		/// <returns> If the function succeed the returns value is
+		/// <summary> Forces WCL message processing for the current thread. </summary>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the function returns one
 		///   of the WCL error codes. </returns>
 		/// <remarks> This function can be used to force WCL message processing in
-		///   case if your execution thread is blocked. </remarks>
+		///   case your execution thread is blocked. </remarks>
 		static int ProcessMessages();
 	};
 

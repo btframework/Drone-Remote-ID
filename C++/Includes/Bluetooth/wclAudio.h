@@ -47,7 +47,7 @@ namespace wclAudio
 	} wclAudioDeviceDataFlow;
 
 	/// <summary> The audio device role. </summary>
-	/// <remarks> indicate the role that the system has assigned to an audio
+	/// <remarks> The values indicate the role that the system has assigned to an audio
 	///   endpoint device. </remarks>
 	typedef enum
 	{
@@ -71,7 +71,7 @@ namespace wclAudio
 		asActive,
 		/// <summary> Disabled device. </summary>
 		asDisabled,
-		/// <summary> Not present device. </summary>
+		/// <summary> Device is not present. </summary>
 		asNotPresent,
 		/// <summary> Unplugged device. </summary>
 		asUnplugged
@@ -124,7 +124,7 @@ namespace wclAudio
 		///   Bluetooth. </summary>
 		bool IsBluetooth;
 		/// <summary> The device's MAC address if device is Bluetooth. Valid only if
-		///   <c>IsBluetooth</c> is <c>True</c>.</summary>
+		///   <c>IsBluetooth</c> is <c>True</c>. </summary>
 		__int64 Mac;
 		/// <summary> Bluetooth service UUID. Valid only if <c>IsBluetooth</c> is
 		///   <c>True</c>. </summary>
@@ -208,7 +208,7 @@ namespace wclAudio
 
 	/// <summary> The custom Audio component. </summary>
 	/// <remarks> The class implements the basic Audio features for all Audio
-	///   component. </remarks>
+	///   components. </remarks>
 	class CwclCustomAudio
 	{
 		DISABLE_COPY(CwclCustomAudio);
@@ -220,25 +220,25 @@ namespace wclAudio
 		CwclMessageReceiver*				FReceiver;
 
 	protected:
-		/// <summary> The method called during audio subsystem
+		/// <summary> The method is called during audio subsystem
 		///   finalization. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide extra
 		///   finalization code. </remarks>
 		virtual int InternalClose();
-		/// <summary> The method called during audio subsystem
+		/// <summary> The method is called during audio subsystem
 		///   initialization. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide extra
 		///   initialization code. </remarks>
 		virtual int InternalOpen();
 
-		/// <summary> The method called when a new notification message
-		///   received. </summary>
+		/// <summary> The method is called when a new notification message
+		///   is received. </summary>
 		/// <param name="Message"> A <see cref="CwclMessage" /> object
 		///   represents a notification message. </param>
 		/// <remarks> <para> This method is for internal use only. </para>
@@ -249,11 +249,11 @@ namespace wclAudio
 		
 		/// <summary> Calls the <c>OnClosed</c> event. </summary>
 		virtual void DoClosed();
-		/// <summary> Calls the <c>OnOpend</c> event. </summary>
+		/// <summary> Calls the <c>OnOpened</c> event. </summary>
 		virtual void DoOpened();
 
 		/// <summary> Opens the Audio component. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		virtual int Open();
@@ -275,24 +275,24 @@ namespace wclAudio
 		__declspec(property(get = GetReceiver)) CwclMessageReceiver* Receiver;
 
 	public:
-		/// <summary> Creates new Audio component. </summary>
+		/// <summary> Creates a new Audio component. </summary>
 		CwclCustomAudio();
 		/// <summary> Frees the component. </summary>
 		virtual ~CwclCustomAudio();
 		
 		/// <summary> Closes the Audio component. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		virtual int Close();
 		
 		/// <summary> Gets the Audio Switcher state. </summary>
 		/// <returns> <c>True</c> if the Audio Switcher is active. <c>False</c>
-		///   otherwsie. </returns>
+		///   otherwise. </returns>
 		bool GetActive() const;
 		/// <summary> Gets the Audio Switcher state. </summary>
 		/// <value> <c>True</c> if the Audio Switcher is active. <c>False</c>
-		///   otherwsie. </value>
+		///   otherwise. </value>
 		__declspec(property(get = GetActive)) bool Active;
 
 		/// <summary> Gets a message processing method that should be used
@@ -322,7 +322,7 @@ namespace wclAudio
 		wclNotifyEvent(OnOpened);
 	};
 
-	/// <summary> The base component for Audio components that works with a single
+	/// <summary> The base component for Audio components that work with a single
 	///  Audio endpoint. </summary>
 	/// <seealso cref="CwclCustomAudio" />
 	class CwclCustomAudioEndpoint : public CwclCustomAudio
@@ -333,8 +333,8 @@ namespace wclAudio
 		tstring	FId;
 		
 	protected:
-		/// <summary> The method called when a new notification message
-		///   received. </summary>
+		/// <summary> The method is called when a new notification message
+		///   is received. </summary>
 		/// <param name="Message"> A <see cref="CwclMessage" /> object
 		///   represents a notification message. </param>
 		/// <remarks> <para> This method is for internal use only. </para>
@@ -343,21 +343,21 @@ namespace wclAudio
 		/// <seealso cref="CwclMessage" />
 		virtual void MessageReceived(const CwclMessage* const Message) override;
 		
-		/// <summary> Fires the OnDisconnected event. </summary>
+		/// <summary> Fires the <c>OnDisconnected</c> event. </summary>
 		virtual void DoDisconnected();
 		
 	public:
-		/// <summary> Creates new custom audio endpoint component. </summary>
+		/// <summary> Creates a new custom audio endpoint component. </summary>
 		CwclCustomAudioEndpoint();
 		
 		/// <summary> Closes the audio endpoint. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Close() override;
 		/// <summary> Opens the specified audio endpoint. </summary>
 		/// <param name="Id"> The endpoint ID. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		virtual int Open(const tstring& Id);
@@ -366,7 +366,7 @@ namespace wclAudio
 		///   monitored by peak meters. </summary>
 		/// <param name="Count"> The variable into which the method writes the
 		///   number of channels. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -375,9 +375,9 @@ namespace wclAudio
 		/// <summary> Queries the audio endpoint device for its hardware-supported
 		///   functions. </summary>
 		/// <param name="Features"> The variable into which the method writes a
-		///   hardware support features that indicates the hardware capabilities of
+		///   hardware support features that indicate the hardware capabilities of
 		///   the audio endpoint device. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -392,13 +392,13 @@ namespace wclAudio
 		/// <value> The endpoint ID string. </value>
 		__declspec(property(get = GetId)) tstring Id;
 		
-		/// <summary> The even fires when the endpoint used by this class has been
+		/// <summary> The event fires when the endpoint used by this class has been
 		///   disconnected or removed. </summary>
 		/// <param name="Sender"> The object that initiated the event. </param>
 		wclNotifyEvent(OnDisconnected);
 	};
 
-	/// <summary> The class provides functional to select system default audio
+	/// <summary> The class provides functionality to select system default audio
 	///   device. </summary>
 	/// <seealso cref="CwclCustomAudio" />
 	class CwclAudioSwitcher : public CwclCustomAudio
@@ -417,8 +417,8 @@ namespace wclAudio
 		int ChangeDeviceState(const tstring& Id, const bool Connect);
 
 	protected:
-		/// <summary> The method called when a new notification message
-		///   received. </summary>
+		/// <summary> The method is called when a new notification message
+		///   is received. </summary>
 		/// <param name="Message"> A <see cref="CwclMessage" /> object
 		///   represents a notification message. </param>
 		/// <remarks> <para> This method is for internal use only. </para>
@@ -448,20 +448,20 @@ namespace wclAudio
 		virtual void DoStateChanged(const tstring& Id, const wclAudioDeviceState State);
 
 	public:
-		/// <summary> Creates new Audio Switcher component. </summary>
+		/// <summary> Creates a new Audio Switcher component. </summary>
 		CwclAudioSwitcher();
 
 		/// <summary> Opens the Audio Switcher component. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		virtual int Open() override;
 		
 		/// <summary> Enumerates available audio devices. </summary>
 		/// <param name="States"> The audio device states. </param>
-		/// <param name="Devices"> If the method completed with success on output
+		/// <param name="Devices"> If the method completes successfully, on output it
 		///   contains the list of found audio devices. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclAudioDeviceStates" />
@@ -470,9 +470,9 @@ namespace wclAudio
 
 		/// <summary> Gets the specified Audio Device information. </summary>
 		/// <param name="Id"> The Audio Device ID. </param>
-		/// <param name="Device"> If the method completed with success on output
+		/// <param name="Device"> If the method completes successfully, on output it
 		///   contains information about specified Audio Device. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclAudioDevice" />
@@ -482,9 +482,9 @@ namespace wclAudio
 		///   Data Flow. </summary>
 		/// <param name="Role"> The device role. </param>
 		/// <param name="Flow"> The audio data flow. </param>
-		/// <param name="Id"> If the method completed with success on output
+		/// <param name="Id"> If the method completes successfully, on output it
 		///   contains the default Audio Device ID. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclAudioDeviceRole" />
@@ -495,7 +495,7 @@ namespace wclAudio
 		///   Role. </summary>
 		/// <param name="Role"> The device role. </param>
 		/// <param name="Id"> The device ID. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclAudioDeviceRole" />
@@ -503,31 +503,31 @@ namespace wclAudio
 		
 		/// <summary> Connects to the specified Audio Device. </summary>
 		/// <param name="Id"> The device ID. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Connect(const tstring& Id);
 		/// <summary> Connects to the specified Audio Device. </summary>
 		/// <param name="Address"> The device Bluetooth MAC address. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Connect(const __int64 Address);
 
 		/// <summary> Disconnects from the specified Audio Device. </summary>
 		/// <param name="Id"> The device ID. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Disconnect(const tstring& Id);
 		/// <summary> Disconnects from the specified Audio Device. </summary>
 		/// <param name="Address"> The device Bluetooth MAC address. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Disconnect(const __int64 Address);
 
-		/// <summary> The event fires when default audio device changed. </summary>
+		/// <summary> The event fires when the default audio device changes. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Id"> The device ID. </param>
 		/// <param name="Flow"> The device data flow. </param>
@@ -535,15 +535,15 @@ namespace wclAudio
 		/// <seealso cref="wclAudioDeviceDataFlow" />
 		/// <seealso cref="wclAudioDeviceRole" />
 		wclAudioDefaultDeviceChangedEvent(OnDefaultDeviceChanged);
-		/// <summary> The event fires when new audio device added. </summary>
+		/// <summary> The event fires when a new audio device is added. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Id"> The device ID. </param>
 		wclAudioDeviceEvent(OnDeviceAdded);
-		/// <summary> The event fires when audio device removed. </summary>
+		/// <summary> The event fires when an audio device is removed. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Id"> The device ID. </param>
 		wclAudioDeviceEvent(OnDeviceRemoved);
-		/// <summary> The event fires when audio device state changed. </summary>
+		/// <summary> The event fires when the audio device state changes. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Id"> The device ID. </param>
 		/// <param name="State"> The new device state. </param>
@@ -562,28 +562,28 @@ namespace wclAudio
 		AudioApi::IAudioMeterInformation*	FMeter;
 		
 	protected:
-		/// <summary> The method called during audio subsystem
+		/// <summary> The method is called during audio subsystem
 		///   finalization. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		virtual int InternalClose() override;
-		/// <summary> The method called during audio subsystem
+		/// <summary> The method is called during audio subsystem
 		///   initialization. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		virtual int InternalOpen() override;
 		
 	public:
-		/// <summary> Creates new audio meter component. </summary>
+		/// <summary> Creates a new audio meter component. </summary>
 		CwclAudioMeter();
 		
 		/// <summary> Gets the number of channels in the audio stream that are
 		///   monitored by peak meters. </summary>
 		/// <param name="Count"> The variable into which the method writes the
 		///   number of channels. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		virtual int GetChannels(unsigned long& Count) override;
@@ -592,7 +592,7 @@ namespace wclAudio
 		/// <param name="Values"> The variable into which the method writes the peak
 		///   sample value for the audio stream. The peak value is a number in the
 		///   normalized range from 0.0 to 1.0. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclAudioPeakValues" />
@@ -600,9 +600,9 @@ namespace wclAudio
 		/// <summary> Queries the audio endpoint device for its hardware-supported
 		///   functions. </summary>
 		/// <param name="Features"> The variable into which the method writes a
-		///   hardware support features that indicates the hardware capabilities of
+		///   hardware support features that indicate the hardware capabilities of
 		///   the audio endpoint device. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclAudioHardwareFeatures" />
@@ -611,14 +611,14 @@ namespace wclAudio
 		/// <param name="Value"> The variable into which the method writes the peak
 		///   sample value for the audio stream. The peak value is a number in the
 		///   normalized range from 0.0 to 1.0. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetPeak(float& Value);
 	};
 
-	/// <summary> The component provides methods to control volume control for
-	///   an audio endpoints. </summary>
+	/// <summary> The component provides methods to control volume for
+	///   audio endpoints. </summary>
 	/// <seealso cref="CwclCustomAudioEndpoint" />
 	class CwclAudioVolume : public CwclCustomAudioEndpoint
 	{
@@ -630,8 +630,8 @@ namespace wclAudio
 		AudioApi::IAudioEndpointVolumeCallback*	FVolumeCallback;
 		
 	protected:
-		/// <summary> The method called when a new notification message
-		///   received. </summary>
+		/// <summary> The method is called when a new notification message
+		///   is received. </summary>
 		/// <param name="Message"> A <see cref="CwclMessage" /> object
 		///   represents a notification message. </param>
 		/// <remarks> <para> This method is for internal use only. </para>
@@ -640,15 +640,15 @@ namespace wclAudio
 		/// <seealso cref="CwclMessage" />
 		virtual void MessageReceived(const CwclMessage* const Message) override;
 		
-		/// <summary> The method called during audio subsystem
+		/// <summary> The method is called during audio subsystem
 		///   finalization. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		virtual int InternalClose() override;
-		/// <summary> The method called during audio subsystem
+		/// <summary> The method is called during audio subsystem
 		///   initialization. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		virtual int InternalOpen() override;
@@ -661,23 +661,23 @@ namespace wclAudio
 			const wclAudioPeakValues& Volumes);
 		
 	public:
-		/// <summary> Creates new audio volume component. </summary>
+		/// <summary> Creates a new audio volume component. </summary>
 		CwclAudioVolume();
 		
 		/// <summary> Gets the number of channels in the audio stream that are
 		///   controlled by the volume control. </summary>
 		/// <param name="Count"> The variable into which the method writes the
 		///   number of channels. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		virtual int GetChannels(unsigned long& Count) override;
 		/// <summary> Queries the audio endpoint device for its hardware-supported
 		///   functions. </summary>
 		/// <param name="Features"> The variable into which the method writes a
-		///   hardware support features that indicates the hardware capabilities of
+		///   hardware support features that indicate the hardware capabilities of
 		///   the audio endpoint device. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclAudioHardwareFeatures" />
@@ -688,18 +688,18 @@ namespace wclAudio
 		///   a normalized, audio-tapered value in the range from 0.0
 		///   to 1.0. </summary>
 		/// <param name="Channel"> The audio endpoint channel number. The value
-		///   must be in range between 0 and <c>Channels - 1</c>. </param>
+		///   must be in the range between 0 and <c>Channels - 1</c>. </param>
 		/// <param name="Volume"> The variable into which the method writes the
 		///   volume level. The level is expressed as a normalized value in the
 		///   range from 0.0 to 1.0. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetChannelVolume(const unsigned long Channel, float& Volume);
 		/// <summary> Gets the audio endpoint mute. </summary>
-		/// <param name="Mute"> If the method completed with success on output
+		/// <param name="Mute"> If the method completes successfully, on output it
 		///   contains the mute state of the audio endpoint. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetMute(bool& Mute);
@@ -710,7 +710,7 @@ namespace wclAudio
 		/// <param name="Volume"> The variable into which the method writes the
 		///   volume level. The level is expressed as a normalized value in the
 		///   range from 0.0 to 1.0. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetVolume(float& Volume);
@@ -720,16 +720,16 @@ namespace wclAudio
 		///   a normalized, audio-tapered value in the range from 0.0
 		///   to 1.0. </summary>
 		/// <param name="Channel"> The audio endpoint channel number. The value
-		///   must be in range between 0 and <c>Channels - 1</c>. </param>
+		///   must be in the range between 0 and <c>Channels - 1</c>. </param>
 		/// <param name="Value"> The volume level. The level is expressed as a
 		///   normalized value in the range from 0.0 to 1.0. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int SetChannelVolume(const unsigned long Channel, const float Value);
 		/// <summary> Sets the audio endpoint mute. </summary>
 		/// <param name="Mute"> The mute state of the audio endpoint. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int SetMute(const bool Mute);
@@ -739,13 +739,13 @@ namespace wclAudio
 		///   to 1.0. </summary>
 		/// <param name="Value"> The volume level. The level is expressed as a
 		///   normalized value in the range from 0.0 to 1.0. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int SetVolume(const float Value);
 
 		/// <summary> The event fires when the volumes of the specified audio
-		///   endpoint changed. </summary>
+		///   endpoint has changed. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Muted"> The mute state. </param>
 		/// <param name="Volume"> The master volume. </param>
@@ -755,7 +755,7 @@ namespace wclAudio
 
 	/// <summary> The Bluetooth Audio device watcher class. </summary>
 	/// <remarks> <para> The class helps to find Audio devices that can accept
-	///   incoming audio stream from extract Bluetooth devices. </para>
+	///   incoming audio stream from external Bluetooth devices. </para>
 	///   <para> <c>The class is not thread-safe.</c> </para> </remarks>
 	class CwclBluetoothAudioWatcher
 	{
@@ -774,9 +774,9 @@ namespace wclAudio
 		void ThreadProc();
 		
 	protected:
-		/// <summary> The method called when a new notification message
-		///   received. </summary>
-		/// <param name="Message"> A <see cref="TwclMessage" /> object
+		/// <summary> The method is called when a new notification message
+		///   is received. </summary>
+		/// <param name="Message"> A <see cref="CwclMessage" /> object
 		///   represents a notification message. </param>
 		/// <remarks> <para> This method is for internal use only. </para>
 		///   <para> If a derived class overrides this method it must always call
@@ -797,18 +797,18 @@ namespace wclAudio
 		virtual void DoStopped();
 		
 	public:
-		/// <summary> Creates new class. </summary>
+		/// <summary> Creates a new class. </summary>
 		CwclBluetoothAudioWatcher();
 		/// <summary> Frees the class. </summary>
 		virtual ~CwclBluetoothAudioWatcher();
 		
 		/// <summary> Starts the Bluetooth audio watcher. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Start();
 		/// <summary> Stops the Bluetooth audio watcher. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Stop();
@@ -829,22 +829,22 @@ namespace wclAudio
 		__declspec(property(get = GetMessageProcessing, put = SetMessageProcessing))
 			wclMessageProcessingMethod MessageProcessing;
 		
-		/// <summary> The event called when new Bluetooth audio device added
+		/// <summary> The event is called when new Bluetooth audio device added
 		///   (found). </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Id"> An audio device ID. </param>
 		/// <param name="Name"> An audio device name. </param>
 		wclBluetoothAudioDeviceAddedEvent(OnDeviceAdded);
-		/// <summary> The event called when new Bluetooth audio device
+		/// <summary> The event is called when new Bluetooth audio device
 		///   removed. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Id"> An audio device ID. </param>
 		wclBluetoothAudioDeviceRemovedEvent(OnDeviceRemoved);
-		/// <summary> The event called when the Bluetooth audio watcher was
+		/// <summary> The event is called when the Bluetooth audio watcher was
 		///   started. </summary>
 		/// <param name="Sender"> The object that initiated the event. </param>
 		wclNotifyEvent(OnStarted);
-		/// <summary> The event called when the Bluetooth audio watcher was
+		/// <summary> The event is called when the Bluetooth audio watcher was
 		///   stopped. </summary>
 		/// <param name="Sender"> The object that initiated the event. </param>
 		wclNotifyEvent(OnStopped);
@@ -852,7 +852,7 @@ namespace wclAudio
 
 	/// <summary> A Bluetooth audio Receiver. </summary>
 	/// <remarks> <para> This class switches your PC to a Bluetooth speaker
-	///   that can receiver an audio stream from remote Bluetooth device and play
+	///   that can receive an audio stream from remote Bluetooth device and play
 	///   it through PC speaker. </para>
 	///   <para> <c>The class is not thread-safe.</c> </para> </remarks>
 	class CwclBluetoothAudioReceiver
@@ -883,8 +883,8 @@ namespace wclAudio
 		void ThreadProc();
 		
 	protected:
-		/// <summary> The method called when a new notification message
-		///   received. </summary>
+		/// <summary> The method is called when a new notification message
+		///   is received. </summary>
 		/// <param name="Message"> A <see cref="CwclMessage" /> object
 		///   represents a notification message. </param>
 		/// <remarks> <para> This method is for internal use only. </para>
@@ -903,28 +903,28 @@ namespace wclAudio
 		virtual void DoListen();
 		
 	public:
-		/// <summary> Creates new component. </summary>
+		/// <summary> Creates a new component. </summary>
 		CwclBluetoothAudioReceiver();
 		/// <summary> Frees the component. </summary>
 		virtual ~CwclBluetoothAudioReceiver();
 		
 		/// <summary> Closes the Bluetooth audio receiver and stops listening for
 		///   audio connections. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Close();
 		/// <summary> Initializes the Bluetooth audio receiver and starts listening
 		///   for audio connections. </summary>
 		/// <param name="Id"> A Bluetooth audio device ID. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Listen(const tstring& Id);
 		
 		/// <summary> Initiates a connection to an associated Bluetooth audio
 		///   device. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Connect();
@@ -960,19 +960,19 @@ namespace wclAudio
 		__declspec(property(get = GetMessageProcessing, put = SetMessageProcessing))
 			wclMessageProcessingMethod MessageProcessing;
 		
-		/// <summary> The event called when a Bluetooth audio receiver is
+		/// <summary> The event is called when a Bluetooth audio receiver is
 		///   closed. </summary>
 		/// <param name="Sender"> The object that initiated the event. </param>
 		wclNotifyEvent(OnClosed);
-		/// <summary> The event called when a remote Bluetooth audio device is
+		/// <summary> The event is called when a remote Bluetooth audio device is
 		///   connected to the receiver. </summary>
 		/// <param name="Sender"> The object that initiated the event. </param>
 		wclNotifyEvent(OnConnected);
-		/// <summary> The event called when a remote Bluetooth audio device is
+		/// <summary> The event is called when a remote Bluetooth audio device is
 		///   disconnected from the receiver. </summary>
 		/// <param name="Sender"> The object that initiated the event. </param>
 		wclNotifyEvent(OnDisconnected);
-		/// <summary> The event called when the receiver is started listeting for
+		/// <summary> The event is called when the receiver is started listening for
 		///   audio connections. </summary>
 		/// <param name="Sender"> The object that initiated the event. </param>
 		wclNotifyEvent(OnListen);

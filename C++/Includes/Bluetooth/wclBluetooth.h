@@ -118,7 +118,7 @@ namespace wclBluetooth
 		btOther
 	} wclBluetoothVersion;
 
-	/// <summary> A remote device types. </summary>
+	/// <summary> The remote device types. </summary>
 	typedef enum
 	{
 		/// <summary> Classic Bluetooth device. </summary>
@@ -135,7 +135,7 @@ namespace wclBluetooth
 	/// <summary> The structure represents a Bluetooth Service record. </summary>
 	typedef struct
 	{
-		/// <summary> The service' handle. </summary>
+		/// <summary> The service's handle. </summary>
 		unsigned long Handle;
 		/// <summary> The service's UUID. </summary>
 		GUID Uuid;
@@ -178,7 +178,7 @@ namespace wclBluetooth
 	///   Bluetooth devices discovering methods. </summary>
 	typedef enum
 	{
-		/// <summary> Discover only Classic Bluetooth devices. </summary>
+		/// <summary> Discovers only Classic Bluetooth devices. </summary>
 		dkClassic,
 		/// <summary> Discovers only Bluetooth Low Energy devices. </summary>
 		dkBle
@@ -192,7 +192,7 @@ namespace wclBluetooth
 	///   service record. </summary>
 	typedef struct
 	{
-		/// <summary> The 16 buts profile's UUID. </summary>
+		/// <summary> The 16-bit profile's UUID. </summary>
 		unsigned short Uuid;
 		/// <summary> The profile's version number. </summary>
 		unsigned short Version;
@@ -202,7 +202,7 @@ namespace wclBluetooth
 	/// <seealso cref="wclBluetoothSdpProfile" />
 	typedef std::vector<wclBluetoothSdpProfile> wclBluetoothSdpProfiles;
 
-	/// <summary> The type describes the byte stream that used for adding
+	/// <summary> The type describes the byte stream that is used for adding
 	///   additional supported formats for a server service record. </summary>
 	typedef std::vector<unsigned char> wclBluetoothSdpFormats;
 
@@ -346,7 +346,7 @@ namespace wclBluetooth
 	/// <seealso cref="wclGattDescriptor" />
 	typedef std::vector<wclGattDescriptor> wclGattDescriptors;
 
-	/// <summary> The structure contains of the different characteristic
+	/// <summary> The structure contains the different characteristic
 	///   extended property members. </summary>
 	typedef struct
 	{
@@ -368,7 +368,7 @@ namespace wclBluetooth
 		///   <c>False</c>. </summary>
 		bool IsSubscribeToNotification;
 		/// <summary> Whether the characteristic has been registered with the device
-		///   to receive Handle Value Indications. <c>true</c> if the characteristic
+		///   to receive Handle Value Indications. <c>True</c> if the characteristic
 		///   has been registered. Otherwise, <c>False</c>. </summary>
 		bool IsSubscribeToIndication;
 	} wclGattClientCharacteristicConfiguration;
@@ -438,7 +438,7 @@ namespace wclBluetooth
 		fmtUtf8S = 0x19,
 		/// <summary> UTF-16 string. </summary>
 		fmtUtf16S = 0x1A,
-		/// <summary> Opaque Structure. </summary>
+		/// <summary> Opaque structure. </summary>
 		fmtStruct = 0x1B
 	} wclGattPresentationFormat;
 
@@ -495,7 +495,7 @@ namespace wclBluetooth
 		wclGattUuid Uuid;
 		/// <summary> Container structure for the different characteristic
 		///   extended property members. This member is valid only if <c>AType</c>
-		///   is <c>dtCharacteristicExtendedProperties</c></summary>
+		///   is <c>dtCharacteristicExtendedProperties</c> </summary>
 		/// <seealso cref="wclGattCharacteristicExtendedProperties" />
 		wclGattCharacteristicExtendedProperties CharacteristicExtendedProperties;
 		/// <summary> Container structure for the different client characteristic
@@ -515,7 +515,7 @@ namespace wclBluetooth
 		wclGattCharacteristicFormat CharacteristicFormat;
 		/// <summary> Contains data structure of a characteristic's aggregate
 		///   format descriptor. This member is valid only if <c>AType</c> is
-		///   <c>dtCharacteristicAggregateFormat</c> </summary>
+		///   <c>dtCharacteristicAggregateFormat</c>. </summary>
 		/// <seealso cref="wclGattCharacteristicAggregateFormat" />
 		wclGattCharacteristicAggregateFormat CharacteristicAggregateFormat;
 		/// <summary> Container structure for the characteristic's user description
@@ -524,7 +524,7 @@ namespace wclBluetooth
 		/// <seealso cref="wclGattCharactertisticUserDescription" />
 		wclGattCharactertisticUserDescription UserDescription;
 		/// <summary> The descriptor value data. An application is
-		///   responsible to free a memory allocated for this dynamic array.
+		///   responsible for freeing a memory allocated for this dynamic array.
 		///   If there is no data the member is <c>NULL</c>. </summary>
 		unsigned char* Data;
 		/// <summary> The descriptor value length in bytes. </summary>
@@ -568,11 +568,11 @@ namespace wclBluetooth
 		///   characteristic supports such method. If a characteristic does not
 		///   support Write Without Response the
 		///   <see cref="WCL_E_BLUETOOTH_LE_WRITE_WITHOUT_RESPONSE_NOT_SUPPORTED" />
-		///   error returned. </summary>
+		///   error is returned. </summary>
 		wkWithoutResponse,
 		/// <summary> Use this mode if you need to write long characteristic value
 		///   to a device that does not support Long Write operation. The Bluetooth
-		///   Framework will automatically split characteristic value to fit the
+		///   Framework will automatically split the characteristic value to fit the
 		///   maximum payload size and execute as many write operations as
 		///   needed to send all the value. </summary>
 		wkAutoSplit,
@@ -657,8 +657,8 @@ namespace wclBluetooth
 		wclGattLocalDescriptors Descriptors;
 		/// <summary> The characteristic's presentation formats. </summary>
 		/// <remarks> If this field is set the Characteristic Presentation Format
-		///   descriptor (one ore more) will be added. </remarks>
-		/// <seealso cref="TwclGattCharacteristicFormat" />
+		///   descriptor (one or more) will be added. </remarks>
+		/// <seealso cref="wclGattCharacteristicFormat" />
 		wclGattCharacteristicFormats PresentationFormats;
 		/// <summary> The characteristic's properties. </summary>
 		/// <seealso cref="wclGattLocalCharacteristicProperties" />
@@ -775,8 +775,8 @@ namespace wclBluetooth
 		efScanResponse
 	} wclBluetoothLeExtendedFrameFlag;
 	/// <summary> Set of the
-	///   <see cref="TwclBluetoothLeExtendedFrameFlag" />. </summary>
-	/// <seealso cref="TwclBluetoothLeExtendedFrameFlag" />
+	///   <see cref="wclBluetoothLeExtendedFrameFlag" />. </summary>
+	/// <seealso cref="wclBluetoothLeExtendedFrameFlag" />
 	typedef std::set<wclBluetoothLeExtendedFrameFlag> wclBluetoothLeExtendedFrameFlags;
 
 	/// <summary> The array of Eddystone encoded URL bytes. </summary>
@@ -805,7 +805,7 @@ namespace wclBluetooth
 		/// <summary> Protection against a "Man in the Middle" attack is required
 		///   for General Bonding. </summary>
 		mitmProtectionRequiredGeneralBonding,
-		/// <summary> Protection against "Man in the Middle" attack is not
+		/// <summary> Protection against a "Man in the Middle" attack is not
 		///   defined. </summary>
 		mitmProtectionNotDefined
 	} wclBluetoothMitmProtection;
@@ -834,7 +834,7 @@ namespace wclBluetooth
 		///   only. </summary>
 		iocapDisplayOnly,
 		/// <summary> The Bluetooth device is capable of output via a display, and
-		///   has the additional capability to presenting a yes/no question to the
+		///   has the additional capability of presenting a yes/no question to the
 		///   user. </summary>
 		iocapDisplayYesNo,
 		/// <summary> The Bluetooth device is capable of input via
@@ -918,7 +918,7 @@ namespace wclBluetooth
 	typedef struct
 	{
 		/// <summary> The connection interval. </summary>
-		/// <remarks> The connection interval is defined as 1.25ms increments,
+		/// <remarks> The connection interval is defined in 1.25ms increments,
 		///   ranging from 6 to 3200. Time(ms) = Interval * 1.25ms. </remarks>
 		unsigned short Interval;
 		/// <summary> The connection latency. </summary>
@@ -956,11 +956,11 @@ namespace wclBluetooth
 	typedef struct
 	{
 		/// <summary> The minimum connection interval. </summary>
-		/// <remarks> The connection interval is defined as 1.25ms increments,
+		/// <remarks> The connection interval is defined in 1.25ms increments,
 		///   ranging from 6 to 3200. Time(ms) = Interval * 1.25ms. </remarks>
 		unsigned short MinInterval;
 		/// <summary> The maximum connection interval. </summary>
-		/// <remarks> The connection interval is defined as 1.25ms increments,
+		/// <remarks> The connection interval is defined in 1.25ms increments,
 		///   ranging from 6 to 3200. Time(ms) = Interval * 1.25ms. </remarks>
 		unsigned short MaxInterval;
 		/// <summary> The connection latency. </summary>
@@ -1015,16 +1015,16 @@ namespace wclBluetooth
 		phCoded
 	} wclBluetoothLeAdvertisementPhy;
 
-	/// <summary> A Bluetooth LE scan parameters types. </summary>
+	/// <summary> The Bluetooth LE scan parameter types. </summary>
 	typedef enum
 	{
-		/// <summary> A system default scan parameters. </summary>
+		/// <summary> The system default scan parameters. </summary>
 		ptDefault,
-		/// <summary> A coexistence optimized scan parameters. </summary>
+		/// <summary> The coexistence optimized scan parameters. </summary>
 		ptCoexistenceOptimized,
-		/// <summary> A low latency scan parameters. </summary>
+		/// <summary> The low latency scan parameters. </summary>
 		ptLowLatency,
-		/// <summary> A custom scan parameters. </summary>
+		/// <summary> The custom scan parameters. </summary>
 		ptCustom
 	} wclBluetoothLeScanParametersType;
 
@@ -1036,7 +1036,7 @@ namespace wclBluetooth
 		__int64 Address;
 		/// <summary> The frame's timestamp in Universal Time format. </summary>
 		__int64 Timestamp;
-		/// <summary> The measured RSSI value in dBm at range between -100 dBm and
+		/// <summary> The measured RSSI value in dBm in the range between -100 dBm and
 		///   +20 dBm at 1 dBm resolution. </summary>
 		char Rssi;
 	} wclBluetoothLeAdvertisementInfo;
@@ -1049,7 +1049,7 @@ namespace wclBluetooth
 		unsigned char Prefix[8];
 		/// <summary> Version. </summary>
 		unsigned char Version;
-		/// <summary> Truncated SHA256 hash of apple ID. </summary>
+		/// <summary> Truncated SHA256 hash of Apple ID. </summary>
 		unsigned short AppleId;
 		/// <summary> Truncated SHA256 hash of phone number. </summary>
 		unsigned short PhoneNumber;
@@ -1101,31 +1101,31 @@ namespace wclBluetooth
 
 	/// <summary> The record contains Apple Find My Bluetooth LE advertisement
 	///   data. </summary>
-	/// <remarks> The Find My message is broadcast by apple devices that are
+	/// <remarks> The Find My message is broadcast by Apple devices that are
 	///   marked as lost by the user or that do not have internet connectivity.
 	///   This message includes the x-coordinate of the currently active elliptic
 	///   curve public key for the disconnected device. Because BLE advertisements
 	///   are limited to 31 total bytes, some of which are used to encode the
 	///   company identifier and other metadata, Apple encodes part of the key in
 	///   the BLE Advertising Address, with the remaining public key included in
-	///   the advertisement payload. When a nearby internet-connected apple device
+	///   the advertisement payload. When a nearby internet-connected Apple device
 	///   sees this BLE message, it sends a location report using its own GPS to
 	///   Apple Servers. This location report is encrypted with the advertised
 	///   public key so that only the device owner can decrypt the location
 	///   report. The owner of the lost device will then see the lost device's
-	///   location appear on their Find My app.  </remarks>
+	///   location appear on their Find My app. </remarks>
 	typedef struct
 	{
 		/// <summary> <para> Find My status: </para>
 		///   <para> 0x00 - Owner did not connect within key rotation
 		///                 period (15 min.) </para>
-		///   <para> 0x24 - Owner connected with key roation period,
+		///   <para> 0x24 - Owner connected with key rotation period,
 		///                 Battery Full </para>
-		///   <para> 0x64 - Owner connected with key roation period,
+		///   <para> 0x64 - Owner connected with key rotation period,
 		///                 Battery Medium </para>
-		///   <para> 0xA4 - Owner connected with key roation period,
+		///   <para> 0xA4 - Owner connected with key rotation period,
 		///                 Battery Low </para>
-		///   <para> 0xE4 - Owner connected with key roation period,
+		///   <para> 0xE4 - Owner connected with key rotation period,
 		///                 Battery Critically Low </para> </summary>
 		unsigned char Status;
 		/// <summary> Public key. </summary>
@@ -1169,7 +1169,7 @@ namespace wclBluetooth
 	{
 		/// <summary> Perceptual Hash. </summary>
 		unsigned short Hash;
-		/// <summary> Signal-to-Noise Ration. </summary>
+		/// <summary> Signal-to-Noise Ratio. </summary>
 		char Snr;
 		/// <summary> <para> Wrist confidence level: </para>
 		///   <para> 0x03 - Not on Wrist </para>
@@ -1242,7 +1242,7 @@ namespace wclBluetooth
 		unsigned short Minor;
 		/// <summary> The beacon's Major value. </summary>
 		unsigned short Major;
-		/// <summary> The beacon's RSSI value in dBm at range between -100 dBm and
+		/// <summary> The beacon's RSSI value in dBm in the range between -100 dBm and
 		///   +20 dBm at 1 dBm resolution measured at 1 meter distance. </summary>
 		char TxRssi;
 	} wclBluetoothLeAppleiBeaconFrameData;
@@ -1275,7 +1275,7 @@ namespace wclBluetooth
 		///   <para> 0x08 - WiFi Password </para>
 		///   <para> 0x09 - iOS Setup </para>
 		///   <para> 0x0A - Repair </para>
-		///   <para> 0x0B - Speaker Setupd </para>
+		///   <para> 0x0B - Speaker Setup </para>
 		///   <para> 0x0C - Apple Pay </para>
 		///   <para> 0x0D - Whole Home Audio Setup </para>
 		///   <para> 0x0E - Developer Tools Pairing Request </para>
@@ -1477,12 +1477,12 @@ namespace wclBluetooth
 	///   cellular connection) responds with Tethering Source messages to
 	///   advertise its presence and connection capabilities, including battery
 	///   status, type of cellular connection, and strength of cellular
-	///   signal.  </remarks>
+	///   signal. </remarks>
 	typedef struct
 	{
 		/// <summary> iCloud ID. </summary>
 		/// <remarks> Derived from user's iCloud DSID. Rotates every 24 hours.
-		///   Constant across all devices on same iCloud Account </remarks>
+		///   Constant across all devices on the same iCloud account. </remarks>
 		unsigned long Id;
 	} wclBluetoothLeAppleTetheringTargetFrameData;
 
@@ -1675,7 +1675,7 @@ namespace wclBluetooth
 	{
 		/// <summary> An X coordinate. </summary>
 		unsigned short X;
-		/// <summary> An Y coordinate. </summary>
+		/// <summary> A Y coordinate. </summary>
 		unsigned short Y;
 		/// <summary> A Z coordinate. </summary>
 		unsigned short Z;
@@ -1693,16 +1693,16 @@ namespace wclBluetooth
 		wclWiiRemote3D Values;
 	} wclWiiRemoteAccel;
 
-	/// <summary> The structure represents a 2D coordinate </summary>
+	/// <summary> The structure represents a 2D coordinate. </summary>
 	typedef struct
 	{
 		/// <summary> An X coordinate. </summary>
 		unsigned short X;
-		/// <summary> An Y coordinate. </summary>
+		/// <summary> A Y coordinate. </summary>
 		unsigned short Y;
 	} wclWiiRemote2D;
 
-	/// <summary> The structure contains a single IR sensor values. </summary>
+	/// <summary> The structure contains a single IR sensor value. </summary>
 	typedef struct
 	{
 		/// <summary> The IR sensor coordinates. </summary>
@@ -1736,17 +1736,17 @@ namespace wclBluetooth
 		/// <summary> The nunchuk accelerometer calibration data. </summary>
 		/// <seealso cref="wclWiiRemoteAccelCalibration" />
 		wclWiiRemoteAccelCalibration Accel;
-		/// <summary>The joystick minimum X value. </summary>
+		/// <summary> The joystick minimum X value. </summary>
 		unsigned char MinX;
-		/// <summary>The joystick center X value. </summary>
+		/// <summary> The joystick center X value. </summary>
 		unsigned char MidX;
-		/// <summary>The joystick maximum X value. </summary>
+		/// <summary> The joystick maximum X value. </summary>
 		unsigned char MaxX;
-		/// <summary>The joystick minimum Y value. </summary>
+		/// <summary> The joystick minimum Y value. </summary>
 		unsigned char MinY;
-		/// <summary>The joystick center Y value. </summary>
+		/// <summary> The joystick center Y value. </summary>
 		unsigned char MidY;
-		/// <summary>The joystick maximum Y value. </summary>
+		/// <summary> The joystick maximum Y value. </summary>
 		unsigned char MaxY;
 	} wclWiiRemoteNunchukCalibration;
 
@@ -1764,10 +1764,10 @@ namespace wclBluetooth
 		/// <seealso cref="wclWiiRemote2D" />
 		wclWiiRemote2D Joystick;
 		/// <summary> The Nunchuk extension "C" button state. <c>True</c> if
-		///   button is pressed. </summary>
+		///   the button is pressed. </summary>
 		bool C;
 		/// <summary> The Nunchuk extension "Z" button state. <c>True</c> if
-		///   button is pressed. </summary>
+		///   the button is pressed. </summary>
 		bool Z;
 	} wclWiiRemoteNunchuk;
 
@@ -1818,7 +1818,7 @@ namespace wclBluetooth
 		///   is pressed. </summary>
 		bool L;
 		/// <summary> The "R" (Right Trigger) button state. <c>True</c> if the
-		///   button is pressed. </summary>
+		///   the button is pressed. </summary>
 		bool R;
 	} wclWiiRemoteClassicControllerButtons;
 
@@ -1867,7 +1867,7 @@ namespace wclBluetooth
 		/// <summary> The Wii Remote Classic controller calibration data. </summary>
 		/// <seealso cref="wclWiiRemoteClassicControllerCalibration" />
 		wclWiiRemoteClassicControllerCalibration Calibration;
-		/// <summary> The Wii Remote Classic controller buttons states. </summary>
+		/// <summary> The Wii Remote Classic controller button states. </summary>
 		/// <seealso cref="wclWiiRemoteClassicControllerButtons" />
 		wclWiiRemoteClassicControllerButtons Buttons;
 		/// <summary> The Wii Remote Classic controller left joystick
@@ -1914,7 +1914,7 @@ namespace wclBluetooth
 	} wclWiiRemoteGuitarButtons;
 
 	/// <summary> The structure contains the Wii Remote Guitar extension fret
-	///   buttons states. </summary>
+	///   button states. </summary>
 	typedef struct
 	{
 		/// <summary> The "Green" button state. <c>True</c> if the button is
@@ -1958,7 +1958,7 @@ namespace wclBluetooth
 	} wclWiiRemoteGuitar;
 
 	/// <summary> The structure describes the Wii Remote Drums
-	///   extension </summary>
+	///   extension. </summary>
 	typedef struct
 	{
 		/// <summary> <c>True</c> if the "Red" drum is touched. </summary>
@@ -2043,7 +2043,7 @@ namespace wclBluetooth
 	{
 		/// <summary> An X coordinate. </summary>
 		double X;
-		/// <summary> An Y coordinate. </summary>
+		/// <summary> A Y coordinate. </summary>
 		double Y;
 	} wclWiiRemoteBalanceBoardGC;
 
@@ -2085,15 +2085,15 @@ namespace wclBluetooth
 		unsigned long AccessAddress;
 		/// <summary> The channel number. </summary>
 		unsigned char Channel;
-		/// <summary> The CRC value. The CRC is 3 bytes long so hight byte is
+		/// <summary> The CRC value. The CRC is 3 bytes long so the high byte is
 		///   always 0x00. </summary>
 		unsigned long Crc;
 		/// <summary> The RSSI value in dBm. </summary>
 		char Rssi;
 		/// <summary> The time stamp value. </summary>
 		unsigned long Timestamp;
-		/// <summary> The packed valid status (<c>True</c> if the packet
-		///   is valid. <c>False</c> otherwise. </summary>
+		/// <summary> The packet valid status (<c>True</c> if the packet
+		///   is valid. <c>False</c> otherwise). </summary>
 		bool Valid;
 	} wclBluetoothLePacketHeader;
 
@@ -2145,29 +2145,29 @@ namespace wclBluetooth
 		/// <summary> The <c>ChSel</c> header's bit state. </summary>
 		/// <remarks> The meaning of this field (bit) depends on the PDU type.
 		///   If the value of this field is <c>True</c> the <c>ChSel</c> bit is
-		///   <c>1</c>. If the value of this field is <c>Flase</c> the <c>ChSel</c>
+		///   <c>1</c>. If the value of this field is <c>False</c> the <c>ChSel</c>
 		///   bit is <c>0</c>. </remarks>
 		bool ChSel;
 		/// <summary> The <c>TxAdd</c> header's bit state. </summary>
 		/// <remarks> The meaning of this field (bit) depends on the PDU type.
 		///   If the value of this field is <c>True</c> the <c>TxAdd</c> bit is
-		///   <c>1</c>. If the value of this field is <c>Flase</c> the <c>TxAdd</c>
+		///   <c>1</c>. If the value of this field is <c>False</c> the <c>TxAdd</c>
 		///   bit is <c>0</c>. </remarks>
 		bool TxAdd;
 		/// <summary> The <c>RxAdd</c> header's bit state. </summary>
 		/// <remarks> The meaning of this field (bit) depends on the PDU type.
 		///   If the value of this field is <c>True</c> the <c>RxAdd</c> bit is
-		///   <c>1</c>. If the value of this field is <c>Flase</c> the <c>RxAdd</c>
+		///   <c>1</c>. If the value of this field is <c>False</c> the <c>RxAdd</c>
 		///   bit is <c>0</c>. </remarks>
 		bool RxAdd;
 	} wclBluetoothLeAdvertisingPduHeader;
 
 	/// <summary> The record contains the Link Layer data captured by the
 	///   Bluetooth LE sniffer and used in the <c>CONNECT_IND</c>
-	///  advertisement packet. </summary>
+	///   advertisement packet. </summary>
 	typedef struct
 	{
-		/// <summary> The field contains the ACL connection’s Access Address
+		/// <summary> The field contains the ACL connection's Access Address
 		///   determined by the Link Layer. </summary>
 		unsigned long Aa;
 		/// <summary> The field contains the initialization value for the CRC
@@ -2235,7 +2235,7 @@ namespace wclBluetooth
 			void* Sender, CwclBluetoothRadio* const Radio, \
 			const __int64 Address, bool& Confirm)
 	/// <summary> The common event for notifications when a remote device's
-	///   MAC address required. </summary>
+	///   MAC address is required. </summary>
 	/// <param name="Sender"> The object initiates the event. </param>
 	/// <param name="Radio"> A <see cref="CwclBluetoothRadio" /> object
 	///   represents a Bluetooth driver that fired the event. </param>
@@ -2362,7 +2362,7 @@ namespace wclBluetooth
 		__event void _event_name_( \
 			void* Sender, CwclBluetoothRadio* const Radio, \
 			const __int64 Address, wclBluetoothLeProtectionLevel& Protection)
-	/// <summary> The common Bluetooth result even handler prototype. </summary>
+	/// <summary> The common Bluetooth result event handler prototype. </summary>
 	/// <param name="Sender"> The object initiates the event. </param>
 	/// <param name="Radio"> A <see cref="CwclBluetoothRadio" /> object
 	///   represents a Bluetooth driver that fired the event. </param>
@@ -2427,8 +2427,8 @@ namespace wclBluetooth
 	/// <param name="Data"> The pointer to the received data buffer.
 	///   It is guaranteed that the parameter points to a valid data buffer.
 	///   The data buffer is valid only inside the event handler. If an
-	///   application needs to use the data outside the event handle it must
-	///   allocate own buffer and copy data into it. </param>
+	///   application needs to use the data outside the event handler it must
+	///   allocate its own buffer and copy data into it. </param>
 	/// <param name="Size"> The data buffer size. It is guaranteed that the size
 	///   is greater than 0. </param>
 	/// <seealso cref="CwclRfCommServerClientConnection" />
@@ -2444,7 +2444,7 @@ namespace wclBluetooth
 	///   connected client. </param>
 	/// <param name="Reason"> The disconnection code. If the
 	///   parameter is <see cref="WCL_E_SUCCESS" /> the connection was closed
-	///   by the <c>Disconnect</c> call. Otherwise indicates the disconnection
+	///   by the <c>Disconnect</c> call. Otherwise, it indicates the disconnection
 	///   reason. </param>
 	/// <seealso cref="CwclRfCommServerClientConnection" />
 	#define wclRfCommServerDisconnectEvent(_event_name_) \
@@ -2472,7 +2472,7 @@ namespace wclBluetooth
 	/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 	/// <param name="Timestamp"> The frame's timestamp in Universal Time
 	///   format. </param>
-	/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+	/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 	///   dBm and +20 dBm at 1 dBm resolution. </param>
 	/// <param name="Appearance"> The Bluetooth LE device appearance
 	///   value. </param>
@@ -2486,7 +2486,7 @@ namespace wclBluetooth
 	/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 	/// <param name="Timestamp"> The frame's timestamp in Universal Time
 	///   format. </param>
-	/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+	/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 	///   dBm and +20 dBm at 1 dBm resolution. </param>
 	/// <param name="Name"> The Bluetooth LE advertiser's name. </param>
 	/// <param name="PacketType"> The Bluetooth LE advertisement data packet
@@ -2507,7 +2507,7 @@ namespace wclBluetooth
 	/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 	/// <param name="Timestamp"> The frame's timestamp in Universal Time
 	///   format. </param>
-	/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+	/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 	///   dBm and +20 dBm at 1 dBm resolution. </param>
 	/// <param name="AddressType"> The Bluetooth LE address type. </param>
 	/// <param name="TxPower"> The received transmit power of the
@@ -2535,7 +2535,7 @@ namespace wclBluetooth
 	/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 	/// <param name="Timestamp"> The frame's timestamp in Universal Time
 	///   format. </param>
-	/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+	/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 	///   dBm and +20 dBm at 1 dBm resolution. </param>
 	/// <param name="DataType"> The frame's data type. </param>
 	/// <param name="Data"> The frame's raw bytes data. If there is no data the
@@ -2552,10 +2552,10 @@ namespace wclBluetooth
 	/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 	/// <param name="Timestamp"> The frame's timestamp in Universal Time
 	///   format. </param>
-	/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+	/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 	///   dBm and +20 dBm at 1 dBm resolution. </param>
 	/// <param name="Data"> The frame's raw bytes data. If there is no data the
-	///   value is <c>nil</c>. </param>
+	///   value is <c>NULL</c>. </param>
 	/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 	#define wclBluetoothLeAdvertisementReceivedEvent(_event_name_) \
 		__event void _event_name_( \
@@ -2566,9 +2566,9 @@ namespace wclBluetooth
 	/// <param name="Sender"> The object initiates the event. </param>
 	/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 	/// <param name="Timestamp"> The frame's timestamp in Universal Time format. </param>
-	/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+	/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 	///   dBm and +20 dBm at 1 dBm resolution. </param>
-	/// <param name="Uuid"> The 16 bits service UUID. </param>
+	/// <param name="Uuid"> The 16-bit service UUID. </param>
 	/// <param name="Data"> The service data. </param>
 	/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 	#define wclBluetoothLeAdvertisementService16DataFrameEvent(_event_name_) \
@@ -2581,9 +2581,9 @@ namespace wclBluetooth
 	/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 	/// <param name="Timestamp"> The frame's timestamp in Universal Time
 	///   format. </param>
-	/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+	/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 	///   dBm and +20 dBm at 1 dBm resolution. </param>
-	/// <param name="Uuid"> The 32 bits service UUID. </param>
+	/// <param name="Uuid"> The 32-bit service UUID. </param>
 	/// <param name="Data"> The service data. </param>
 	/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 	#define wclBluetoothLeAdvertisementService32DataFrameEvent(_event_name_) \
@@ -2596,9 +2596,9 @@ namespace wclBluetooth
 	/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 	/// <param name="Timestamp"> The frame's timestamp in Universal Time
 	///   format. </param>
-	/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+	/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 	///   dBm and +20 dBm at 1 dBm resolution. </param>
-	/// <param name="Uuid"> The 128 bits service UUID. </param>
+	/// <param name="Uuid"> The 128-bit service UUID. </param>
 	/// <param name="Data"> The service data. </param>
 	/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 	#define wclBluetoothLeAdvertisementService128DataFrameEvent(_event_name_) \
@@ -2612,9 +2612,9 @@ namespace wclBluetooth
 	/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 	/// <param name="Timestamp"> The frame's timestamp in Universal Time
 	///   format. </param>
-	/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+	/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 	///   dBm and +20 dBm at 1 dBm resolution. </param>
-	/// <param name="Uuid"> The 16 bits service UUID. </param>
+	/// <param name="Uuid"> The 16-bit service UUID. </param>
 	#define wclBluetoothLeAdvertisementServiceSol16FrameEvent(_event_name_) \
 		__event void _event_name_( \
 			void* Sender, const __int64 Address, \
@@ -2625,9 +2625,9 @@ namespace wclBluetooth
 	/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 	/// <param name="Timestamp"> The frame's timestamp in Universal Time
 	///   format. </param>
-	/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+	/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 	///   dBm and +20 dBm at 1 dBm resolution. </param>
-	/// <param name="Uuid"> The 32 bits service UUID. </param>
+	/// <param name="Uuid"> The 32-bit service UUID. </param>
 	#define wclBluetoothLeAdvertisementServiceSol32FrameEvent(_event_name_) \
 		__event void _event_name_( \
 			void* Sender, const __int64 Address, \
@@ -2638,9 +2638,9 @@ namespace wclBluetooth
 	/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 	/// <param name="Timestamp"> The frame's timestamp in Universal Time
 	///   format. </param>
-	/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+	/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 	///   dBm and +20 dBm at 1 dBm resolution. </param>
-	/// <param name="Uuid"> The 128 bits service UUID. </param>
+	/// <param name="Uuid"> The 128-bit service UUID. </param>
 	#define wclBluetoothLeAdvertisementServiceSol128FrameEvent(_event_name_) \
 		__event void _event_name_( \
 			void* Sender, const __int64 Address, \
@@ -2651,9 +2651,9 @@ namespace wclBluetooth
 	/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 	/// <param name="Timestamp"> The frame's timestamp in Universal Time
 	///   format. </param>
-	/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+	/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 	///   dBm and +20 dBm at 1 dBm resolution. </param>
-	/// <param name="TxPower"> The TX power level in range from -127 to 128
+	/// <param name="TxPower"> The TX power level in the range from -127 to 128
 	///   dBm. </param>
 	#define wclBluetoothLeAdvertisementTxPowerLevelFrameEvent(_event_name_) \
 		__event void _event_name_( \
@@ -2665,7 +2665,7 @@ namespace wclBluetooth
 	/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 	/// <param name="Timestamp"> The frame's timestamp in Universal Time
 	///   format. </param>
-	/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+	/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 	///   dBm and +20 dBm at 1 dBm resolution. </param>
 	/// <param name="Uuid"> The advertised UUID value. </param>
 	#define wclBluetoothLeAdvertisementUuidFrameEvent(_event_name_) \
@@ -2676,14 +2676,14 @@ namespace wclBluetooth
 	/// <param name="Sender"> The object initiates the event. </param>
 	/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 	/// <param name="Timestamp"> The frame's timestamp in Universal Time format. </param>
-	/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+	/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 	///   dBm and +20 dBm at 1 dBm resolution. </param>
 	/// <param name="CompanyId"> The beacon's manufacturer ID as defined in the
 	///   Bluetooth SIG Assigned Numbers. </param>
 	/// <param name="Major"> The beacon's Major value. </param>
 	/// <param name="Minor"> The beacon's Minor value. </param>
 	/// <param name="Uuid"> The beacon's UUID. </param>
-	/// <param name="TxRssi"> The beacon's RSSI value in dBm at range between -100
+	/// <param name="TxRssi"> The beacon's RSSI value in dBm in the range between -100
 	///   dBm and +20 dBm at 1 dBm resolution measured at 1 meter
 	///   distance. </param>
 	/// <param name="Reserved"> A 1-byte value from 0x00 to 0xFF. Interpretation
@@ -2703,7 +2703,7 @@ namespace wclBluetooth
 	/// <param name="Address"> The drone's MAC address. </param>
 	/// <param name="Timestamp"> The message's timestamp in Universal Time
 	///   format. </param>
-	/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+	/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 	///   dBm and +20 dBm at 1 dBm resolution. </param>
 	/// <param name="Raw"> The raw DRI ASD messages data. </param>
 	#define wclBluetoothLeDriAsdMessageEvent(_event_name_) \
@@ -2716,7 +2716,7 @@ namespace wclBluetooth
 	/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 	/// <param name="Timestamp"> The frame's timestamp in Universal Time
 	///   format. </param>
-	/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+	/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 	///   dBm and +20 dBm at 1 dBm resolution. </param>
 	/// <param name="AdvCnt"> The running count of advertisement frames of all
 	///   types emitted by the beacon since power-up or reboot, useful for
@@ -2730,7 +2730,7 @@ namespace wclBluetooth
 	///   time since beacon power-up or reboot. If this value is reset (e.g. on
 	///   a reboot), the AdvCnt count field is also reset. </param>
 	/// <param name="Temp"> The beacon temperature in degrees Celsius sensed by
-	///   the beacon. If not supported the value is -128 °C. </param>
+	///   the beacon. If not supported the value is -128 deg CC. </param>
 	/// <param name="Data"> The additional frame data. </param>
 	/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 	#define wclBluetoothLeEddystoneTlmFrameEvent(_event_name_) \
@@ -2745,9 +2745,9 @@ namespace wclBluetooth
 	/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 	/// <param name="Timestamp"> The frame's timestamp in Universal Time
 	///   format. </param>
-	/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+	/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 	///   dBm and +20 dBm at 1 dBm resolution. </param>
-	/// <param name="TxRssi"> The beacon's RSSI value in dBm at range between -100
+	/// <param name="TxRssi"> The beacon's RSSI value in dBm in the range between -100
 	///   dBm and +20 dBm at 1 dBm resolution measured at 0 meter
 	///   distance. </param>
 	/// <param name="Uuid"> The Eddystone ID: 10 bytes - Namespace ID and 6
@@ -2765,9 +2765,9 @@ namespace wclBluetooth
 	/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 	/// <param name="Timestamp"> The frame's timestamp in Universal Time
 	///   format. </param>
-	/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+	/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 	///   dBm and +20 dBm at 1 dBm resolution. </param>
-	/// <param name="TxRssi"> The beacon's RSSI value in dBm at range between -100
+	/// <param name="TxRssi"> The beacon's RSSI value in dBm in the range between -100
 	///   dBm and +20 dBm at 1 dBm resolution measured at 0 meter
 	///   distance. </param>
 	/// <param name="Url"> The Eddystone URL. </param>
@@ -2782,12 +2782,12 @@ namespace wclBluetooth
 	/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 	/// <param name="Timestamp"> The frame's timestamp in Universal Time
 	///   format. </param>
-	/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+	/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 	///   dBm and +20 dBm at 1 dBm resolution. </param>
 	/// <param name="CompanyId"> The beacon's manufacturer ID as defined in the
 	///   Bluetooth SIG Assigned Numbers. </param>
 	/// <param name="Data"> The frame raw data. The value can be <c>NULL</c> if
-	///   there is no any data available in the frame. </param>
+	///   there is no data available in the frame. </param>
 	/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 	#define wclBluetoothLeManufacturerRawFrameEvent(_event_name_) \
 		__event void _event_name_( \
@@ -2865,7 +2865,7 @@ namespace wclBluetooth
 	/// <param name="Sender"> The object initiates the event. </param>
 	/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 	/// <param name="Data"> The advertisement frame decoded data. </param>
-	/// <seealso cref="TwclBluetoothLeAdvertisementInfo" />
+	/// <seealso cref="wclBluetoothLeAdvertisementInfo" />
 	/// <seealso cref="wclBluetoothLeAppleHeySiriFrameData" />
 	#define wclBluetoothLeAppleHeySiriFrameEvent(_event_name_) \
 		__event void _event_name_( \
@@ -2925,7 +2925,7 @@ namespace wclBluetooth
 		__event void _event_name_( \
 			void* Sender, const wclBluetoothLeAdvertisementInfo& Info, \
 			const wclBluetoothLeAppleNearbyInfoFrameData& Data)
-	/// <summary> The <c>OnApplePriximityPairingFrame</c> event handler
+	/// <summary> The <c>OnAppleProximityPairingFrame</c> event handler
 	///   prototype. </summary>
 	/// <param name="Sender"> The object initiates the event. </param>
 	/// <param name="Info"> The Bluetooth LE advertisement information. </param>
@@ -2975,7 +2975,7 @@ namespace wclBluetooth
 	/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 	/// <param name="Timestamp"> The frame's timestamp in Universal Time
 	///   format. </param>
-	/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+	/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 	///   dBm and +20 dBm at 1 dBm resolution. </param>
 	/// <param name="ScenarioType"> The beacon scenario. </param>
 	/// <param name="Version"> The protocol version. </param>
@@ -3018,12 +3018,12 @@ namespace wclBluetooth
 	/// <param name="Sender"> The object initiates the event. </param>
 	/// <param name="Client"> The <see cref="CwclGattServerClient" /> object that
 	///   requested read. </param>
-	/// <param name="Characteristic"> The characteristic object for which writes
-	///   is executing. </param>
+	/// <param name="Characteristic"> The characteristic object for which the read
+	///   is being executed. </param>
 	/// <param name="Request"> The GATT read request object. </param>
 	/// <seealso cref="CwclGattServerClient" />
 	/// <seealso cref="CwclGattLocalCharacteristic" />
-	/// <seealso cref="TwclGattLocalCharacteristicReadRequest" />
+	/// <seealso cref="wclGattLocalCharacteristicReadRequest" />
 	#define wclGattLocalCharacteristicReadEvent(_event_name_) \
 		__event void _event_name_( \
 			void* Sender, CwclGattServerClient* const Client, \
@@ -3033,12 +3033,12 @@ namespace wclBluetooth
 	/// <param name="Sender"> The object initiates the event. </param>
 	/// <param name="Client"> The <see cref="CwclGattServerClient" /> object that
 	///   requested write. </param>
-	/// <param name="Characteristic"> The characteristic object for which writes
-	///   is executing. </param>
+	/// <param name="Characteristic"> The characteristic object for which the write
+	///   is being executed. </param>
 	/// <param name="Request"> The GATT characteristic write request object. </param>
 	/// <seealso cref="CwclGattServerClient" />
 	/// <seealso cref="CwclGattLocalCharacteristic" />
-	/// <seealso cref="TwclGattLocalCharacteristicWriteRequest" />
+	/// <seealso cref="wclGattLocalCharacteristicWriteRequest" />
 	#define wclGattLocalCharacteristicWriteEvent(_event_name_) \
 		__event void _event_name_( \
 			void* Sender, CwclGattServerClient* const Client, \
@@ -3049,8 +3049,8 @@ namespace wclBluetooth
 	/// <param name="Sender"> The object initiates the event. </param>
 	/// <param name="Client"> The <see cref="CwclGattServerClient" /> object that
 	///   subscribed or unsubscribed. </param>
-	/// <param name="Characteristic"> The characteristic object for which writes
-	///   is executing. </param>
+	/// <param name="Characteristic"> The characteristic object for which the write
+	///   is being executed. </param>
 	/// <seealso cref="CwclGattServerClient" />
 	/// <seealso cref="CwclGattLocalCharacteristic" />
 	#define wclGattLocalCharacteristicSubscribedClientsChangedEvent(_event_name_) \
@@ -3128,8 +3128,8 @@ namespace wclBluetooth
 	/// <summary> The Wii Remote <c>OnStatusChanged</c> event handler
 	///   prototype. </summary>
 	/// <param name="Sender"> The object initiates the event. </param>
-	/// <param name="Batt"> The WeDo Remote battery level. </param>
-	/// <param name="Leds"> The We Do Remote LEDs state. </param>
+	/// <param name="Batt"> The Wii Remote battery level. </param>
+	/// <param name="Leds"> The Wii Remote LEDs state. </param>
 	/// <seealso cref="wclWiiRemoteLeds" />
 	#define wclWiiRemoteStatusChangedEvent(_event_name_) \
 		__event void _event_name_( \
@@ -3143,10 +3143,10 @@ namespace wclBluetooth
 	/// <param name="TargetA"> The address of the device to which this PDU
 	///   is addressed. </param>
 	/// <remarks> The <c>TxAdd</c> field of the <c>PduHeader</c> parameter
-	///   indicates whether the advertiser’s address in the <c>AdvA</c>
+	///   indicates whether the advertiser's address in the <c>AdvA</c>
 	///   parameter is public (TxAdd = False) or random (TxAdd = True).
 	///   The <c>RxAdd</c> field of the <c>PduHeader</c> parameter indicates
-	///   whether the target’s address in the <c>TargetA</c> parameter is
+	///   whether the target's address in the <c>TargetA</c> parameter is
 	///   public (RxAdd = False) or random (RxAdd = True). The <c>ChSel</c> field
 	///   in the <c>PduHeader</c> parameter is <c>True</c> if the advertiser
 	///   supports the LE Channel Selection Algorithm #2 feature. </remarks>
@@ -3165,7 +3165,7 @@ namespace wclBluetooth
 	///   handler. </param>
 	/// <param name="AdvDataLen"> The advertisement data length in bytes. </param>
 	/// <remarks> The <c>TxAdd</c> field of the <c>PduHeader</c> parameter
-	///   indicates whether the advertiser’s address in the <c>AdvA</c>
+	///   indicates whether the advertiser's address in the <c>AdvA</c>
 	///   parameter is public (TxAdd = False) or random (TxAdd = True). The
 	///   <c>ChSel</c> field in the <c>PduHeader</c> parameter is <c>True</c>
 	///   if the advertiser supports the LE Channel Selection Algorithm #2
@@ -3186,7 +3186,7 @@ namespace wclBluetooth
 	///   handler. </param>
 	/// <param name="AdvDataLen"> The advertisement data length in bytes. </param>
 	/// <remarks> The <c>TxAdd</c> field of the <c>PduHeader</c> parameter
-	///   indicates whether the advertiser’s address in the <c>AdvA</c>
+	///   indicates whether the advertiser's address in the <c>AdvA</c>
 	///   parameter is public (TxAdd = False) or random (TxAdd = True). </remarks>
 	/// <seealso cref="wclBluetoothLeAdvertisingPduHeader" />
 	#define wclBleSnifferAdvNonConnIndReceivedEvent(_event_name_) \
@@ -3204,7 +3204,7 @@ namespace wclBluetooth
 	///   handler. </param>
 	/// <param name="AdvDataLen"> The advertisement data length in bytes. </param>
 	/// <remarks> The <c>TxAdd</c> field of the <c>PduHeader</c> parameter
-	///   indicates whether the advertiser’s address in the <c>AdvA</c>
+	///   indicates whether the advertiser's address in the <c>AdvA</c>
 	///   parameter is public (TxAdd = False) or random (TxAdd = True). </remarks>
 	/// <seealso cref="wclBluetoothLeAdvertisingPduHeader" />
 	#define wclBleSnifferAdvScanIndReceivedEvent(_event_name_) \
@@ -3216,14 +3216,14 @@ namespace wclBluetooth
 	///   prototype. </summary>
 	/// <param name="Sender"> The object initiates the event. </param>
 	/// <param name="PduHeader"> The PDU header. </param>
-	/// <param name="InitA"> The Initiator’s device address. </param>
-	/// <param name="AdvA"> The advertiser’s device address. </param>
+	/// <param name="InitA"> The Initiator's device address. </param>
+	/// <param name="AdvA"> The advertiser's device address. </param>
 	/// <param name="LlData"> The Link Layer data. </param>
 	/// <remarks> The <c>TxAdd</c> field of the <c>PduHeader</c> parameter
-	///   indicates whether the advertiser’s address in the <c>InitA</c>
+	///   indicates whether the advertiser's address in the <c>InitA</c>
 	///   parameter is public (TxAdd = False) or random (TxAdd = True). The
 	///   <c>RxAdd</c> field of the <c>PduHeader</c> parameter indicates whether
-	///   the advertiser’s device address in the <c>AdvA</c> parameter is public
+	///   the advertiser's device address in the <c>AdvA</c> parameter is public
 	///   (RxAdd = False) or random (RxAdd = True). The <c>ChSel</c> field in the
 	///   <c>PduHeader</c> parameter is <c>True</c> if the advertiser supports the
 	///   LE Channel Selection Algorithm #2 feature. </remarks>
@@ -3241,10 +3241,10 @@ namespace wclBluetooth
 	/// <param name="AdvA"> The address of the device to which this PDU
 	///   is addressed. </param>
 	/// <remarks> The <c>TxAdd</c> field of the <c>PduHeader</c> parameter
-	///   indicates whether the scanner’s address in the <c>ScanA</c>
+	///   indicates whether the scanner's address in the <c>ScanA</c>
 	///   parameter is public (TxAdd = False) or random (TxAdd = True).
 	///   The <c>RxAdd</c> field of the <c>PduHeader</c> parameter indicates
-	///   whether the target’s address in the <c>AdvA</c> parameter is
+	///   whether the target's address in the <c>AdvA</c> parameter is
 	///   public (RxAdd = False) or random (RxAdd = True). </remarks>
 	/// <seealso cref="wclBluetoothLeAdvertisingPduHeader" />
 	#define wclBleSnifferScanReqReceivedEvent(_event_name_) \
@@ -3262,7 +3262,7 @@ namespace wclBluetooth
 	/// <param name="ScanRspDataLen"> The advertisement data length in
 	///   bytes. </param>
 	/// <remarks> The <c>TxAdd</c> field of the <c>PduHeader</c> parameter
-	///   indicates whether the advertiser’s address in the <c>AdvA</c>
+	///   indicates whether the advertiser's address in the <c>AdvA</c>
 	///   parameter is public (TxAdd = False) or random (TxAdd = True). </remarks>
 	/// <seealso cref="wclBluetoothLeAdvertisingPduHeader" />
 	#define wclBleSnifferScanRspReceivedEvent(_event_name_) \
@@ -3339,7 +3339,7 @@ namespace wclBluetooth
 
 		friend class CwclBluetoothManager;
 
-		// This flag used internally when processing radio state changes messages
+		// This flag is used internally when processing radio state changes messages
 		// to protect from same state processing.
 		bool						FAvailable;
 		// This critical section used as synchronization object for
@@ -3383,11 +3383,11 @@ namespace wclBluetooth
 
 		// This function initializes the global radio instance mutex.
 		int InitializeGlobalInstanceMutex();
-		// The function checks if radio supports Bluetooth LE functions. Returns
-		// WCL_E_SUCCESS if yes, error otherwise.
+		// The function checks if the radio supports Bluetooth LE functions. Returns
+		// WCL_E_SUCCESS if yes, an error otherwise.
 		int IsBluetoothLeSupported();
 
-		// Tests if the classic device with given MAC was not found.
+		// Tests if the classic device with the given MAC was not found.
 		bool DeviceNotFound(const __int64 Address);
 
 		/* Cleanup */
@@ -3405,13 +3405,13 @@ namespace wclBluetooth
 		/* Radio control methods. */
 		
 		// This method is called by the Bluetooth Manager when releasing the Radio
-		// object. It is guaranteed by the Bluetooth Manager that call to this
+		// object. It is guaranteed by the Bluetooth Manager that the call to this
 		// method is synchronized.
 		int Close();
 		// This method is called by the Bluetooth Manager to initialize the Radio
 		// object and load the supported Bluetooth driver. If call to this method
 		// failed the Bluetooth Manager must immediately destroy the Radio object.
-		// It is guaranteed by the Bluetooth Manager that call to this method
+		// It is guaranteed by the Bluetooth Manager that the call to this method
 		// is synchronized.
 		int Open();
 
@@ -3436,8 +3436,8 @@ namespace wclBluetooth
 	protected:
 		/* Internal methods. */
 		
-		/// <summary> The method called when a new notification message
-		///   received. </summary>
+		/// <summary> The method is called when a new notification message
+		///   is received. </summary>
 		/// <param name="Message"> A <see cref="CwclMessage" /> object
 		///   represents a notification message. </param>
 		/// <remarks> <para> This method is for internal use only. </para>
@@ -3493,7 +3493,7 @@ namespace wclBluetooth
 		///   the Out Of Band data received from peer device. </param>
 		/// <seealso cref="wclBluetoothOobData" />
 		virtual void DoOobDataRequest(const __int64 Address, wclBluetoothOobData& OobData);
-		/// <summary> Fores the <c>OnPasskeyNotification</c> event. </summary>
+		/// <summary> Fires the <c>OnPasskeyNotification</c> event. </summary>
 		/// <param name="Address"> A remote device's MAC address. </param>
 		/// <param name="Passkey"> A Passkey provided by a remote
 		///   Bluetooth device. </param>
@@ -3521,35 +3521,35 @@ namespace wclBluetooth
 		
 		/// <summary> Implements a driver-dependent code for getting API
 		///   functions pointers. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method. </remarks>
 		virtual int HalGetFunctions() = 0;
 		/// <summary> Implements a driver-dependent code for API
 		///   initialization. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method. </remarks>
 		virtual int HalInitialize() = 0;
 		/// <summary> Implements a driver-dependent code for loading API
 		///   DLLs. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method. </remarks>
 		virtual int HalLoadApi() = 0;
 		/// <summary> Implements a driver-dependent code for callback
 		///   registration. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method. </remarks>
 		virtual int HalRegisterCallbacks() = 0;
 		/// <summary> Implements a driver-dependent code for setting the Radio object
 		///   global instance variable. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method. </remarks>
@@ -3588,7 +3588,7 @@ namespace wclBluetooth
 		///   Radio module MAC address reading. </summary>
 		/// <param name="Address"> On output the local Bluetooth Radio
 		///   address. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -3597,7 +3597,7 @@ namespace wclBluetooth
 		/// <summary> Implements a hardware-dependent code for Local Bluetooth
 		///   Radio module Class Of Device (COD) reading. </summary>
 		/// <param name="Cod"> On output the local Bluetooth Radio COD. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -3607,7 +3607,7 @@ namespace wclBluetooth
 		///   Bluetooth Radio connectable state. </summary>
 		/// <param name="Connectable"> On output the local Bluetooth Radio
 		///   connectable state. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -3617,27 +3617,27 @@ namespace wclBluetooth
 		///   Bluetooth Radio discoverable state. </summary>
 		/// <param name="Discoverable"> On output the local Bluetooth Radio
 		///   discoverable state. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
 		///   a driver-dependent code. </remarks>
 		virtual int HalGetDiscoverable(bool& Discoverable) = 0;
-		/// <summary> Implements a hardware-dependent code to reads the HCI version
+		/// <summary> Implements a hardware-dependent code to read the HCI version
 		///   of the local Radio module. </summary>
 		/// <param name="Version"> On output the HCI version number. </param>
 		/// <param name="Revision"> On output the HCI revision number. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
 		///   a driver-dependent code. </remarks>
 		virtual int HalGetHciVersion(unsigned char& Version, unsigned short& Revision) = 0;
-		/// <summary> Implements a hardware-dependent code to reading the LMP version
+		/// <summary> Implements a hardware-dependent code to read the LMP version
 		///   of the local Radio module. </summary>
 		/// <param name="Version"> On output the LMP version number. </param>
 		/// <param name="Subversion"> On output the LMP subversion number. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -3646,7 +3646,7 @@ namespace wclBluetooth
 		/// <summary> Implements a hardware-dependent code to read the Bluetooth
 		///   Radio manufacturer ID. </summary>
 		/// <param name="Manu"> On output the manufacturer ID. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -3656,27 +3656,27 @@ namespace wclBluetooth
 		///   Radio name. </summary>
 		/// <param name="Name"> On output the local Bluetooth Radio
 		///   name. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
 		///   a driver-dependent code. </remarks>
 		virtual int HalGetName(tstring& Name) = 0;
 		
-		/// <summary> Implements a hardware-dependent code to changing the
+		/// <summary> Implements a hardware-dependent code for changing the
 		///   local Bluetooth Radio Class Of Device (COD). </summary>
 		/// <param name="Cod"> The new local Bluetooth Radio COD. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
 		///   driver-dependent code. </remarks>
 		virtual int HalSetCod(const unsigned long Cod) = 0;
-		/// <summary> Implements a hardware-dependent code to changing the
+		/// <summary> Implements a hardware-dependent code for changing the
 		///   connectable state of the local Bluetooth Radio. </summary>
 		/// <param name="Connectable"> The new connectable state for the
 		///   Radio. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -3686,7 +3686,7 @@ namespace wclBluetooth
 		///   discoverable state of the local Bluetooth Radio. </summary>
 		/// <param name="Discoverable"> The new discoverable state for the
 		///   Radio. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -3695,7 +3695,7 @@ namespace wclBluetooth
 		/// <summary> Implements a hardware-dependent code for changing the local
 		///   Bluetooth Radio module name. </summary>
 		/// <param name="Name"> The new Radio name. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -3703,14 +3703,14 @@ namespace wclBluetooth
 		virtual int HalSetName(const tstring& Name) = 0;
 
 		/// <summary> The method turns the local Bluetooth radio ON. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
 		///   a driver-dependent code. </remarks>
 		virtual int HalTurnOn() = 0;
 		/// <summary> The method turns the local Bluetooth radio OFF. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -3719,21 +3719,21 @@ namespace wclBluetooth
 
 		/* HAL remote devices discovering. */
 		
-		/// <summary> Implements a hardware-dependent code to start discovering for a
+		/// <summary> Implements a hardware-dependent code to start discovering for
 		///   remote Classic Bluetooth devices. </summary>
 		/// <param name="Timeout"> Specifies the maximum amount of time before
 		///   the inquiry is halted (in seconds). </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
 		///   a driver-dependent code. </remarks>
 		virtual int HalDiscoverClassic(const unsigned char Timeout) = 0;
-		/// <summary> Implements a hardware-dependent code to start discovering for a
+		/// <summary> Implements a hardware-dependent code to start discovering for
 		///   remote Low Energy Bluetooth devices. </summary>
 		/// <param name="Timeout"> Specifies the maximum amount of time before
 		///   the inquiry is halted (in seconds). </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -3741,7 +3741,7 @@ namespace wclBluetooth
 		virtual int HalDiscoverBle(const unsigned char Timeout) = 0;
 		/// <summary> Implements a hardware-dependent code for discovering
 		///   termination. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -3751,9 +3751,9 @@ namespace wclBluetooth
 		/// <summary> Implements a hardware-dependent code for paired devices
 		///   enumerating. </summary>
 		/// <param name="Devices"> On output the dynamic array will be filled with
-		///   pared devices MACs. A caller is responsible to free the memory
-		///   allocated (if was) for this parameter. </param>
-		/// <returns> If the function succeed the return value is
+		///   paired devices MACs. A caller is responsible for freeing the memory
+		///   allocated (if any) for this parameter. </param>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -3762,9 +3762,9 @@ namespace wclBluetooth
 		/// <summary> Implements a hardware-dependent code for connected devices
 		///   enumerating. </summary>
 		/// <param name="Devices"> On output the dynamic array will be filled with
-		///   connected devices MACs. A caller is responsible to free the memory
-		///   allocated (if was) for this parameter. </param>
-		/// <returns> If the function succeed the return value is
+		///   connected devices MACs. A caller is responsible for freeing the memory
+		///   allocated (if any) for this parameter. </param>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -3776,14 +3776,14 @@ namespace wclBluetooth
 		/// <param name="Address"> The remote Bluetooth device's MAC
 		///   address. </param>
 		/// <param name="Uuid"> The pointer to a service's UUID. If an application
-		///   need to get information about specific service it set this
+		///   needs to get information about a specific service it sets this
 		///   parameter to a valid pointer to the required service's UUID.
 		///   If this parameter is <c>NULL</c> the information about all available
 		///   services will be returned. </param>
 		/// <param name="Services"> On output the remote Bluetooth device
-		///   services list. An application is responsible to free a memory
+		///   services list. An application is responsible for freeing a memory
 		///   allocated for the array. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -3795,10 +3795,10 @@ namespace wclBluetooth
 		///   device is in range. </summary>
 		/// <param name="Address"> The remote Bluetooth device's MAC
 		///   address. </param>
-		/// <param name="InRange"> If the function completed with success
+		/// <param name="InRange"> If the function completes successfully
 		///   indicates if a remote device is in range. <c>True</c> if a remote
 		///   device is in range. <c>False</c> otherwise. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -3808,7 +3808,7 @@ namespace wclBluetooth
 		/// <summary> Implements a hardware-dependent code to disconnect a remote
 		///   device. </summary>
 		/// <param name="Address"> The remote Bluetooth device's MAC address. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -3823,7 +3823,7 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="AddrType"> On output a remote device's Address
 		///   type. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -3836,7 +3836,7 @@ namespace wclBluetooth
 		/// <param name="Address"> A remote Bluetooth enabled device's MAC
 		///   address. </param>
 		/// <param name="Cod"> On output a remote device's COD. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -3848,7 +3848,7 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="DevType"> On output a remote Bluetooth device
 		///   type. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -3861,7 +3861,7 @@ namespace wclBluetooth
 		/// <param name="Address"> The remote Bluetooth device's MAC
 		///   address. </param>
 		/// <param name="Name"> On output a remote device's name. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -3872,9 +3872,9 @@ namespace wclBluetooth
 		/// <param name="Address"> The remote Bluetooth device's MAC
 		///   address. </param>
 		/// <param name="Paired"> On output a remote Bluetooth device paired status.
-		///   if <c>True</c> a remote device has been paired with this
+		///   If <c>True</c> the remote device has been paired with this
 		///   Radio. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -3887,7 +3887,7 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Connected"> On output the connected status of the
 		///   remote device. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -3897,7 +3897,7 @@ namespace wclBluetooth
 		/// <param name="Address"> The remote Bluetooth device's MAC
 		///   address. </param>
 		/// <param name="Rssi"> On output contains the RSSI value in dBm. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -3912,7 +3912,7 @@ namespace wclBluetooth
 		/// <param name="Confirm"> An application must set this parameter to
 		///   <c>True</c> to confirm pairing. Set it to <c>False</c> to reject
 		///   pairing. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -3939,7 +3939,7 @@ namespace wclBluetooth
 		/// <param name="Confirm"> An application must set this parameter to
 		///   <c>True</c> to confirm pairing. Set it to <c>False</c> to reject
 		///   pairing. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -3950,7 +3950,7 @@ namespace wclBluetooth
 		///   Out Of Band pairing request. </summary>
 		/// <param name="Address"> A remote device's MAC address. </param>
 		/// <param name="OobData"> An Out Of Band pairing data. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -3963,7 +3963,7 @@ namespace wclBluetooth
 		/// <param name="Address"> The remote Bluetooth device's MAC
 		///   address. </param>
 		/// <param name="Passkey"> A Passkey provided by an application. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -3974,7 +3974,7 @@ namespace wclBluetooth
 		/// <param name="Address"> The remote Bluetooth device's MAC
 		///   address. </param>
 		/// <param name="Pin"> A PIN code provided by an application. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -3985,7 +3985,7 @@ namespace wclBluetooth
 		/// <param name="Address"> The remote Bluetooth device's MAC
 		///   address. </param>
 		/// <param name="Protection"> A pairing protection level. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -4001,7 +4001,7 @@ namespace wclBluetooth
 		/// <param name="Address"> The remote Bluetooth device's MAC
 		///   address. </param>
 		/// <param name="Method"> The pairing method. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -4014,7 +4014,7 @@ namespace wclBluetooth
 		/// <param name="Address"> The remote Bluetooth device's MAC
 		///   address. </param>
 		/// <param name="Method"> The unpairing method. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -4027,11 +4027,11 @@ namespace wclBluetooth
 		
 		/// <summary> Implements a hardware-dependent code that reads a radio
 		///   Secure Simple Pairing mode. </summary>
-		/// <param name="Enabled"> If the function completed with success on output
+		/// <param name="Enabled"> If the function completes successfully, on output it
 		///   contains a boolean that indicates the current Secure Simple Pairing
 		///   (SSP) mode. <c>True</c> if SSP is enabled. <c>False</c> if SSP is
 		///   disabled. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -4042,7 +4042,7 @@ namespace wclBluetooth
 		/// <param name="Enable"> A boolean that indicates the new Secure Simple
 		///   Pairing (SSP) mode. Set this parameter to <c>True</c> to enable SSP.
 		///   Set this parameter to <c>False</c> to disable SSP. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -4055,9 +4055,9 @@ namespace wclBluetooth
 		///   connection type. </summary>
 		/// <param name="ConnectionType"> A type of the required connection
 		///   object. </param>
-		/// <param name="Connection"> If the function completed with success on
+		/// <param name="Connection"> If the function completes successfully on
 		///   output contains the connection object. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclBluetoothConnectionType" />
@@ -4067,13 +4067,13 @@ namespace wclBluetooth
 		
 		/* Virtual COM ports management. */
 
-		/// <summary> Creates new virtual COM port. </summary>
+		/// <summary> Creates a new virtual COM port. </summary>
 		/// <param name="Address"> Remote device address. </param>
 		/// <param name="Service"> A service's UUID. </param>
-		/// <param name="Number"> If function completed with success the
+		/// <param name="Number"> If the function completes successfully, the
 		///   <c>Number</c> parameter contains a just created virtual COM port
 		///   number. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -4082,7 +4082,7 @@ namespace wclBluetooth
 			unsigned short& Number) = 0;
 		/// <summary> Destroys the virtual COM port. </summary>
 		/// <param name="Number"> The virtual COM port number. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -4090,16 +4090,16 @@ namespace wclBluetooth
 		virtual int HalDestroyComPort(const unsigned short Number) = 0;
 		/// <summary> Enumerates already installed Bluetooth virtual COM
 		///   ports. </summary>
-		/// <param name="ComPorts"> If the function completed with success contains
-		///   array of all installed Bluetooth virtual COM ports. If not one vCOM
+		/// <param name="ComPorts"> If the function completes successfully contains
+		///   array of all installed Bluetooth virtual COM ports. If no vCOM
 		///   was found the value of the <c>ComPorts</c> parameter can be
 		///   <c>NULL</c>. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> The function enumerates all installed Bluetooth virtual
 		///   COM ports. The list includes vCOMs created by the application and
-		///   vCOMs created by an user outside the application. </para>
+		///   vCOMs created by a user outside the application. </para>
 		///   <para> A derived class must override this method to provide
 		///   information about supported Bluetooth driver (API). </para> </remarks>
 		/// <seealso cref="wclVirtualComPorts" />
@@ -4107,14 +4107,14 @@ namespace wclBluetooth
 
 		/* Remote Bluetooth device drivers management. */
 		
-		/// <summary> Enumerates services installed for specified Bluetooth
+		/// <summary> Enumerates services installed for the specified Bluetooth
 		///   device. </summary>
 		/// <param name="Address"> Remote device address. </param>
-		/// <param name="Services"> If the method completed with success on output
-		///   contains GUID array of the installed services. If there is no services
+		/// <param name="Services"> If the method completes successfully, on output it
+		///   contains a GUID array of the installed services. If there are no services
 		///   installed for the specified device the <c>Services</c> parameter is
 		///   an empty array. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -4122,19 +4122,19 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothInstalledServices" />
 		virtual int HalEnumInstalledServices(const __int64 Address,
 			wclBluetoothInstalledServices& Services) = 0;
-		/// <summary> Install drivers for specified Bluetooth device. </summary>
+		/// <summary> Install drivers for the specified Bluetooth device. </summary>
 		/// <param name="Address"> Remote device address. </param>
 		/// <param name="Service"> A service's UUID. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
 		///   hardware dependent code that installs driver. </remarks>
 		virtual int HalInstallDevice(const __int64 Address, const GUID& Service) = 0;
-		/// <summary> Uninstall drivers for specified Bluetooth device. </summary>
+		/// <summary> Uninstall drivers for the specified Bluetooth device. </summary>
 		/// <param name="Address"> Remote device address. </param>
 		/// <param name="Service"> A service's UUID. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -4158,14 +4158,14 @@ namespace wclBluetooth
 		virtual tstring HalGetApiName() const = 0;
 		/// <summary> Implements a hardware-dependent code to check a Bluetooth
 		///   hardware state. </summary>
-		/// <returns> Returns <c>True</c> if a Bluetooth hardware is available.
+		/// <returns> Returns <c>True</c> if the Bluetooth hardware is available.
 		///   <c>False</c> otherwise. </returns>
 		/// <remarks> A derived class must override this method to provide
 		///   information about supported Bluetooth driver. </remarks>
 		virtual bool HalGetAvailable() const = 0;
 		/// <summary> Implements a hardware-dependent code to check a Bluetooth
 		///   hardware physical state. </summary>
-		/// <returns> Returns <c>True</c> if a Bluetooth hardware is physically
+		/// <returns> Returns <c>True</c> if the Bluetooth hardware is physically
 		///   available. <c>False</c> otherwise. </returns>
 		/// <remarks> A derived class must override this method to provide
 		///   information about supported Bluetooth driver. </remarks>
@@ -4173,9 +4173,9 @@ namespace wclBluetooth
 		
 		/* Helper methods and properties. */
 		
-		/// <summary> The method checks that a Bluetooth driver and a hardware is
+		/// <summary> The method checks that a Bluetooth driver and the hardware are
 		///   available. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> Any call to this method must be protected by
@@ -4185,14 +4185,14 @@ namespace wclBluetooth
 		/// <summary> Gets the devices discovering modification flag. </summary>
 		/// <returns> The <c>bool</c> value indicates if paired devices must be
 		///   returned as found during devices discovering even if they are not
-		///   available. <c>true</c> if paired devices must be returned.
-		///   <c>false</c> if only available devices must be returned. </returns>
+		///   available. <c>True</c> if paired devices must be returned.
+		///   <c>False</c> if only available devices must be returned. </returns>
 		bool GetIncludePaired() const;
 		/// <summary> Gets the devices discovering modification flag. </summary>
 		/// <value> The <c>bool</c> value indicates if paired devices must be
 		///   returned as found during devices discovering even if they are not
-		///   available. <c>true</c> if paired devices must be returned.
-		///   <c>false</c> if only available devices must be returned. </value>
+		///   available. <c>True</c> if paired devices must be returned.
+		///   <c>False</c> if only available devices must be returned. </value>
 		__declspec(property(get = GetIncludePaired)) bool IncludePaired;
 
 		/// <summary> Gets the discovering type flag. </summary>
@@ -4217,13 +4217,13 @@ namespace wclBluetooth
 
 		/// <summary> Gets the message receiver object. </summary>
 		/// <returns> A <see cref="CwclMessageReceiver" /> object used in
-		///   radio. </returns>
+		///   the radio. </returns>
 		/// <remarks> For internal use only. </remarks>
 		/// <seealso cref="CwclMessageReceiver" />
 		CwclMessageReceiver* GetReceiver() const;
 		/// <summary> Gets the message receiver object. </summary>
 		/// <value> A <see cref="CwclMessageReceiver" /> object used in
-		///   radio. </value>
+		///   the radio. </value>
 		/// <remarks> For internal use only. </remarks>
 		/// <seealso cref="CwclMessageReceiver" />
 		__declspec(property(get = GetReceiver)) CwclMessageReceiver* Receiver;
@@ -4269,14 +4269,14 @@ namespace wclBluetooth
 		/// <summary> Reads the local Bluetooth Radio MAC address. </summary>
 		/// <param name="Address"> On output the local Bluetooth Radio
 		///   address. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetAddress(__int64& Address);
 		/// <summary> Gets the radio Bluetooth version. </summary>
-		/// <param name="Version"> If the method completed with success on output
+		/// <param name="Version"> If the method completes successfully, on output it
 		///   contains the Radio's Bluetooth version. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclBluetoothVersion" />
@@ -4284,40 +4284,40 @@ namespace wclBluetooth
 		/// <summary> Reads the local Bluetooth Radio Class Of Device
 		///   (COD). </summary>
 		/// <param name="Cod"> On output the local Bluetooth Radio COD. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetCod(unsigned long& Cod);
-		/// <summary> Read the local Bluetooth Radio connectable state. </summary>
+		/// <summary> Reads the local Bluetooth Radio connectable state. </summary>
 		/// <param name="Connectable"> On output the local Bluetooth Radio
 		///   connectable state. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> If the returned <c>Connectable</c> parameter value
 		///   is <c>True</c> remote Bluetooth enabled devices can connect to
 		///   this Radio. </para>
 		///   <para> If the value of the <c>Connectable</c> parameter is
-		///   <c>False</c> remote Bluetooth enabled devices can not connect to the
+		///   <c>False</c> remote Bluetooth enabled devices cannot connect to the
 		///   Radio. </para> </remarks>
 		int GetConnectable(bool& Connectable);
-		/// <summary> Read the local Bluetooth Radio discoverable state. </summary>
+		/// <summary> Reads the local Bluetooth Radio discoverable state. </summary>
 		/// <param name="Discoverable"> On output the local Bluetooth Radio
 		///   discoverable state. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> If the returned <c>Discoverable</c> parameter value
 		///   is <c>True</c> remote Bluetooth enabled devices can discover this
 		///   Radio. </para>
 		///   <para> If the value of the <c>Discoverable</c> parameter is
-		///   <c>False</c> remote Bluetooth enabled devices can not discover the
+		///   <c>False</c> remote Bluetooth enabled devices cannot discover the
 		///   Radio. </para> </remarks>
 		int GetDiscoverable(bool& Discoverable);
 		/// <summary> Reads the HCI version of the local Radio module. </summary>
 		/// <param name="Version"> On output the HCI version number. </param>
 		/// <param name="Revision"> On output the HCI revision number. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> The HCI version assignment numbers: </para>
@@ -4340,7 +4340,7 @@ namespace wclBluetooth
 		/// <summary> Reads the LMP version of the local Radio module. </summary>
 		/// <param name="Version"> On output the LMP version number. </param>
 		/// <param name="Subversion"> On output the LMP subversion number. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> The LMP version assignment numbers: </para>
@@ -4362,7 +4362,7 @@ namespace wclBluetooth
 		int GetLmpVersion(unsigned char& Version, unsigned short& Subversion);
 		/// <summary> Reads the Bluetooth Radio manufacturer ID. </summary>
 		/// <param name="Manu"> On output the manufacturer ID. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> The full list of the manufacturers ID can be found on the
@@ -4372,7 +4372,7 @@ namespace wclBluetooth
 		/// <summary> Reads the local Radio name. </summary>
 		/// <param name="Name"> On output the local Bluetooth Radio
 		///   name. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetName(tstring& Name);
@@ -4380,7 +4380,7 @@ namespace wclBluetooth
 		/// <summary> Changes the local Bluetooth Radio Class Of Device
 		///   (COD). </summary>
 		/// <param name="Cod"> The new local Bluetooth Radio COD. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int SetCod(const unsigned long Cod);
@@ -4388,14 +4388,14 @@ namespace wclBluetooth
 		///   Radio. </summary>
 		/// <param name="Connectable"> The new connectable state for the
 		///   Radio. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
-		/// <remarks> <para> Setting the <c>Conenctable</c> parameter to <c>True</c>
+		/// <remarks> <para> Setting the <c>Connectable</c> parameter to <c>True</c>
 		///   allows remote Bluetooth enabled devices to connect to this
 		///   Radio. </para>
-		///   <para> Setting the <c>Conenctable</c> parameter to <c>False</c>
-		///   blocks the Radio from remote Bluetooth enabled devices
+		///   <para> Setting the <c>Connectable</c> parameter to <c>False</c>
+		///   prevents remote Bluetooth enabled devices
 		///   connecting. </para>
 		///   <para> <c>Microsoft</c>: A radio that is non-connectable is
 		///   non-discoverable. The radio must be made non-discoverable prior to
@@ -4407,7 +4407,7 @@ namespace wclBluetooth
 		///   Radio. </summary>
 		/// <param name="Discoverable"> The new discoverable state for the
 		///   Radio. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> Setting the <c>Discoverable</c> parameter to
@@ -4434,35 +4434,35 @@ namespace wclBluetooth
 		/// <summary> Sets a new name for the local Bluetooth Radio
 		///   module. </summary>
 		/// <param name="Name"> The new Radio name. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int SetName(const tstring& Name);
 
 		/// <summary> The method turns the local Bluetooth radio ON. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int TurnOn();
 		/// <summary> The method turns the local Bluetooth radio OFF. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int TurnOff();
 
 		/* Remote devices discovering. */
 
-		/// <summary> Starts discovering for a remote Bluetooth enabled
+		/// <summary> Starts discovering for remote Bluetooth enabled
 		///   devices. </summary>
 		/// <param name="Timeout"> Specifies the maximum amount of time before
 		///   the inquiry is halted (in seconds). </param>
 		/// <param name="Kind"> Specifies the discovered Bluetooth device
 		///   types. </param>
 		/// <param name="IncludePaired"> Set this parameter to <c>true</c> if you
-		///   need to get paired devices reported as just found even such devices
+		///   need to get paired devices reported as just found even if such devices
 		///   are not available. If this parameter is <c>false</c> only available
 		///   devices will be returned. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> If the discovering started the
@@ -4477,14 +4477,14 @@ namespace wclBluetooth
 			const bool IncludePaired = false);
 		/// <summary> Terminates the discovering of remote Bluetooth enabled
 		///   devices. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> On legacy Windows (Windows XP, Vista, 7, 8 and 8.1) platforms
 		///   with Microsoft Bluetooth drivers the Terminate method does not
-		///   terminate discovering but simple indicates that the discovering result
-		///   should be ignored and keeps discovering thread runs in background.
-		///   If you call the <c>Close</c> method right after Terminate call and
+		///   terminate discovering but simply indicates that the discovering result
+		///   should be ignored and keeps the discovering thread running in the background.
+		///   If you call the <c>Close</c> method right after the Terminate call and
 		///   the discovering has not been completed yet you may get delay with the
 		///   <c>Close</c> method return because it has to wait for the discovering
 		///   thread completion. </remarks>
@@ -4492,18 +4492,18 @@ namespace wclBluetooth
 		
 		/// <summary> The method enumerates already paired devices. </summary>
 		/// <param name="Devices"> On output the dynamic array will be filled with
-		///   pared devices MACs. A caller is responsible to free the memory
-		///   allocated (if was) for this parameter. </param>
-		/// <returns> If the function succeed the return value is
+		///   paired devices MACs. A caller is responsible for freeing the memory
+		///   allocated (if any) for this parameter. </param>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int EnumPairedDevices(wclBluetoothAddresses& Devices);
 		/// <summary> The method enumerates already paired devices. </summary>
 		/// <param name="Kind"> Enumeration method: LE or Classic. </param>
 		/// <param name="Devices"> On output the dynamic array will be filled with
-		///   pared devices MACs. A caller is responsible to free the memory
-		///   allocated (if was) for this parameter. </param>
-		/// <returns> If the function succeed the return value is
+		///   paired devices MACs. A caller is responsible for freeing the memory
+		///   allocated (if any) for this parameter. </param>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclBluetoothDiscoverKind" />
@@ -4511,9 +4511,9 @@ namespace wclBluetooth
 			wclBluetoothAddresses& Devices);
 		/// <summary> The method enumerates connected devices. </summary>
 		/// <param name="Devices"> On output the dynamic array will be filled with
-		///   connected devices MACs. A caller is responsible to free the memory
-		///   allocated (if was) for this parameter. </param>
-		/// <returns> If the function succeed the return value is
+		///   connected devices MACs. A caller is responsible for freeing the memory
+		///   allocated (if any) for this parameter. </param>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int EnumConnectedDevices(wclBluetoothAddresses& Devices);
@@ -4523,14 +4523,14 @@ namespace wclBluetooth
 		/// <param name="Address"> The remote Bluetooth device's MAC
 		///   address. </param>
 		/// <param name="Uuid"> The pointer to a service's UUID. If an application
-		///   need to get information about specific service it set this
+		///   needs to get information about a specific service it sets this
 		///   parameter to a valid pointer to the required service's UUID.
 		///   If this parameter is <c>NULL</c> the information about all available
 		///   services will be returned. </param>
 		/// <param name="Services"> On output the remote Bluetooth device
-		///   services list. An application is responsible to free a memory
+		///   services list. An application is responsible for freeing a memory
 		///   allocated for the array. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int EnumRemoteServices(const __int64 Address, const GUID* const Uuid,
@@ -4539,24 +4539,24 @@ namespace wclBluetooth
 		/// <summary> Checks if a remote device is in range. </summary>
 		/// <param name="Address"> The remote Bluetooth device's MAC
 		///   address. </param>
-		/// <param name="InRange"> If the function completed with success
+		/// <param name="InRange"> If the function completes successfully
 		///   indicates if a remote device is in range. <c>True</c> if a remote
 		///   device is in range. <c>False</c> otherwise. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> This function supports Classic Bluetooth devices
 		///   only. </remarks>
 		int IsRemoteDeviceInRange(const __int64 Address, bool& InRange);
 
-		/// <summary> Forces a remote device disconnection. </summary>
+		/// <summary> Forces the disconnection of a remote device. </summary>
 		/// <param name="Address"> The remote Bluetooth device's MAC address. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> This method can be used to disconnect a remote Bluetooth
 		///   enabled device with the given MAC address. It can disconnect any
-		///   Bluetooth enabled device even a connection was made by the system and
+		///   Bluetooth enabled device even if the connection was made by the system and
 		///   outside Bluetooth Framework. </remarks>
 		int RemoteDisconnect(const __int64 Address);
 
@@ -4567,7 +4567,7 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="AddrType"> On output a remote device's Address
 		///   type. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclBluetoothAddressType" />
@@ -4576,16 +4576,16 @@ namespace wclBluetooth
 		/// <param name="Address"> A remote Bluetooth enabled device's MAC
 		///   address. </param>
 		/// <param name="Cod"> On output a remote device's COD. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetRemoteCod(const __int64 Address, unsigned long& Cod);
-		/// <summary> Read a remote Bluetooth device type. </summary>
+		/// <summary> Reads a remote Bluetooth device type. </summary>
 		/// <param name="Address"> The remote Bluetooth device's MAC
 		///   address. </param>
 		/// <param name="DevType"> On output a remote Bluetooth device
 		///   type. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclBluetoothDeviceType" />
@@ -4594,7 +4594,7 @@ namespace wclBluetooth
 		/// <param name="Address"> The remote Bluetooth device's MAC
 		///   address. </param>
 		/// <param name="Name"> On output a remote device's name. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetRemoteName(const __int64 Address, tstring& Name);
@@ -4602,9 +4602,9 @@ namespace wclBluetooth
 		/// <param name="Address"> The remote Bluetooth device's MAC
 		///   address. </param>
 		/// <param name="Paired"> On output a remote Bluetooth device paired status.
-		///   if <c>True</c> a remote device has been paired with this
+		///   If <c>True</c> the remote device has been paired with this
 		///   Radio. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetRemotePaired(const __int64 Address, bool& Paired);
@@ -4615,7 +4615,7 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Connected"> On output the connected status of the
 		///   remote device. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetRemoteConnectedStatus(const __int64 Address, bool& Connected);
@@ -4623,7 +4623,7 @@ namespace wclBluetooth
 		/// <param name="Address"> The remote Bluetooth device's MAC
 		///   address. </param>
 		/// <param name="Rssi"> On output contains the RSSI value in dBm. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> Some devices require active connection to measure RSSI. If the method
@@ -4637,19 +4637,19 @@ namespace wclBluetooth
 		/// <param name="Address"> The remote Bluetooth device's MAC
 		///   address. </param>
 		/// <param name="Method"> The pairing method. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclBluetoothPairingMethod" />
 		int RemotePair(const __int64 Address,
 			const wclBluetoothPairingMethod Method = pmAuto);
-		/// <summary> Unpair a remote Bluetooth device. </summary>
+		/// <summary> Unpairs a remote Bluetooth device. </summary>
 		/// <param name="Address"> The remote Bluetooth device's MAC
 		///   address. </param>
 		/// <param name="Method"> The unpairing method. </param>
 		/// <param name="Force"> Set this parameter to <c>true</c> to disable device
 		///   pairing state and force unpairing. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclBluetoothPairingMethod" />
@@ -4660,11 +4660,11 @@ namespace wclBluetooth
 		/* Secure Simple Pairing management. */
 		
 		/// <summary> Gets the radio Secure Simple Pairing mode. </summary>
-		/// <param name="Enabled"> If the function completed with success on output
+		/// <param name="Enabled"> If the function completes successfully, on output it
 		///   contains a boolean that indicates the current Secure Simple Pairing
 		///   (SSP) mode. <c>True</c> if SSP is enabled. <c>False</c> if SSP is
 		///   disabled. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetSimplePairingMode(bool& Enabled);
@@ -4672,20 +4672,20 @@ namespace wclBluetooth
 		/// <param name="Enable"> A boolean that indicates the new Secure Simple
 		///   Pairing (SSP) mode. Set this parameter to <c>True</c> to enable SSP.
 		///   Set this parameter to <c>False</c> to disable SSP. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int SetSimplePairingMode(const bool Enable);
 
 		/* Virtual COM ports management. */
 
-		/// <summary> Creates new virtual COM port. </summary>
+		/// <summary> Creates a new virtual COM port. </summary>
 		/// <param name="Address"> Remote device address. </param>
 		/// <param name="Service"> A service's UUID. </param>
-		/// <param name="Number"> If function completed with success the
+		/// <param name="Number"> If the function completes successfully, the
 		///   <c>Number</c> parameter contains a just created virtual COM port
 		///   number. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> A created vCOM is valid only while radio object is
@@ -4695,55 +4695,55 @@ namespace wclBluetooth
 		int CreateComPort(const __int64 Address, const GUID& Service, unsigned short& Number);
 		/// <summary> Destroys the virtual COM port. </summary>
 		/// <param name="Number"> The virtual COM port number. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> The function can destroy a vCOM created by the application
-		///   only. It can not destroy the vCOM created outside the
+		///   only. It cannot destroy the vCOM created outside the
 		///   application. </remarks>
 		int DestroyComPort(const unsigned short Number);
 		/// <summary> Enumerates already installed Bluetooth virtual COM
 		///   ports. </summary>
-		/// <param name="ComPorts"> If the function completed with success contains
-		///   array of all installed Bluetooth virtual COM ports. If not one vCOM
+		/// <param name="ComPorts"> If the function completes successfully contains
+		///   array of all installed Bluetooth virtual COM ports. If no vCOM
 		///   was found the value of the <c>ComPorts</c> parameter can be
 		///   <c>NULL</c>. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> The function enumerates all installed Bluetooth virtual COM
 		///   ports. The list includes vCOMs created by the application and vCOMs
-		///   created by an user outside the application. </remarks>
+		///   created by a user outside the application. </remarks>
 		/// <seealso cref="wclVirtualComPorts" />
 		int EnumComPorts(wclVirtualComPorts& ComPorts);
 		
 		/* Remote Bluetooth device drivers management. */
 		
-		/// <summary> Enumerates services installed for specified Bluetooth
+		/// <summary> Enumerates services installed for the specified Bluetooth
 		///   device. </summary>
 		/// <param name="Address"> Remote device address. </param>
-		/// <param name="Services"> If the method completed with success on output
-		///   contains GUID array of the installed services. If there is no services
+		/// <param name="Services"> If the method completes successfully, on output it
+		///   contains a GUID array of the installed services. If there are no services
 		///   installed for the specified device the <c>Services</c> parameter is
 		///   an empty array. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclBluetoothInstalledServices" />
 		int EnumInstalledServices(const __int64 Address, wclBluetoothInstalledServices& Services);
-		/// <summary> Install drivers for specified Bluetooth device. </summary>
+		/// <summary> Install drivers for the specified Bluetooth device. </summary>
 		/// <param name="Address"> Remote device address. </param>
 		/// <param name="Service"> A service's UUID. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> This feature is supported with Microsoft Bluetooth
 		///   drivers only. </remarks>
 		int InstallDevice(const __int64 Address, const GUID& Service);
-		/// <summary> Uninstall drivers for specified Bluetooth device. </summary>
+		/// <summary> Uninstall drivers for the specified Bluetooth device. </summary>
 		/// <param name="Address"> Remote device address. </param>
 		/// <param name="Service"> A service's UUID. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> This feature is supported with Microsoft Bluetooth
@@ -4781,15 +4781,15 @@ namespace wclBluetooth
 
 		/// <summary> Gets the Classic Bluetooth support status. </summary>
 		/// <returns> Returns <c>true</c> if the Radio is available and supports
-		///   Classic Bluetooth. Returns <c>false</c> otherwise. </returns>
+		///   Classic Bluetooth. Returns <c>False</c> otherwise. </returns>
 		/// <remarks> If the Radio supports Classic Bluetooth but is not available a
-		///   returning value is <c>false</c>. </remarks>
+		///   return value is <c>false</c>. </remarks>
 		bool GetClassicSupported() const;
 		/// <summary> Gets the Classic Bluetooth support status. </summary>
 		/// <value> Returns <c>true</c> if the Radio is available and supports
-		///   Classic Bluetooth. Returns <c>false</c> otherwise. </value>
+		///   Classic Bluetooth. Returns <c>False</c> otherwise. </value>
 		/// <remarks> If the Radio supports Classic Bluetooth but is not available a
-		///   returning value is <c>false</c>. </remarks>
+		///   return value is <c>false</c>. </remarks>
 		__declspec(property(get = GetClassicSupported)) bool ClassicSupported;
 		
 		/// <summary> Gets the array of the created virtual COM ports. </summary>
@@ -4810,15 +4810,15 @@ namespace wclBluetooth
 
 		/// <summary> Gets the Bluetooth Low Energy support status. </summary>
 		/// <returns> Returns <c>true</c> if the Radio is available and supports
-		///   Bluetooth Low Energy. Returns <c>false</c> otherwise. </returns>
-		/// <remarks> If the Radio supports BLE but is not available a returning
+		///   Bluetooth Low Energy. Returns <c>False</c> otherwise. </returns>
+		/// <remarks> If the Radio supports BLE but is not available the return
 		///   value is <c>false</c>. </remarks>
 		bool GetLeSupported() const;
 		/// <summary> Gets the Bluetooth Low Energy support status. </summary>
 		/// <value> Returns <c>true</c> if the Radio is available and supports
-		///   Bluetooth Low Energy. Returns <c>false</c> otherwise. </returns>
-		/// <remarks> If the Radio supports BLE but is not available a returning
-		///   value is <c>false</c>. </value>
+		///   Bluetooth Low Energy. Returns <c>False</c> otherwise. </value>
+		/// <remarks> If the Radio supports BLE but is not available the return
+		///   value is <c>false</c>. </remarks>
 		__declspec(property(get = GetLeSupported)) bool LeSupported;
 		
 		/// <summary> Gets the <see cref="CwclBluetoothManager" /> object that owns
@@ -4962,7 +4962,7 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothOobData" />
 		virtual void DoOobDataRequest(CwclBluetoothRadio* const Radio, const __int64 Address,
 			wclBluetoothOobData& OobData);
-		/// <summary> Fores the <c>OnPasskeyNotification</c> event. </summary>
+		/// <summary> Fires the <c>OnPasskeyNotification</c> event. </summary>
 		/// <param name="Radio"> A <see cref="CwclBluetoothRadio" /> object
 		///   represents a Bluetooth driver that fired the event. </param>
 		/// <param name="Address"> A remote device's MAC address. </param>
@@ -5016,7 +5016,7 @@ namespace wclBluetooth
 
 		/// <summary> Closes the Bluetooth Manager and releases all allocated
 		///   resources. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> After calling this method an application should not use
@@ -5032,15 +5032,15 @@ namespace wclBluetooth
 		///   that the Close was called. In this case Bluetooth Manager has to wait
 		///   for discovering thread completion. </para> </remarks>
 		int Close();
-		/// <summary> Opens the Bluetooth Manager and allocated required
+		/// <summary> Opens the Bluetooth Manager and allocates required
 		///   hardware resources. </summary>
-		/// <param name="Apis"> The set of APIs the should be used by Bluetooth
+		/// <param name="Apis"> The set of APIs that should be used by Bluetooth
 		///   Framework. </param>
-		/// <param name="HandlePairing"> Allows to disable pairing handling by
+		/// <param name="HandlePairing"> Allows disabling pairing handling by
 		///   Bluetooth Framework. Set this to <c>false</c> to disable Bluetooth
 		///   Framework pairing. Set to <c>true</c> (the default value) to enable
 		///   Bluetooth Framework pairing. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> An application must call this method before using any
@@ -5049,13 +5049,13 @@ namespace wclBluetooth
 		///   only. </para> </remarks>
 		/// <seealso cref="wclBluetoothApis" />
 		int Open(const wclBluetoothApis Apis, const bool HandlePairing = true);
-		/// <summary> Opens the Bluetooth Manager and allocated required
+		/// <summary> Opens the Bluetooth Manager and allocates required
 		///   hardware resources. </summary>
-		/// <param name="HandlePairing"> Allows to disable pairing handling by
+		/// <param name="HandlePairing"> Allows disabling pairing handling by
 		///   Bluetooth Framework. Set this to <c>false</c> to disable Bluetooth
 		///   Framework pairing. Set to <c>true</c> (the default value) to enable
 		///   Bluetooth Framework pairing. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> An application must call this method before using any
@@ -5065,30 +5065,30 @@ namespace wclBluetooth
 		int Open(const bool HandlePairing = true);
 
 		/// <summary> Gets the first available Radio object. </summary>
-		/// <param name="Radio"> If the function completed with success on output
+		/// <param name="Radio"> If the function completes successfully, on output it
 		///   contains the first found available Bluetooth Radio object. Otherwise
 		///   the parameter contains <c>NULL</c>. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="CwclBluetoothRadio" />
 		int GetRadio(CwclBluetoothRadio*& Radio) const;
 		/// <summary> Gets the first available Radio object that supports Bluetooth
 		///   Low Energy features. </summary>
-		/// <param name="Radio"> If the function completed with success on output
+		/// <param name="Radio"> If the function completes successfully, on output it
 		///   contains the first found available Bluetooth Radio object. Otherwise
 		///   the parameter contains <c>NULL</c>. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="CwclBluetoothRadio" />
 		int GetLeRadio(CwclBluetoothRadio*& Radio) const;
 		/// <summary> Gets the first available Radio object that supports Classic
 		///   Bluetooth features. </summary>
-		/// <param name="Radio"> If the function completed with success on output
+		/// <param name="Radio"> If the function completes successfully, on output it
 		///   contains the first found available Bluetooth Radio object. Otherwise
 		///   the parameter contains <c>NULL</c>. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="CwclBluetoothRadio" />
@@ -5123,30 +5123,30 @@ namespace wclBluetooth
 		/// <returns> The pairing handling state. <c>True</c> if the pairing is
 		///   handled by Bluetooth Framework. <c>False</c> if the pairing is handled
 		///   by the system. </returns>
-		/// <remarks> This flag doe snot affect <c>Bled112</c> USB dongle because
+		/// <remarks> This flag does not affect <c>Bled112</c> USB dongle because
 		///   it does not have any support from the OS. </remarks>
 		bool GetHandlePairing() const;
 		/// <summary> Gets the pairing handling flag. </summary>
 		/// <value> The pairing handling state. <c>True</c> if the pairing is
 		///   handled by Bluetooth Framework. <c>False</c> if the pairing is handled
 		///   by the system. </value>
-		/// <remarks> This flag doe snot affect <c>Bled112</c> USB dongle because
+		/// <remarks> This flag does not affect <c>Bled112</c> USB dongle because
 		///   it does not have any support from the OS. </remarks>
 		__declspec(property(get = GetHandlePairing)) bool HandlePairing;
 
 		/// <summary> Gets message processing method used by the Bluetooth
-		///  Framework. </summary>
+		///   Framework. </summary>
 		/// <returns> The message processing method. </returns>
 		/// <seealso cref="wclMessageProcessingMethod" />
 		wclMessageProcessingMethod GetMessageProcessing() const;
 		/// <summary> Gets and sets message processing method used by the Bluetooth
-		///  Framework. </summary>
+		///   Framework. </summary>
 		/// <param name="Value"> The message processing method. </param>
 		/// <seealso cref="wclMessageProcessingMethod" />
 		/// <exception cref="wclEBluetoothManager"></exception>
 		void SetMessageProcessing(const wclMessageProcessingMethod Value);
 		/// <summary> Gets and sets message processing method used by the Bluetooth
-		///  Framework. </summary>
+		///   Framework. </summary>
 		/// <value> The message processing method. </value>
 		/// <seealso cref="wclMessageProcessingMethod" />
 		/// <exception cref="wclEBluetoothManager"></exception>
@@ -5191,7 +5191,7 @@ namespace wclBluetooth
 		/// <summary> The event fires when the Bluetooth Manager has completely
 		///   been closed. </summary>
 		wclNotifyEvent(OnClosed);
-		/// <summary> The event fires when a new remote Bluetooth device found
+		/// <summary> The event fires when a new remote Bluetooth device is found
 		///   during discovering. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Radio"> A <see cref="CwclBluetoothRadio" /> object
@@ -5327,8 +5327,8 @@ namespace wclBluetooth
 		GUID				FService;
 
 	protected:
-		/// <summary> The method called when a new notification message
-		///   received. </summary>
+		/// <summary> The method is called when a new notification message
+		///   is received. </summary>
 		/// <param name="Message"> A <see cref="CwclMessage" /> object
 		///   represents a notification message. </param>
 		/// <remarks> <para> This method is for internal use only. </para>
@@ -5338,7 +5338,7 @@ namespace wclBluetooth
 		virtual void MessageReceived(const CwclMessage* const Message) override;
 
 	public:
-		/// <summary> Create new Classic Bluetooth client connection. </summary>
+		/// <summary> Creates a new Classic Bluetooth client connection. </summary>
 		/// <param name="Radio"> The Radio object that owns the connection. </param>
 		/// <remarks> An application must never create this class directly.
 		///   Instead of that an application must use upper-level methods and
@@ -5368,11 +5368,11 @@ namespace wclBluetooth
 		///   connections. </param>
 		/// <param name="Timeout"> The connect timeout in milliseconds. The
 		///   default value is 10000 milliseconds. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> The method starts a connection operation to a remote
-		///   device. If the method success that does not mean that the connection
+		///   device. If the method succeeds, that does not mean that the connection
 		///   was established. That just means that the connection operation was
 		///   started. The real connection result will be passed to the
 		///   <c>OnConnect</c> event handler. </para>
@@ -5397,11 +5397,11 @@ namespace wclBluetooth
 		///   <c>False</c> otherwise. </value>
 		__declspec(property(get = GetAuthentication)) bool Authentication;
 
-		/// <summary> Gets the target service RFCOMM channel number. <c>0</c> to
+		/// <summary> Gets the target service RFCOMM channel number. <c>0</c> for
 		///   auto detection. </summary>
 		/// <returns> The RFCOMM channel number used for connection. </returns>
 		unsigned char GetChannel() const;
-		/// <summary> Gets the target service RFCOMM channel number. <c>0</c> to
+		/// <summary> Gets the target service RFCOMM channel number. <c>0</c> for
 		///   auto detection. </summary>
 		/// <value> The RFCOMM channel number used for connection. </value>
 		__declspec(property(get = GetChannel)) unsigned char Channel;
@@ -5451,7 +5451,7 @@ namespace wclBluetooth
 		void SetAddress(const __int64 Address);
 
 	public:
-		/// <summary> Create the new RFCOMM server client connection. </summary>
+		/// <summary> Creates the new RFCOMM server client connection. </summary>
 		CwclRfCommServerClientConnection();
 
 		/// <summary> Gets the connected remote device's address. </summary>
@@ -5487,8 +5487,8 @@ namespace wclBluetooth
 		tstring				FServiceName;
 
 	protected:
-		/// <summary> The method called when a new notification message
-		///   received. </summary>
+		/// <summary> The method is called when a new notification message
+		///   is received. </summary>
 		/// <param name="Message"> A <see cref="CwclMessage" /> object
 		///   represents a notification message. </param>
 		/// <remarks> <para> This method is for internal use only. </para>
@@ -5521,11 +5521,11 @@ namespace wclBluetooth
 		///   specification, Section 1.2. (This resource may not be available in some
 		///   languages and countries.) </para> </param>
 		/// <remarks> <para> The HAL Radio implementation calls this method when
-		///   needs to add custom attributes into the SDP record. </para>
+		///   it needs to add custom attributes into the SDP record. </para>
 		///   <para> BlueSoleil driver does not support custom SDP records and this
 		///   method does not work with BlueSoleil Bluetooth driver. </para>
 		///   <para> A derived class must always call the inherited
-		///   method.  </para> </remarks>
+		///   method. </para> </remarks>
 		/// <seealso cref="wclBluetoothSdpProtocols" />
 		/// <seealso cref="wclBluetoothSdpProfiles" />
 		/// <seealso cref="wclBluetoothSdpFormats" />
@@ -5534,7 +5534,7 @@ namespace wclBluetooth
 			unsigned long& Cod);
 
 	public:
-		/// <summary> Create new Classic Bluetooth server connection. </summary>
+		/// <summary> Creates a new Classic Bluetooth server connection. </summary>
 		/// <param name="Radio"> The Radio object that owns the connection. </param>
 		/// <remarks> An application must never create this class directly.
 		///   Instead of that an application must use upper-level methods and
@@ -5551,7 +5551,7 @@ namespace wclBluetooth
 		///   specification. Common GUIDs are defined by the Bluetooth Assigned
 		///   Numbers document. Alternatively, a unique GUID may be used for a
 		///   domain-specific application. </param>
-		/// <param name="ServiceName"> The option service name. </param>
+		/// <param name="ServiceName"> The optional service name. </param>
 		/// <param name="Channel"> The RFCOMM channel number. If zero the
 		///   <c>Service</c> UUID will be used. </param>
 		/// <param name="Authentication"> Specifies that authentication is required
@@ -5562,11 +5562,11 @@ namespace wclBluetooth
 		/// <param name="Encryption"> The option enforces encryption to establish a
 		///   connection. Encryption is only available for authenticated
 		///   connections. </param>
- 		/// <returns> If the function succeed the return value is
+ 		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> NOTE: BlueSoleil has limited support for <c>Authentication</c>
-		///   and <c>Encryption.</c>. Also it doe snot support user-defined RFCOMM
+		///   and <c>Encryption</c>. Also it does not support user-defined RFCOMM
 		///   channel number. </remarks>
 		int Listen(const GUID& Service, const tstring& ServiceName,
 			const unsigned char Channel, const bool Authentication,
@@ -5588,11 +5588,11 @@ namespace wclBluetooth
 		/// <value> The RFCOMM channel number. </value>
 		__declspec(property(get = GetAssignedChannel)) unsigned char AssignedChannel;
 
-		/// <summary> Gets the service RFCOMM channel number. <c>0</c> to
+		/// <summary> Gets the service RFCOMM channel number. <c>0</c> for
 		///   auto detection. </summary>
 		/// <returns> The RFCOMM channel number used for connection. </returns>
 		unsigned char GetChannel() const;
-		/// <summary> Gets the service RFCOMM channel number. <c>0</c> to
+		/// <summary> Gets the service RFCOMM channel number. <c>0</c> for
 		///   auto detection. </summary>
 		/// <value> The RFCOMM channel number used for connection. </value>
 		__declspec(property(get = GetChannel)) unsigned char Channel;
@@ -5636,7 +5636,7 @@ namespace wclBluetooth
 		/// <summary> The event fires when the server builds SDP record for
 		///   the service it runs. If an application needs to provide
 		///   additional attributes it should handle the event. By default no
-		///   additional attributes is added for the SDP record. </summary>
+		///   additional attributes are added for the SDP record. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Protocols"> The additional protocol descriptors array that
 		///   should be added to SDP record. </param>
@@ -5682,8 +5682,6 @@ namespace wclBluetooth
 		bool				FConnectOnRead; // Connection flag.
 		bool				FForceNotifications;
 		CwclBluetoothRadio*	FRadio; // The owner.
-		bool				FReliableWriteActive;
-		unsigned short		FReliableWriteHandle;
 		bool				FRemoteDisconnected;
 		VOID_LIST*			FSubscriptions; // Subscriptions.
 		VOID_LIST*			FSubscribedDescriptors;
@@ -5694,8 +5692,8 @@ namespace wclBluetooth
 			void* const Value, const unsigned long Size);
 
 	protected:
-		/// <summary> The method called internally before connection. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <summary> The method is called internally before connection. </summary>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class may override this method to process some
@@ -5704,8 +5702,8 @@ namespace wclBluetooth
 		///   parameters. </remarks>
 		virtual int PrepareForConnection();
 
-		/// <summary> The method called when a new notification message
-		///   received. </summary>
+		/// <summary> The method is called when a new notification message
+		///   is received. </summary>
 		/// <param name="Message"> A <see cref="CwclMessage" /> object
 		///   represents a notification message. </param>
 		/// <remarks> <para> This method is for internal use only. </para>
@@ -5716,8 +5714,8 @@ namespace wclBluetooth
 
 		/// <summary> Implements a hardware-dependent code that connects to a
 		///   remote device. </summary>
-		/// <param name="Event"> The system even object handle. </param>
-		/// <returns> If the function succeed the return value is
+		/// <param name="Event"> The system event object handle. </param>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> Derived classes must override this method to implement
@@ -5730,21 +5728,21 @@ namespace wclBluetooth
 		///   <para> If connection to a remote device was terminated the method
 		///   must release all allocated resources because the <c>HalDisconnect</c>
 		///   will not be called. </para>
-		///   <para> A derived class must always call inherited
+		///   <para> A derived class must always call the inherited
 		///   method. </para> </remarks>
 		virtual int HalConnect(CwclEvent* const Event) override;
 		/// <summary> Implements a hardware-dependent code that disconnects from the
 		///   connected remote device. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> The method is called only if a connection to a remote
-		///   device was established with success (the <c>Connect</c> method was
-		///   success). </para>
-		///   <para> The method will not be called if the connection to the  remote
+		///   device was established successfully (the <c>Connect</c> method
+		///   succeeded). </para>
+		///   <para> The method will not be called if the connection to the remote
 		///   device was terminated in the middle of the <c>HalConnect</c>
 		///   method. </para>
-		///   <para> A derived class must always call inherited
+		///   <para> A derived class must always call the inherited
 		///   method. </para> </remarks>
 		virtual int HalDisconnect() override;
 
@@ -5772,9 +5770,9 @@ namespace wclBluetooth
 		/// <param name="Service"> Parent service returned by the call to
 		///   the <c>ReadServices</c> method. </param>
 		/// <param name="Characteristics"> On output a list of the service's
-		///   characteristics. An application is responsible to clean up a memory
+		///   characteristics. An application is responsible for cleaning up the memory
 		///   allocated for the dynamic array. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method. </remarks>
@@ -5786,16 +5784,16 @@ namespace wclBluetooth
 		/// <summary> Implements a hardware-dependent code for reading the value of
 		///   the specified characteristic. </summary>
 		/// <param name="Characteristic"> A <see cref="wclGattCharacteristic" />
-		///   structure obtained by previous call to the <c>ReadCaracteristics</c>
+		///   structure obtained by a previous call to the <c>ReadCharacteristics</c>
 		///   method. </param>
 		/// <param name="Flag"> Operation behavior flag. </param>
 		/// <param name="Protection"> Describes the required protection
 		///   level. </param>
 		/// <param name="Value"> On output contains a pointer to the characteristic's value.
-		///   An application is responsible to clean up a memory allocated for the value. </param>
+		///   An application is responsible for cleaning up the memory allocated for the value. </param>
 		/// <param name="Length"> On output contains a characteristic value length in
 		///   bytes. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method. </remarks>
@@ -5808,12 +5806,12 @@ namespace wclBluetooth
 		/// <summary> The method reads all the descriptors available for the
 		///   specified characteristic. </summary>
 		/// <param name="Characteristic"> A <see cref="wclGattCharacteristic" />
-		///   structure obtained by previous call to the <c>ReadCaracteristics</c>
+		///   structure obtained by a previous call to the <c>ReadCharacteristics</c>
 		///   method. </param>
 		/// <param name="Flag"> Operation behavior flag. </param>
 		/// <param name="Descriptors"> On output contains the list of the
 		///   characteristic's descriptors. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method. </remarks>
@@ -5830,7 +5828,7 @@ namespace wclBluetooth
 		/// <param name="Protection"> Describes the required protection
 		///   level. </param>
 		/// <param name="Value"> A descriptor's value. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method. </remarks>
@@ -5847,9 +5845,9 @@ namespace wclBluetooth
 		///   the <c>ReadServices</c> method. </param>
 		/// <param name="Flag"> Operation behavior flag. </param>
 		/// <param name="Services"> On output a list of available GATT services.
-		///   An application is responsible to clean up a memory allocated for the
+		///   An application is responsible for cleaning up the memory allocated for the
 		///   dynamic array. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method. </remarks>
@@ -5862,9 +5860,9 @@ namespace wclBluetooth
 		///   services from a remote Bluetooth LE device. </summary>
 		/// <param name="Flag"> Operation behavior flag. </param>
 		/// <param name="Services"> On output a list of available GATT services.
-		///   An application is responsible to clean up a memory allocated for the
+		///   An application is responsible for cleaning up the memory allocated for the
 		///   dynamic array. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method. </remarks>
@@ -5876,13 +5874,13 @@ namespace wclBluetooth
 		/// <summary> Implements a hardware-dependent code to write the specified
 		///   characteristic value to the Bluetooth device. </summary>
 		/// <param name="Characteristic"> A <see cref="wclGattCharacteristic" />
-		///   structure obtained by previous call to the <c>ReadCaracteristics</c>
+		///   structure obtained by a previous call to the <c>ReadCharacteristics</c>
 		///   method. </param>
 		/// <param name="Protection"> Describes the required protection
 		///   level. </param>
 		/// <param name="Value"> A pointer to the characteristic's value data. </param>
-		/// <param name="Length"> A characteristic value length in bytes. </value>
-		/// <returns> If the function succeed the return value is
+		/// <param name="Length"> A characteristic value length in bytes. </param>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method. </remarks>
@@ -5898,7 +5896,7 @@ namespace wclBluetooth
 		/// <param name="Protection"> Describes the required protection
 		///   level. </param>
 		/// <param name="Value"> A descriptor's value. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method. </remarks>
@@ -5908,53 +5906,24 @@ namespace wclBluetooth
 		virtual int HalWriteDescriptorValue(const wclGattDescriptor& Descriptor,
 			const wclGattProtectionLevel Protection, const wclGattDescriptorValue& Value) = 0;
 
-		/* HAL reliable write support. */
-		
-		/// <summary> Implements a hardware-dependent code to specify the end of
-		///   reliable write procedures, and the writes should be
-		///   aborted. </summary>
-		/// <returns> If the function succeed the return value is
-		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
-		///   the WCL error codes. </returns>
-		/// <remarks> A derived class must override this method. </remarks>
-		virtual int HalAbortReliableWrite() = 0;
-		/// <summary> Implements a hardware-dependent code to specify that reliable
-		///   writes are about to begin. </summary>
-		/// <param name="Characteristic"> A <see cref="wclGattCharacteristic" />
-		///   structure obtained by previous call to the <c>ReadCaracteristics</c>
-		///   method. </param>
-		/// <returns> If the function succeed the return value is
-		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
-		///   the WCL error codes. </returns>
-		/// <remarks> A derived class must override this method. </remarks>
-		/// <seealso cref="wclGattCharacteristic" />
-		virtual int HalBeginReliableWrite(const wclGattCharacteristic& Characteristic) = 0;
-		/// <summary> Implements a hardware-dependent code to specify the end of
-		///   reliable writes, and the writes should be committed. </summary>
-		/// <returns> If the function succeed the return value is
-		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
-		///   the WCL error codes. </returns>
-		/// <remarks> A derived class must override this method. </remarks>
-		virtual int HalEndReliableWrite() = 0;
-
 		/* HAL characteristics changes notifications. */
 
-		/// <summary> Implements a hardware-dependent code to subscribes for the
+		/// <summary> Implements a hardware-dependent code to subscribe to the
 		///   characteristic changes notifications. </summary>
-		/// <param name="Characteristic"> A characteristic object in that changes
-		///   an application is interested. </param>
+		/// <param name="Characteristic"> The characteristic object whose changes
+		///   the application is interested in. </param>
 		/// <param name="Hdl"> On output the subscription handle. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method. </remarks>
 		/// <seealso cref="wclGattCharacteristic" />
 		/// <seealso cref="wclGattOperationFlag" />
 		virtual int HalSubscribe(const wclGattCharacteristic& Characteristic, HANDLE& Hdl) = 0;
-		/// <summary> Implements a hardware-dependent code to unsubscribes from the
+		/// <summary> Implements a hardware-dependent code to unsubscribe from the
 		///   characteristic changes notifications. </summary>
 		/// <param name="Hdl"> The subscription handle. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method. </remarks>
@@ -5965,9 +5934,9 @@ namespace wclBluetooth
 		
 		/// <summary> Implements a hardware-dependent code to get the current
 		///   connection parameters. </summary>
-		/// <param name="Params"> If the function completed with success on output
+		/// <param name="Params"> If the function completes successfully, on output it
 		///   contains the current connection parameters. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method. </remarks>
@@ -5978,7 +5947,7 @@ namespace wclBluetooth
 		///   parameters. </summary>
 		/// <param name="Params"> The preferred Bluetooth LE connection parameters
 		///   type. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method. </remarks>
@@ -5990,7 +5959,7 @@ namespace wclBluetooth
 		///   parameters. </summary>
 		/// <param name="Params"> The preferred Bluetooth LE connection parameters
 		///   value. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method. </remarks>
@@ -5998,21 +5967,21 @@ namespace wclBluetooth
 		virtual int HalSetConnectionParams(
 			const wclBluetoothLeConnectionParametersValue& Params) = 0;
 
-		/// <summary> Implements a hardware-dependent code to reads the maximum PDU
+		/// <summary> Implements a hardware-dependent code to read the maximum PDU
 		///   size for the current connection. </summary>
-		/// <param name="Size"> If the method completed with success on output
+		/// <param name="Size"> If the method completes successfully, on output it
 		///   contains the maximum PDU size. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method. </remarks>
 		virtual int HalGetMaxPduSize(unsigned short& Size) = 0;
 
-		/// <summary> Implements a hardware-dependent code to reads the Bluetooth LE
+		/// <summary> Implements a hardware-dependent code to read the Bluetooth LE
 		///   physical layer (PHY) information. </summary>
-		/// <param name="Info"> If the method completed with success on output
+		/// <param name="Info"> If the method completes successfully, on output it
 		///   contains the connection PHY information. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method. </remarks>
@@ -6035,9 +6004,9 @@ namespace wclBluetooth
 		///   the <c>ReadServices</c> method. </param>
 		/// <param name="Flag"> Operation behavior flag. </param>
 		/// <param name="Characteristics"> On output a list of the service's
-		///   characteristics. An application is responsible to clean up a memory
+		///   characteristics. An application is responsible for cleaning up the memory
 		///   allocated for the dynamic array. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclGattService" />
@@ -6048,16 +6017,16 @@ namespace wclBluetooth
 		/// <summary> The method reads the value of the specified
 		///   characteristic. </summary>
 		/// <param name="Characteristic"> A <see cref="wclGattCharacteristic" />
-		///   structure obtained by previous call to the <c>ReadCaracteristics</c>
+		///   structure obtained by a previous call to the <c>ReadCharacteristics</c>
 		///   method. </param>
 		/// <param name="Flag"> Operation behavior flag. </param>
 		/// <param name="Protection"> Describes the required protection
 		///   level. </param>
 		/// <param name="Value"> On output contains a pointer to the characteristic's value.
-		///   An application is responsible to clean up a memory allocated for the value. </param>
+		///   An application is responsible for cleaning up the memory allocated for the value. </param>
 		/// <param name="Length"> On output contains a characteristic value length in
 		///   bytes. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclGattCharacteristic" />
@@ -6068,12 +6037,12 @@ namespace wclBluetooth
 		/// <summary> The method reads all the descriptors available for the
 		///   specified characteristic. </summary>
 		/// <param name="Characteristic"> A <see cref="wclGattCharacteristic" />
-		///   structure obtained by previous call to the <c>ReadCaracteristics</c>
+		///   structure obtained by a previous call to the <c>ReadCharacteristics</c>
 		///   method. </param>
 		/// <param name="Flag"> Operation behavior flag. </param>
 		/// <param name="Descriptors"> On output contains the list of the
 		///   characteristic's descriptors. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclGattCharacteristic" />
@@ -6089,7 +6058,7 @@ namespace wclBluetooth
 		/// <param name="Protection"> Describes the required protection
 		///   level. </param>
 		/// <param name="Value"> A descriptor's value. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclGattDescriptor" />
@@ -6104,9 +6073,9 @@ namespace wclBluetooth
 		///   the <c>ReadServices</c> method. </param>
 		/// <param name="Flag"> Operation behavior flag. </param>
 		/// <param name="Services"> On output a list of available GATT services.
-		///   An application is responsible to clean up a memory allocated for the
+		///   An application is responsible for cleaning up the memory allocated for the
 		///   dynamic array. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclGattService" />
@@ -6118,9 +6087,9 @@ namespace wclBluetooth
 		///   device. </summary>
 		/// <param name="Flag"> Operation behavior flag. </param>
 		/// <param name="Services"> On output a list of available GATT services.
-		///   An application is responsible to clean up a memory allocated for the
+		///   An application is responsible for cleaning up the memory allocated for the
 		///   dynamic array. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclGattOperationFlag" />
@@ -6130,13 +6099,13 @@ namespace wclBluetooth
 		/// <summary> The method writes the specified characteristic value to the
 		///   Bluetooth device. </summary>
 		/// <param name="Characteristic"> A <see cref="wclGattCharacteristic" />
-		///   structure obtained by previous call to the <c>ReadCaracteristics</c>
+		///   structure obtained by a previous call to the <c>ReadCharacteristics</c>
 		///   method. </param>
 		/// <param name="Protection"> Describes the required protection
 		///   level. </param>
-		/// <param name="Value"> A pointer to the characteristic's value </param>
+		/// <param name="Value"> A pointer to the characteristic's value data. </param>
 		/// <param name="Length"> A characteristic value length in bytes. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <param name="WriteKind"> The write operation mode. </param>
@@ -6153,7 +6122,7 @@ namespace wclBluetooth
 		/// <param name="Protection"> Describes the required protection
 		///   level. </param>
 		/// <param name="Value"> A descriptor's value. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclGattDescriptor" />
@@ -6162,44 +6131,21 @@ namespace wclBluetooth
 		int WriteDescriptorValue(const wclGattDescriptor& Descriptor,
 			const wclGattProtectionLevel Protection, const wclGattDescriptorValue& Value);
 
-		/// <summary> The method specifies the end of reliable write procedures, and
-		///   the writes should be aborted. </summary>
-		/// <returns> If the function succeed the return value is
-		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
-		///   the WCL error codes. </returns>
-		int AbortReliableWrite();
-		/// <summary> The method specifies that reliable writes are about to
-		///   begin. </summary>
-		/// <param name="Characteristic"> A <see cref="wclGattCharacteristic" />
-		///   structure obtained by previous call to the <c>ReadCaracteristics</c>
-		///   method. </param>
-		/// <returns> If the function succeed the return value is
-		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
-		///   the WCL error codes. </returns>
-		/// <seealso cref="wclGattCharacteristic" />
-		int BeginReliableWrite(const wclGattCharacteristic& Characteristic);
-		/// <summary> The method specifies the end of reliable writes, and the
-		///   writes should be committed. </summary>
-		/// <returns> If the function succeed the return value is
-		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
-		///   the WCL error codes. </returns>
-		int EndReliableWrite();
-
 		/// <summary> Writes the client configuration descriptor to the
 		///   device. </summary>
-		/// <param name="Characteristic"> A characteristic object in that changes
-		///   an application is interested. </param>
-		/// <param name="Subscribe"> The value indicates should we subscribe
-		///   or unsubscribe from the characteristic value changes. </param>
+		/// <param name="Characteristic"> The characteristic object whose changes
+		///   the application is interested in. </param>
+		/// <param name="Subscribe"> The value indicates whether the application should subscribe
+		///   to or unsubscribe from the characteristic value changes. </param>
 		/// <param name="Flag"> Operation behavior flag. </param>
 		/// <param name="Protection"> Describes the required protection
 		///   level. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> In order to receive notifications about characteristic
 		///   value changes the client must set the Client Configuration Descriptor.
-		///   An application can use this method to do it in easy way. </remarks>
+		///   An application can use this method to do it in an easy way. </remarks>
 		/// <seealso cref="wclGattCharacteristic" />
 		/// <seealso cref="wclGattOperationFlag" />
 		/// <seealso cref="wclGattProtectionLevel" />
@@ -6207,11 +6153,11 @@ namespace wclBluetooth
 			const bool Subscribe, const wclGattOperationFlag Flag,
 			const wclGattProtectionLevel Protection);
 
-		/// <summary> Subscribes for the characteristic changes
+		/// <summary> Subscribes to the characteristic change
 		///   notifications. </summary>
-		/// <param name="Characteristic"> A characteristic object in that changes
-		///   an application is interested. </param>
-		/// <returns> If the function succeed the return value is
+		/// <param name="Characteristic"> The characteristic object whose changes
+		///   the application is interested in. </param>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> The method does not change Client Configuration Descriptor
@@ -6219,11 +6165,11 @@ namespace wclBluetooth
 		///   the <c>WriteClientConfiguration</c> method. </remarks>
 		/// <seealso cref="wclGattCharacteristic" />
 		int Subscribe(const wclGattCharacteristic& Characteristic);
-		/// <summary> Unsubscribes from the characteristic changes
+		/// <summary> Unsubscribes from the characteristic change
 		///   notifications. </summary>
-		/// <param name="Characteristic"> A characteristic object in that changes
-		///   an application is not interested any more. </param>
-		/// <returns> If the function succeed the return value is
+		/// <param name="Characteristic"> The characteristic object whose changes
+		///   the application is no longer interested in. </param>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> The method does not change Client Configuration Descriptor
@@ -6234,20 +6180,20 @@ namespace wclBluetooth
 
 		/// <summary> Connects to a remote device. </summary>
 		/// <param name="Address"> A remote device MAC address. </param>
-		/// <param name="ConnectOnRead"> A Boolean indicates whether a connection
-		///   should made during <c>Connect</c> call or on first services
+		/// <param name="ConnectOnRead"> A Boolean that indicates whether a connection
+		///   should be made during <c>Connect</c> call or on first services
 		///   read. <c>True</c> indicates that the connection should be executed
 		///   on first services read on when OS decided to do that. </param>
-		/// <param name="ForceNotifications"> A Boolean indicates that the
+		/// <param name="ForceNotifications"> A Boolean that indicates that the
 		///   notifications (and/or indications) should be forced. This should be
 		///   set to <c>True</c> for some boards (such as <c>Bluno</c>, <c>Bluno
 		///   Mega</c> and some others) that do not have <c>Characteristic
 		///   Client Configuration Descriptor</c>. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> The method starts a connection operation to a remote device.
-		///   If the method success that does not mean that the connection was
+		///   If the method succeeds, that does not mean that the connection was
 		///   established. That just means that the connection operation was
 		///   started. The real connection result will be passed to the
 		///   <c>OnConnect</c> event handler. </remarks>
@@ -6255,9 +6201,9 @@ namespace wclBluetooth
 			const bool ForceNotifications);
 		
 		/// <summary> Gets the current connection parameters. </summary>
-		/// <param name="Params"> If the function completed with success on output
+		/// <param name="Params"> If the function completes successfully, on output it
 		///   contains the current connection parameters. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> This feature is supported with <c>BLED112</c> dongle and with
@@ -6265,11 +6211,11 @@ namespace wclBluetooth
 		///   above. </remarks>
 		/// <seealso cref="wclBluetoothLeConnectionParameters" />
 		int GetConnectionParams(wclBluetoothLeConnectionParameters& Params);
-		/// <summary> Request the connection parameters change to the specified
+		/// <summary> Requests the connection parameters change to the specified
 		///   preferred connection parameters. </summary>
 		/// <param name="Params"> The preferred Bluetooth LE connection parameters
 		///   type. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> When performing firmware updates, higher throughput is
@@ -6286,21 +6232,21 @@ namespace wclBluetooth
 		///   connections concurrently, and reduces power usage on both the host OS
 		///   and on the peripheral device. </para>
 		///   <para> If the connection parameters were changed successfully the
-		///   <c>OnConnectionParamsChanged</c> even fires. </para>
+		///   <c>OnConnectionParamsChanged</c> event fires. </para>
 		///   <para> This feature is supported with <c>BLED112</c> dongle and with
 		///   <c>Microsoft</c> Bluetooth drivers on <c>Windows 11</c> and
 		///   above. </para> </remarks>
 		/// <seealso cref="wclBluetoothLeConnectionParametersType" />
 		int SetConnectionParams(const wclBluetoothLeConnectionParametersType Params);
-		/// <summary> Request the connection parameters change to the specified
+		/// <summary> Requests the connection parameters change to the specified
 		///   preferred connection parameters. </summary>
 		/// <param name="Params"> The preferred Bluetooth LE connection parameters
 		///   value. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks><para> If the connection parameters were changed successfully
-		///   the <c>OnConnectionParamsChanged</c> even fires. </para>
+		///   the <c>OnConnectionParamsChanged</c> event fires. </para>
 		///   <para> This feature is supported with <c>BLED112</c> dongle and with
 		///   <c>Microsoft</c> Bluetooth drivers on <c>Windows 11</c> and
 		///   above. </para> </remarks>
@@ -6308,28 +6254,28 @@ namespace wclBluetooth
 		int SetConnectionParams(const wclBluetoothLeConnectionParametersValue& Params);
 
 		/// <summary> Reads the maximum PDU size for the current connection. </summary>
-		/// <param name="Size"> If the method completed with success on output
+		/// <param name="Size"> If the method completes successfully, on output it
 		///   contains the maximum PDU size. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
-		/// <remarks> The PDU size includes header and payload. For example if
-		///   PDU size is 23 bytes the allowed payload is 20 bytes. </remarks>
+		/// <remarks> The PDU size includes header and payload. For example, if
+		///   the PDU size is 23 bytes, the allowed payload is 20 bytes. </remarks>
 		int GetMaxPduSize(unsigned short& Size);
 		/// <summary> Reads the maximum payload size for the current
 		///   connection. </summary>
-		/// <param name="Size"> If the method completed with success on output
+		/// <param name="Size"> If the method completes successfully, on output it
 		///   contains the maximum payload size. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetMaxPayloadSize(unsigned short& Size);
 		
 		/// <summary> Reads the Bluetooth LE physical layer (PHY)
 		///   information. </summary>
-		/// <param name="Info"> If the method completed with success on output
+		/// <param name="Info"> If the method completes successfully, on output it
 		///   contains the connection PHY information. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> This feature is supported on Windows 11 and above. </remarks>
@@ -6344,34 +6290,34 @@ namespace wclBluetooth
 		__declspec(property(get = GetAddress)) __int64 Address;
 
 		/// <summary> Gets connection mode. </summary>
-		/// <returns> The Boolean indicates the connection mode. </returns>
-		/// <remarks> If this property set to <c>True</c> the connection to a target
+		/// <returns> A Boolean that indicates the connection mode. </returns>
+		/// <remarks> If this property is set to <c>True</c> the connection to a target
 		///   device will be executed on first services read or when the OS decided
 		///   to do that. If the property is <c>False</c> the connection will be
 		///   executed (if possible) on <c>Connect</c> call. </remarks>
 		bool GetConnectOnRead() const;
 		/// <summary> Gets connection mode. </summary>
-		/// <value> The Boolean indicates the connection mode. </value>
-		/// <remarks> If this property set to <c>True</c> the connection to a target
+		/// <value> A Boolean that indicates the connection mode. </value>
+		/// <remarks> If this property is set to <c>True</c> the connection to a target
 		///   device will be executed on first services read or when the OS decided
 		///   to do that. If the property is <c>False</c> the connection will be
 		///   executed (if possible) on <c>Connect</c> call. </remarks>
 		__declspec(property(get = GetConnectOnRead)) bool ConnectOnRead;
 
 		/// <summary> Gets the notifications mode. </summary>
-		/// <returns> The Boolean indicates the notifications mode. </returns>
-		/// <remarks> If this property set to <c>True</c> the characteristic value
+		/// <returns> A Boolean that indicates the notifications mode. </returns>
+		/// <remarks> If this property is set to <c>True</c> the characteristic value
 		///   changes notification (and/or indication) will work correctly with
-		///   some boards (such as <c>Bluno</c>, <c>Bluno Meag</c> and some others)
-		///   that do not have <c>Characteristic Client Configucation
+		///   some boards (such as <c>Bluno</c>, <c>Bluno Mega</c> and some others)
+		///   that do not have <c>Characteristic Client Configuration
 		///   Descriptor</c>. </remarks>
 		bool GetForceNotifications() const;
 		/// <summary> Gets the notifications mode. </summary>
-		/// <value> The Boolean indicates the notifications mode. </value>
-		/// <remarks> If this property set to <c>True</c> the characteristic value
+		/// <value> A Boolean that indicates the notifications mode. </value>
+		/// <remarks> If this property is set to <c>True</c> the characteristic value
 		///   changes notification (and/or indication) will work correctly with
-		///   some boards (such as <c>Bluno</c>, <c>Bluno Meag</c> and some others)
-		///   that do not have <c>Characteristic Client Configucation
+		///   some boards (such as <c>Bluno</c>, <c>Bluno Mega</c> and some others)
+		///   that do not have <c>Characteristic Client Configuration
 		///   Descriptor</c>. </remarks>
 		__declspec(property(get = GetForceNotifications)) bool ForceNotifications;
 
@@ -6386,15 +6332,6 @@ namespace wclBluetooth
 		/// <seealso cref="CwclBluetoothRadio" />
 		__declspec(property(get = GetRadio)) CwclBluetoothRadio* Radio;
 
-		/// <summary> Gets a reliable write operation status. </summary>
-		/// <returns> <c>True</c> when a reliable write operation was started and is
-		///   still active. <c>False</c> otherwise. </returns>
-		bool GetReliableWriteActive() const;
-		/// <summary> Gets a reliable write operation status. </summary>
-		/// <value> <c>True</c> when a reliable write operation was started and is
-		///   still active. <c>False</c> otherwise. </value>
-		__declspec(property(get = GetReliableWriteActive)) bool ReliableWriteActive;
-
 		/// <summary> The event fires when a subscribed characteristic value has
 		///   been changed. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
@@ -6405,10 +6342,10 @@ namespace wclBluetooth
 		///   handler. If an application needs to use it outside the event handler
 		///   it must be copied. </para>
 		///   <para> To receive characteristic value change events an application
-		///   must first subscribe for characteristic changes notification
+		///   must first subscribe to the characteristic change notifications
 		///   by calling <c>Subscribe</c> method. </para> </remarks>
 		wclGattCharacteristicChangedEvent(OnCharacteristicChanged);
-		/// <summary> The event fires when the connection parameters
+		/// <summary> The event fires when the connection parameters have
 		///   changed. </summary>
 		/// <param name="Sender"> The object that initiated the event. </param>
 		/// <remarks> <para> Once this event received an application can use the
@@ -6418,7 +6355,7 @@ namespace wclBluetooth
 		///   <c>Microsoft</c> Bluetooth drivers on <c>Windows 11</c> and
 		///   above. </para> </remarks>
 		wclNotifyEvent(OnConnectionParamsChanged);
-		/// <summary> The event fires when the connection PHY changed. </summary>
+		/// <summary> The event fires when the connection PHY has changed. </summary>
 		/// <param name="Sender"> The object that initiated the event. </param>
 		/// <remarks> <para> Once this event received an application can use the
 		///   <c>GetConnectionParams</c> method to get the current connection
@@ -6426,7 +6363,7 @@ namespace wclBluetooth
 		///   <para> This feature is supported with <c>Microsoft</c> Bluetooth
 		///   drivers on <c>Windows 11</c> and above. </para> </remarks>
 		wclNotifyEvent(OnConnectionPhyChanged);
-		/// <summary> The event fires when the maximum PDU size changed. </summary>
+		/// <summary> The event fires when the maximum PDU size has changed. </summary>
 		/// <param name="Sender"> The object that initiated the event. </param>
 		/// <remarks> Once the event fires an application can use the
 		///   <c>GetMaxPduSize</c> method to read the current maximum PDU
@@ -6456,7 +6393,7 @@ namespace wclBluetooth
 		
 
 	public:
-		/// <summary> Creates new local GATT attribute. </summary>
+		/// <summary> Creates a new local GATT attribute. </summary>
 		/// <param name="Uuid"> The attribute's UUID. </param>
 		/// <seealso cref="wclGattUuid" />
 		CwclGattLocalAttribute(const wclGattUuid& Uuid);
@@ -6476,7 +6413,7 @@ namespace wclBluetooth
 	/// <summary> This class represents a local GATT characteristic. </summary>
 	/// <remarks> An application must not create or destroy this class directly.
 	///   Instead of that an application must use methods of the
-	///   <seealso cref="CwclGattLocalService" /> class. </remarks>
+	///   <see cref="CwclGattLocalService" /> class. </remarks>
 	/// <seealso cref="CwclGattLocalAttribute" />
 	class CwclGattLocalCharacteristic : public CwclGattLocalAttribute
 	{
@@ -6499,42 +6436,42 @@ namespace wclBluetooth
 		void AddClient(CwclGattServerClient* const Client);
 		void RemoveClient(CwclGattServerClient* const Client);
 		
-		// This method called by the local GATT service object to add the
+		// This method is called by the local GATT service object to add the
 		// characteristic. This method is called in separate thread.
 		int Add();
-		// This method called by the local GATT service object to remove the
+		// This method is called by the local GATT service object to remove the
 		// characteristic. It is guaranteed that this method will be called only
-		// if characteristic has been added (cal; to the Add method was success).
+		// if characteristic has been added (call to the Add method succeeded).
 		// This method is called in separate thread.
 		int Remove();
 		
 	protected:
 		/* HAL methods. */
 
-		/// <summary> The method implements a driver specific code to add
+		/// <summary> The method implements a driver-specific code to add
 		///   characteristic to the local GATT service. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to implement a
 		///   driver specified code that adds the GATT characteristic. </remarks>
 		virtual int HalAdd() = 0;
-		/// <summary> The method implements a driver specific code to remove
+		/// <summary> The method implements a driver-specific code to remove
 		///   characteristic from the local GATT service. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to implement a
 		///   driver specified code that removes the GATT characteristic. </remarks>
 		virtual int HalRemove() = 0;
-		/// <summary> The function implements a driver specific code to send
+		/// <summary> The function implements a driver-specific code to send
 		///   notification to the given subscribed client. </summary>
 		/// <param name="Address"> The client's MAC address. If the address
 		///   parameter is <c>0</c> the notification must be sent to all
 		///   subscribed clients. </param>
 		/// <param name="Data"> The pointer to the notification data. </param>
 		/// <param name="Size"> The notification data size in bytes. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to implement a
@@ -6544,7 +6481,7 @@ namespace wclBluetooth
 			const unsigned long Size) const = 0;
 
 	public:
-		/// <summary> Creates new local GATT characteristic. </summary>
+		/// <summary> Creates a new local GATT characteristic. </summary>
 		/// <param name="Service"> The local GATT service object that owns the
 		///   characteristic. </param>
 		/// <param name="Uuid"> The characteristic's UUID. </param>
@@ -6564,7 +6501,7 @@ namespace wclBluetooth
 		/// <summary> Sends notification to all subscribed clients. </summary>
 		/// <param name="Data"> The pointer to the notification data. </param>
 		/// <param name="Size"> The notification data size in bytes. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Notify(const unsigned char* const Data, const unsigned long Size) const;
@@ -6572,7 +6509,7 @@ namespace wclBluetooth
 		/// <param name="Address"> The client's MAC address. </param>
 		/// <param name="Data"> The pointer to the notification data. </param>
 		/// <param name="Size"> The notification data size in bytes. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Notify(const __int64 Address, const unsigned char* const Data,
@@ -6589,9 +6526,9 @@ namespace wclBluetooth
 
 		/// <summary> Gets the subscribed client by its index. </summary>
 		/// <param name="Index"> The client's index. The <c>Index</c> parameter
-		///   must be in range between <c>0</c> and <c>Count - 1</c>. If the
+		///   must be in the range between <c>0</c> and <c>Count - 1</c>. If the
 		///   <c>Index</c> is out of range the <see cref="wclEInvalidArgument" />
-		///   exception raises. </param>
+		///   exception is raised. </param>
 		/// <returns> The <see cref="CwclGattServerClient" /> object. </returns>
 		/// <seealso cref="CwclGattServerClient" />
 		/// <exception cref="wclEInvalidArgument"></exception>
@@ -6610,15 +6547,15 @@ namespace wclBluetooth
 		__declspec(property(get = GetCount)) size_t Count;
 
 		/// <summary> Gets the characteristic's publishing error. </summary>
-		/// <returns> One of the WCL error code that indicates why characteristic
+		/// <returns> One of the WCL error codes that indicates why the characteristic
 		///   has not been added. </returns>
-		/// <remarks> If adding characteristic to the service was failed this
+		/// <remarks> If adding the characteristic to the service failed this
 		///   property contains the failure reason code. </remarks>
 		int GetError() const;
 		/// <summary> Gets the characteristic's publishing error. </summary>
-		/// <value> One of the WCL error code that indicates why characteristic
+		/// <value> One of the WCL error codes that indicates why the characteristic
 		///   has not been added. </value>
-		/// <remarks> If adding characteristic to the service was failed this
+		/// <remarks> If adding the characteristic to the service failed this
 		///   property contains the failure reason code. </remarks>
 		__declspec(property(get = GetError)) int Error;
 
@@ -6677,40 +6614,40 @@ namespace wclBluetooth
 		int Add();
 		// This method called by the GATT server connection to remove and destroy
 		// the service. It is guaranteed that this method will be called only
-		// if characteristic has been added (cal; to the Add method was success).
+		// if characteristic has been added (call to the Add method succeeded).
 		// This method is called in separate thread.
 		int Remove();
 		
 	protected:
 		/* HAL methods. */
 
-		/// <summary> The method implements a driver specific code to add
+		/// <summary> The method implements a driver-specific code to add
 		///   local GATT service to the GATT server. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to implement a
 		///   driver specified code that adds the GATT service. </remarks>
 		virtual int HalAdd() = 0;
-		/// <summary> The method implements a driver specific code to create
+		/// <summary> The method implements a driver-specific code to create
 		///   local GATT service to the GATT server. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to implement a
 		///   driver specified code that creates the GATT service. </remarks>
 		virtual int HalCreate() = 0;
-		/// <summary> The method implements a driver specific code to destroy
+		/// <summary> The method implements a driver-specific code to destroy
 		///   local GATT service from the GATT server. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to implement a
 		///   driver specified code that destroys the GATT service. </remarks>
 		virtual int HalDestroy() = 0;
-		/// <summary> The method implements a driver specific code to remove
+		/// <summary> The method implements a driver-specific code to remove
 		///   local GATT service from the GATT server. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to implement a
@@ -6721,9 +6658,9 @@ namespace wclBluetooth
 		///   object. </summary>
 		/// <param name="Uuid"> The characteristic UUID. </param>
 		/// <param name="Params"> The characteristic parameters. </param>
-		/// <param name="Characteristic"> If the function completed with success
+		/// <param name="Characteristic"> If the function completes successfully
 		///   the parameter contains just created characteristic object. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to create a
@@ -6736,7 +6673,7 @@ namespace wclBluetooth
 			CwclGattLocalCharacteristic*& Characteristic) = 0;
 		
 	public:
-		/// <summary> Creates new Local GATT service. </summary>
+		/// <summary> Creates a new Local GATT service. </summary>
 		/// <param name="Server"> The GATT server connection object that owns
 		///   the service. </param>
 		/// <param name="Uuid"> The service's UUID. </param>
@@ -6753,14 +6690,14 @@ namespace wclBluetooth
 		///   classes. </remarks>
 		virtual ~CwclGattLocalService();
 		
-		/// <summary> Creates new characteristic and adds it to the service
+		/// <summary> Creates a new characteristic and adds it to the service
 		///   characteristics list. </summary>
 		/// <param name="Uuid"> The characteristic UUID. </param>
 		/// <param name="Params"> The characteristic parameters. </param>
-		/// <param name="Characteristic"> If the method completed with success the
+		/// <param name="Characteristic"> If the method completes successfully, the
 		///   parameters contains a just created GATT characteristic
 		///   object. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclGattUuid" />
@@ -6769,39 +6706,39 @@ namespace wclBluetooth
 		int AddCharacteristic(const wclGattUuid& Uuid, const wclGattLocalCharacteristicParameters& Params,
 			CwclGattLocalCharacteristic*& Characteristic);
 		/// <summary> Clears the characteristics list. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int ClearCharacteristics();
 		/// <summary> Deletes the characteristic with given index. </summary>
 		/// <param name="Index"> The service's index. The parameter must be in range
 		///   between 0 and ServicesCount - 1. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int DeleteCharacteristic(const size_t Index);
 
-		/// <summary> Gets a boolean that indicates if the GATT service is
+		/// <summary> Gets a boolean that indicates whether the GATT service is
 		///   connectable. </summary>
-		/// <returns> A boolean that indicates if the GATT service is
+		/// <returns> A boolean that indicates whether the GATT service is
 		///   connectable. </returns>
 		bool GetConnectable() const;
-		/// <summary> Sets a boolean that indicates if the GATT service is
+		/// <summary> Sets a boolean that indicates whether the GATT service is
 		///   connectable. </summary>
-		/// <param name="Value"> A boolean that indicates if the GATT service is
+		/// <param name="Value"> A boolean that indicates whether the GATT service is
 		///   connectable. </param>
 		/// <remarks> If the service has been published and an application
 		///   changes the property the <see cref="wclEGattServer" /> exception
-		///   raises. </remarks>
+		///   is raised. </remarks>
 		/// <exception cref="wclEGattServer"></exception>
 		void SetConnectable(const bool Value);
-		/// <summary> Gets or sets a boolean that indicates if the GATT service is
+		/// <summary> Gets or sets a boolean that indicates whether the GATT service is
 		///   connectable. </summary>
-		/// <value> A boolean that indicates if the GATT service is
+		/// <value> A boolean that indicates whether the GATT service is
 		///   connectable. </value>
 		/// <remarks> If the service has been published and an application
 		///   changes the property the <see cref="wclEGattServer" /> exception
-		///   raises. </remarks>
+		///   is raised. </remarks>
 		/// <exception cref="wclEGattServer"></exception>
 		__declspec(property(get = GetConnectable, put = SetConnectable)) bool Connectable;
 
@@ -6816,7 +6753,7 @@ namespace wclBluetooth
 		///   discoverable. </param>
 		/// <remarks> If the service has been published and an application
 		///   changes the property the <see cref="wclEGattServer" /> exception
-		///   raises. </remarks>
+		///   is raised. </remarks>
 		/// <exception cref="wclEGattServer"></exception>
 		void SetDiscoverable(const bool Value);
 		/// <summary> Gets or sets a boolean indicating that the GATT service is
@@ -6825,7 +6762,7 @@ namespace wclBluetooth
 		///   discoverable. </value>
 		/// <remarks> If the service has been published and an application
 		///   changes the property the <see cref="wclEGattServer" /> exception
-		///   raises. </remarks>
+		///   is raised. </remarks>
 		/// <exception cref="wclEGattServer"></exception>
 		__declspec(property(get = GetDiscoverable, put = SetDiscoverable)) bool Discoverable;
 		
@@ -6840,9 +6777,9 @@ namespace wclBluetooth
 
 		/// <summary> Gets the GATT characteristic by its index. </summary>
 		/// <param name="Index"> The characteristic's index. The parameter must be
-		///   in range between 0 and CharacteristicsCount - 1. If the parameter is
+		///   in the range between 0 and CharacteristicsCount - 1. If the parameter is
 		///   out of range the <see cref="wclEInvalidArgument" /> exception
-		///   raises. </param>
+		///   is raised. </param>
 		/// <returns> The local GATT characteristic. </returns>
 		/// <seealso cref="CwclGattLocalCharacteristic" />
 		/// <exception cref="wclEInvalidArgument"></exception>
@@ -6861,13 +6798,13 @@ namespace wclBluetooth
 		__declspec(property(get = GetCharacteristicsCount)) size_t CharacteristicsCount;
 
 		/// <summary> Gets the service's publishing result code. </summary>
-		/// <returns> One of WCL errors code indicates the publishing result. </returns>
-		/// <remarks> If publishing the service was failed this property contains the
+		/// <returns> One of the WCL error codes indicates the publishing result. </returns>
+		/// <remarks> If publishing the service failed this property contains the
 		///   failure reason code. </remarks>
 		int GetError() const;
 		/// <summary> Gets the service's publishing result code. </summary>
-		/// <value> One of WCL errors code indicates the publishing result. </value>
-		/// <remarks> If publishing the service was failed this property contains the
+		/// <value> One of the WCL error codes indicates the publishing result. </value>
+		/// <remarks> If publishing the service failed this property contains the
 		///   failure reason code. </remarks>
 		__declspec(property(get = GetError)) int Error;
 
@@ -6899,24 +6836,24 @@ namespace wclBluetooth
 		/// <param name="Error"> The operation result code. </param>
 		void SetProcessed(const int Error);
 		/// <summary> Checks if the request has already been processed. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int CheckProcessed();
 		
 		/// <summary> Responds to the request with an error. </summary>
 		/// <param name="Error"> The GATT operation error code. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> A derived class must override this method to provide
-		///   hardware dependent code that sends a error respond. </para>
-		///   <para> An application must call this method in case if there
-		///   is an error appeared during request processing. The <c>Error</c> is
+		///   hardware dependent code that sends an error response. </para>
+		///   <para> An application must call this method in case there
+		///   is an error during request processing. The <c>Error</c> is
 		///   one of the Wireless Communication Library GATT error. </para>
 		///   <para> The <see cref="WCL_E_INVALID_ARGUMENT" /> result indicates that
-		///   the error code passed to the method is not one from the GATT errors
-		///   list. </para>
+		///   the error code passed to the method is not one of the GATT error codes.
+		///   </para>
 		///   <para> Valid error codes are: </para>
 		///   <para> <see cref="WCL_E_BLUETOOTH_LE_INVALID_HANDLE" /> </para>
 		///   <para> <see cref="WCL_E_BLUETOOTH_LE_READ_NOT_PERMITTED" /> </para>
@@ -6939,7 +6876,7 @@ namespace wclBluetooth
 		virtual int HalRespondWithError(const int Error) = 0;
 		
 	public:
-		/// <summary> Creates new object. </summary>
+		/// <summary> Creates a new object. </summary>
 		/// <param name="Timestamp"> A high resolution (less than 1us) time stamp
 		///   when the request was received. </param>
 		/// <param name="Offset"> A data offset. </param>
@@ -6955,15 +6892,15 @@ namespace wclBluetooth
 
 		/// <summary> Responds to the request with an error. </summary>
 		/// <param name="Error"> The GATT operation error code. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
-		/// <remarks> <para> An application must call this method in case if there
-		///   is an error appeared during request processing. The <c>Error</c> is
+		/// <remarks> <para> An application must call this method in case there
+		///   is an error during request processing. The <c>Error</c> is
 		///   one of the Wireless Communication Library GATT error. </para>
 		///   <para> The <see cref="WCL_E_INVALID_ARGUMENT" /> result indicates that
-		///   the error code passed to the method is not one from the GATT errors
-		///   list. </para>
+		///   the error code passed to the method is not one of the GATT error codes.
+		///   </para>
 		///   <para> Valid error codes are: </para>
 		///   <para> <see cref="WCL_E_BLUETOOTH_LE_INVALID_HANDLE" /> </para>
 		///   <para> <see cref="WCL_E_BLUETOOTH_LE_READ_NOT_PERMITTED" /> </para>
@@ -7002,7 +6939,7 @@ namespace wclBluetooth
 		__declspec(property(get = GetTimestamp)) __int64 Timestamp;
 	};
 
-	/// <summary> The class represents a GATT characteristic read
+	/// <summary> The class represents GATT characteristic read
 	///   requests. </summary>
 	/// <remarks> An application must never create or destroy this class.
 	///   The class is created and released internally when needed. </remarks>
@@ -7015,20 +6952,20 @@ namespace wclBluetooth
 		unsigned long	FSize;
 		
 	protected:
-		/// <summary> Sends the specified data to the connected client in respond to
+		/// <summary> Sends the specified data to the connected client in response to
 		///   a read request. </summary>
 		/// <param name="Data"> The pointer to the data. </param>
 		/// <param name="Size"> The data length. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide hardware
-		///   dependent code that sends a data to a remote connected GATT
+		///   dependent code that sends data to a remote connected GATT
 		///   client. </remarks>
 		virtual int HalRespond(void* const Data, const unsigned long Size) = 0;
 		
 	public:
-		/// <summary> Creates new object. </summary>
+		/// <summary> Creates a new object. </summary>
 		/// <param name="Timestamp"> A high resolution (less than 1us) time stamp when the
 		///   request was received. </param>
 		/// <param name="Offset"> A data offset. </param>
@@ -7038,11 +6975,11 @@ namespace wclBluetooth
 		CwclGattLocalCharacteristicReadRequest(const __int64 Timestamp,
 			const unsigned long Offset, const unsigned long Size);
 		
-		/// <summary> Sends the specified data to the connected client in respond to
+		/// <summary> Sends the specified data to the connected client in response to
 		///   a read request. </summary>
 		/// <param name="Data"> The pointer to the data. </param>
 		/// <param name="Size"> The data length. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Respond(void* const Data, const unsigned long Size);
@@ -7055,7 +6992,7 @@ namespace wclBluetooth
 		__declspec(property(get = GetSize)) unsigned long Size;
 	};
 
-	/// <summary> The class represents a GATT characteristic write
+	/// <summary> The class represents GATT characteristic write
 	///   requests. </summary>
 	/// <remarks> An application must never create or destroy this class.
 	///   The class is created and released internally when needed. </remarks>
@@ -7070,18 +7007,18 @@ namespace wclBluetooth
 		bool			FWithResponse;
 		
 	protected:
-		/// <summary> Sends a response to the connected client in respond to a write
+		/// <summary> Sends a response to the connected client in response to a write
 		///   request. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide hardware
-		///   dependent code that sends a data to a remote connected GATT
+		///   dependent code that sends data to a remote connected GATT
 		///   client. </remarks>
 		virtual int HalRespond() = 0;
 		
 	public:
-		/// <summary> Creates new object. </summary>
+		/// <summary> Creates a new object. </summary>
 		/// <param name="Timestamp"> A high resolution (less than 1us) time stamp when the
 		///   request was received. </param>
 		/// <param name="Offset"> A data offset. </param>
@@ -7096,26 +7033,26 @@ namespace wclBluetooth
 		/// <summary> Frees the write request. </summary>
 		virtual ~CwclGattLocalCharacteristicWriteRequest();
 		
-		/// <summary> Sends a response to the connected client in respond to a write
+		/// <summary> Sends a response to the connected client in response to a write
 		///   request. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> This method must be called only in case the write operation
 		///   was made with required response (the <c>WithResponse</c> property is
-		///   <c>True</c>. </remarks>
+		///   <c>True</c>). </remarks>
 		int Respond();
 		/// <summary> Responds to the request with an error. </summary>
 		/// <param name="Error"> The GATT operation error code. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
-		/// <remarks> <para> An application must call this method in case if there
-		///   is an error appeared during request processing. The <c>Error</c> is
+		/// <remarks> <para> An application must call this method in case there
+		///   is an error during request processing. The <c>Error</c> is
 		///   one of the Wireless Communication Library GATT error. </para>
 		///   <para> The <see cref="WCL_E_INVALID_ARGUMENT" /> result indicates that
-		///   the error code passed to the method is not one from the GATT errors
-		///   list. </para>
+		///   the error code passed to the method is not one of the GATT error codes.
+		///   </para>
 		///   <para> Valid error codes are: </para>
 		///   <para> <see cref="WCL_E_BLUETOOTH_LE_INVALID_HANDLE" /> </para>
 		///   <para> <see cref="WCL_E_BLUETOOTH_LE_READ_NOT_PERMITTED" /> </para>
@@ -7178,7 +7115,7 @@ namespace wclBluetooth
 		DISABLE_COPY(CwclBluetoothGattServerClientParams);
 		
 	public:
-		/// <summary> Creates new parameters object. </summary>
+		/// <summary> Creates a new parameters object. </summary>
 		CwclBluetoothGattServerClientParams();
 		/// <summary> Frees the object. </summary>
 		virtual ~CwclBluetoothGattServerClientParams();
@@ -7209,7 +7146,7 @@ namespace wclBluetooth
 		void RemoveCharacteristic(CwclGattLocalCharacteristic* const Characteristic);
 
 	protected:
-		/// <summary> The method called right after client connected. </summary>
+		/// <summary> The method is called right after the client connects. </summary>
 		/// <param name="Params"> The additional driver-specific parameters that
 		///   can be used during client initialization. Can be <c>nil</c> if
 		///   the driver specific implementation does not need this. </param>
@@ -7218,13 +7155,13 @@ namespace wclBluetooth
 		/// <seealso cref="CwclBluetoothGattServerClientParams" />
 		virtual void AfterConnect(
 			CwclBluetoothGattServerClientParams* const Params);
-		/// <summary> The method right after a client disconnected from the server
+		/// <summary> The method is called right after a client disconnected from the server
 		///   and before the client will be destroyed. </summary>
 		/// <remarks> A derived class may override this method to provide additional
 		///   finalization after client disconnected from a GATT server. </remarks>
 		virtual void AfterDisconnect();
 		
-		/// <summary> The method called right after the client subscribed to a
+		/// <summary> The method is called right after the client subscribed to a
 		///   characteristic. </summary>
 		/// <param name="Characteristic"> A
 		///   <see cref="CwclGattLocalCharacteristic" /> object represents the
@@ -7234,7 +7171,7 @@ namespace wclBluetooth
 		///   characteristic. </remarks>
 		/// <seealso cref="CwclGattLocalCharacteristic" />
 		virtual void AfterSubscribed(CwclGattLocalCharacteristic* const Characteristic);
-		/// <summary> The method called right after the client unsubscribed from a
+		/// <summary> The method is called right after the client unsubscribed from a
 		///   characteristic. </summary>
 		/// <param name="Characteristic"> A
 		///   <see cref="CwclGattLocalCharacteristic" /> object represents the
@@ -7245,22 +7182,22 @@ namespace wclBluetooth
 		/// <seealso cref="CwclGattLocalCharacteristic" />
 		virtual void AfterUnsubscribed(CwclGattLocalCharacteristic* const Characteristic);
 		
-		/// <summary> Provide a driver specific code to disconnect the client from a
+		/// <summary> Provide a driver-specific code to disconnect the client from a
 		///   server. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
-		/// <remarks> A derived class must override this method to provide a driver
-		///   specific code. </remarks>
+		/// <remarks> A derived class must override this method to provide a driver-specific
+		///   code. </remarks>
 		virtual int HalDisconnect() = 0;
 
 		/* Connection parameters. */
 		
 		/// <summary> Implements a hardware-dependent code to get the current
 		///   connection parameters. </summary>
-		/// <param name="Params"> If the function completed with success on output
+		/// <param name="Params"> If the function completes successfully, on output it
 		///   contains the current connection parameters. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method. </remarks>
@@ -7271,7 +7208,7 @@ namespace wclBluetooth
 		///   parameters. </summary>
 		/// <param name="Params"> The preferred Bluetooth LE connection parameters
 		///   type. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method. </remarks>
@@ -7282,39 +7219,39 @@ namespace wclBluetooth
 		///   parameters. </summary>
 		/// <param name="Params"> The preferred Bluetooth LE connection parameters
 		///   value. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method. </remarks>
 		/// <seealso cref="wclBluetoothLeConnectionParametersValue" />
 		virtual int HalSetConnectionParams(const wclBluetoothLeConnectionParametersValue& Params) = 0;
 
-		/// <summary> Provides a driver specific code to read the maximum
+		/// <summary> Provides a driver-specific code to read the maximum
 		///   notification size. </summary>
-		/// <param name="Size"> If the method completed with success on output
-		///   contains the maximum notification size. If the method failed the
+		/// <param name="Size"> If the method completes successfully, on output it
+		///   contains the maximum notification size. If the method fails, the
 		///   value is undefined. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
-		/// <remarks> A derived class must override this method to provide a driver
-		///   specific code. </remarks>
+		/// <remarks> A derived class must override this method to provide a driver-specific
+		///   code. </remarks>
 		virtual int HalGetMaxNotificationSize(unsigned short& Size) = 0;
 		/// <summary> Implements a hardware-dependent code to read the maximum PDU
 		///   size for the current connection. </summary>
-		/// <param name="Size"> If the method completed with success on output
+		/// <param name="Size"> If the method completes successfully, on output it
 		///   contains the maximum PDU size. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method. </remarks>
 		virtual int HalGetMaxPduSize(unsigned short& Size) = 0;
 		
-		/// <summary> Implements a hardware-dependent code to reads the Bluetooth LE
+		/// <summary> Implements a hardware-dependent code to read the Bluetooth LE
 		///   physical layer (PHY) information. </summary>
-		/// <param name="Info"> If the method completed with success on output
+		/// <param name="Info"> If the method completes successfully, on output it
 		///   contains the connection PHY information. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method. </remarks>
@@ -7322,12 +7259,12 @@ namespace wclBluetooth
 		virtual int HalGetConnectionPhyInfo(wclBluetoothLeConnectionPhy& Info) = 0;
 		
 	public:
-		/// <summary> Creates new client object. </summary>
+		/// <summary> Creates a new client object. </summary>
 		/// <param name="Address"> The client's address. If the <c>Address</c> is
-		///   <c>0</c> the <see cref="wclEInvalidArgument" /> raises. </param>
+		///   <c>0</c> the <see cref="wclEInvalidArgument" /> is raised. </param>
 		/// <param name="Connection"> The <see cref="CwclGattServerConnection" />
 		///   object that owns the client. If the <c>Connection</c> is <c>nil</c>
-		///   the <see cref="wclEInvalidArgument" /> exception raises. </param>
+		///   the <see cref="wclEInvalidArgument" /> exception is raised. </param>
 		/// <remarks> An application must not create the objects of this class
 		///   directly. </remarks>
 		/// <seealso cref="CwclGattServerConnection" />
@@ -7340,26 +7277,26 @@ namespace wclBluetooth
 		virtual ~CwclGattServerClient();
 
 		/// <summary> Disconnects the client from a server. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Disconnect();
 
 		/// <summary> Gets the current connection parameters. </summary>
-		/// <param name="Params"> If the function completed with success on output
+		/// <param name="Params"> If the function completes successfully, on output it
 		///   contains the current connection parameters. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> This feature is supported with <c>Microsoft</c> Bluetooth
 		///   drivers on <c>Windows 11</c> and above. </remarks>
 		/// <seealso cref="wclBluetoothLeConnectionParameters" />
 		int GetConnectionParams(wclBluetoothLeConnectionParameters& Params);
-		/// <summary> Request the connection parameters change to the specified
+		/// <summary> Requests the connection parameters change to the specified
 		///   preferred connection parameters. </summary>
 		/// <param name="Params"> The preferred Bluetooth LE connection parameters
 		///   type. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> When performing firmware updates, higher throughput is
@@ -7376,57 +7313,57 @@ namespace wclBluetooth
 		///   connections concurrently, and reduces power usage on both the host OS
 		///   and on the peripheral device. </para>
 		///   <para> If the connection parameters were changed successfully the
-		///   <c>OnConnectionParamsChanged</c> even fires. </para>
+		///   <c>OnConnectionParamsChanged</c> event fires. </para>
 		///   <para> This feature is supported with <c>Microsoft</c> Bluetooth
 		///   drivers on <c>Windows 11</c> and above. </para> </remarks>
 		/// <seealso cref="wclBluetoothLeConnectionParametersType" />
 		int SetConnectionParams(const wclBluetoothLeConnectionParametersType Params);
-		/// <summary> Request the connection parameters change to the specified
+		/// <summary> Requests the connection parameters change to the specified
 		///   preferred connection parameters. </summary>
 		/// <param name="Params"> The preferred Bluetooth LE connection parameters
 		///   value. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks><para> If the connection parameters were changed successfully
-		///   the <c>OnConnectionParamsChanged</c> even fires. </para>
+		///   the <c>OnConnectionParamsChanged</c> event fires. </para>
 		///   <para> This feature is supported with <c>Microsoft</c> Bluetooth
 		///   drivers on <c>Windows 11</c> and above. </para> </remarks>
 		/// <seealso cref="wclBluetoothLeConnectionParametersValue" />
 		int SetConnectionParams(const wclBluetoothLeConnectionParametersValue& Params);
 		
 		/// <summary> Reads the maximum notification size. </summary>
-		/// <param name="Size"> If the method completed with success on output
-		///   contains the maximum notification size. If the method failed the
+		/// <param name="Size"> If the method completes successfully, on output it
+		///   contains the maximum notification size. If the method fails, the
 		///   value is undefined. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetMaxNotificationSize(unsigned short& Size);
 		/// <summary> Reads the maximum PDU size for the current
 		///   connection. </summary>
-		/// <param name="Size"> If the method completed with success on output
+		/// <param name="Size"> If the method completes successfully, on output it
 		///   contains the maximum PDU size. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
-		/// <remarks> The PDU size includes header and payload. For example if
-		///   PDU size is 23 bytes the allowed payload is 20 bytes. </remarks>
+		/// <remarks> The PDU size includes header and payload. For example, if
+		///   the PDU size is 23 bytes, the allowed payload is 20 bytes. </remarks>
 		int GetMaxPduSize(unsigned short& Size);
 		/// <summary> Reads the maximum payload size for the current
 		///   connection. </summary>
-		/// <param name="Size"> If the method completed with success on output
+		/// <param name="Size"> If the method completes successfully, on output it
 		///   contains the maximum payload size. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetMaxPayloadSize(unsigned short& Size);
 
 		/// <summary> Reads the Bluetooth LE physical layer (PHY)
 		///   information. </summary>
-		/// <param name="Info"> If the method completed with success on output
+		/// <param name="Info"> If the method completes successfully, on output it
 		///   contains the connection PHY information. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> This feature is supported on Windows 11 and above. </remarks>
@@ -7442,9 +7379,9 @@ namespace wclBluetooth
 
 		/// <summary> Gets the subscribed characteristic by its index. </summary>
 		/// <param name="Index"> The characteristic's index. The <c>Index</c>
-		///   parameter must be in range between <c>0</c> and <c>Count - 1</c>.
+		///   parameter must be in the range between <c>0</c> and <c>Count - 1</c>.
 		///   If the <c>Index</c> is out of range the
-		///   <see cref="wclEInvalidArgument" /> exception raises. </param>
+		///   <see cref="wclEInvalidArgument" /> exception is raised. </param>
 		/// <returns> The <see cref="CwclGattLocalCharacteristic" /> object. </returns>
 		/// <seealso cref="CwclGattLocalCharacteristic" />
 		/// <exception cref="wclEInvalidArgument"></exception>
@@ -7483,7 +7420,7 @@ namespace wclBluetooth
 		__declspec(property(get = GetSubscribed)) bool Subscribed;
 	};
 
-	/// <summary> The "virtual" connection for the Bluetooth GATT Server </summary>
+	/// <summary> The "virtual" connection for the Bluetooth GATT Server. </summary>
 	/// <remarks> An application must not create or use this class directly.
 	///   Instead of that an application must use high-level Bluetooth
 	///   components. </remarks>
@@ -7522,8 +7459,8 @@ namespace wclBluetooth
 
 		/* Clients management. */
 		
-		// Adds the client with given address to the clients list. Returns true
-		// if client was created and added. Returns false if client was not created
+		// Adds the client with the given address to the clients list. Returns true
+		// if the client was created and added. Returns false if the client was not created
 		// but found in the list or if the client was not found and was not found in
 		// the list. If the client was added or found the Client parameter is the
 		// client object.
@@ -7537,10 +7474,10 @@ namespace wclBluetooth
 		// object!!!
 		CwclGattServerClient* RemoveClient(const __int64 Address);
 		
-		// Called when connect/read/write/subscribe event received to simulate (or
-		// process real) connection. Not all drivers provide event (in fact, no one
+		// Called when a connect/read/write/subscribe event is received to simulate (or
+		// process real) connection. Not all drivers provide event (in fact, none
 		// does) when remote client connected to the server. So we have to emulate
-		// this. To do that we use read/write/subscribe events. Returns new
+		// this. To do that we use read/write/subscribe events. Returns a new
 		// GATT server client object that can be used in other events.
 		CwclGattServerClient* ClientConnected(const __int64 Address,
 			CwclBluetoothGattServerClientParams* const Params);
@@ -7550,8 +7487,8 @@ namespace wclBluetooth
 	protected:
 		/* Internal methods. */
 		
-		/// <summary> The method called when a new notification message
-		///   received. </summary>
+		/// <summary> The method is called when a new notification message
+		///   is received. </summary>
 		/// <param name="Message"> A <see cref="CwclMessage" /> object
 		///   represents a notification message. </param>
 		/// <remarks> <para> This method is for internal use only. </para>
@@ -7574,12 +7511,12 @@ namespace wclBluetooth
 		virtual void DoClientDisconnected(CwclGattServerClient* const Client);
 		/// <summary> Fires the <c>OnConnectionParamsChanged</c> event. </summary>
 		/// <param name="Client"> The <see cref="CwclGattServerClient" /> object
-		///   that represents a disconnected client. </param>
+		///   that represents a GATT server client. </param>
 		/// <seealso cref="CwclGattServerClient" />
 		virtual void DoConnectionParamsChanged(CwclGattServerClient* const Client);
 		/// <summary> Fires the <c>OnConnectionPhyChanged</c> event. </summary>
 		/// <param name="Client"> The <see cref="CwclGattServerClient" /> object
-		///   that represents a disconnected client. </param>
+		///   that represents a GATT server client. </param>
 		/// <seealso cref="CwclGattServerClient" />
 		virtual void DoConnectionPhyChanged(CwclGattServerClient* const Client);
 		/// <summary> Fires the <c>OnMaxPduSizeChanged</c> event. </summary>
@@ -7612,8 +7549,8 @@ namespace wclBluetooth
 		/// <summary> Fires the <c>OnSubscribed</c> event. </summary>
 		/// <param name="Client"> The <see cref="CwclGattServerClient" /> object
 		///   that subscribed. </param>
-		/// <param name="Characteristic"> The characteristic object for which writes
-		///   is executing. </param>
+		/// <param name="Characteristic"> The characteristic object for which the subscription
+		///   is being executed. </param>
 		/// <seealso cref="CwclGattServerClient" />
 		/// <seealso cref="CwclGattLocalCharacteristic" />
 		virtual void DoSubscribed(CwclGattServerClient* const Client,
@@ -7621,8 +7558,8 @@ namespace wclBluetooth
 		/// <summary> Fires the <c>OnUnsubscribed</c> event. </summary>
 		/// <param name="Client"> The <see cref="CwclGattServerClient" /> object
 		///   that unsubscribed. </param>
-		/// <param name="Characteristic"> The characteristic object for which writes
-		///   is executing. </param>
+		/// <param name="Characteristic"> The characteristic object for which the subscription
+		///   is being executed. </param>
 		/// <seealso cref="CwclGattServerClient" />
 		/// <seealso cref="CwclGattLocalCharacteristic" />
 		virtual void DoUnsubscribed(CwclGattServerClient* const Client,
@@ -7643,44 +7580,44 @@ namespace wclBluetooth
 		
 		/* HAL methods. */
 		
-		/// <summary> Implements a driver specific code to initialize Bluetooth LE
+		/// <summary> Implements a driver-specific code to initialize Bluetooth LE
 		///   GATT Server. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
-		///   driver specific code. </remarks>
+		///   driver-specific code. </remarks>
 		virtual int HalInitialize() = 0;
-		/// <summary> Implements a driver specific code to uninitialize Bluetooth LE
+		/// <summary> Implements a driver-specific code to uninitialize Bluetooth LE
 		///   GATT Server. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
-		///   driver specific code. </remarks>
+		///   driver-specific code. </remarks>
 		virtual int HalUninitialize() = 0;
 		
-		/// <summary> Creates a driver specific local GATT service
+		/// <summary> Creates a driver-specific local GATT service
 		///   object. </summary>
 		/// <param name="Uuid"> The service's UUID. </param>
-		/// <param name="Service"> If the function completed with success this
-		///   parameter includes just create local GATT service object. </param>
-		/// <returns> If the function succeed the return value is
+		/// <param name="Service"> If the function completes successfully this
+		///   parameter includes the just created local GATT service object. </param>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
-		///   driver specific code. </remarks>
+		///   driver-specific code. </remarks>
 		/// <seealso cref="wclGattUuid" />
 		/// <seealso cref="CwclGattLocalService" />
 		virtual int HalCreateService(const wclGattUuid& Uuid, CwclGattLocalService*& Service) = 0;
-		/// <summary> Creates a driver specific GATT server client
+		/// <summary> Creates a driver-specific GATT server client
 		///   object. </summary>
 		/// <param name="Address"> The client's address. </param>
-		/// <returns> If the method completed with success the returning value is
+		/// <returns> If the method completes successfully, the return value is
 		///   just created <see cref="CwclGattServerClient" /> object. If the method
-		///   failed the returning value is <c>nil</c>. </returns>
+		///   failed the return value is <c>NULL</c>. </returns>
 		/// <remarks> A derived class must override this method to provide
-		///   driver specific code. </remarks>
+		///   driver-specific code. </remarks>
 		/// <seealso cref="CwclGattServerClient" />
 		virtual CwclGattServerClient* HalCreateClient(const __int64 Address) = 0;
 		
@@ -7698,7 +7635,7 @@ namespace wclBluetooth
 		virtual ~CwclGattServerConnection();
 		
 		/// <summary> Starts the Bluetooth LE GATT Server. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> This feature is supported on Windows 10 and above with the Microsoft
@@ -7706,7 +7643,7 @@ namespace wclBluetooth
 		///   Bluetooth drivers. </remarks>
 		int Start();
 		/// <summary> Stops the Bluetooth LE GATT Server. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> This feature is supported on Windows 10 with the Microsoft
@@ -7714,26 +7651,26 @@ namespace wclBluetooth
 		///   Bluetooth drivers. </remarks>
 		int Stop();
 		
-		/// <summary> Creates new local GATT service and adds it to the services
+		/// <summary> Creates a new local GATT service and adds it to the services
 		///   list. </summary>
 		/// <param name="Uuid"> The service's UUID. </param>
-		/// <param name="Service"> If the function completed with success this
+		/// <param name="Service"> If the function completes successfully this
 		///   parameter receives a just created GATT local service object. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclGattUuid" />
 		/// <seealso cref="CwclGattLocalService" />
 		int AddService(const wclGattUuid& Uuid, CwclGattLocalService*& Service);
 		/// <summary> Clears the local services list. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int ClearServices();
-		/// <summary> Deletes the service with given index. </summary>
+		/// <summary> Deletes the service with the given index. </summary>
 		/// <param name="Index"> The service's index. The parameter must be in range
 		///   between 0 and ServicesCount - 1. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int DeleteService(const size_t Index);
@@ -7748,7 +7685,7 @@ namespace wclBluetooth
 		/// <summary> Gets the GATT server client by its index. </summary>
 		/// <param name="Index"> The client's index. The parameter must be in range
 		///   between 0 and ClientsCount - 1. If the parameter is out of range the
-		///   <see cref="wclEInvalidArgument" /> exception raises. </param>
+		///   <see cref="wclEInvalidArgument" /> exception is raised. </param>
 		/// <returns> The GATT server client object. </returns>
 		/// <seealso cref="CwclGattServerClient" />
 		/// <exception cref="wclEInvalidArgument"></exception>
@@ -7780,18 +7717,18 @@ namespace wclBluetooth
 		/// <summary> Gets the local GATT service by its index. </summary>
 		/// <param name="Index"> The service's index. The parameter must be in range
 		///   between 0 and ServicesCount - 1. If the parameter is out of range the
-		///   <see cref="wclEInvalidArgument" /> exception raises. </param>
+		///   <see cref="wclEInvalidArgument" /> exception is raised. </param>
 		/// <returns> The local GATT service object. </returns>
-		/// <remarks> If server has not been initialized the
-		///   <see cref="wclEGattServer" /> exception raises. </remarks>
+		/// <remarks> If the server has not been initialized the
+		///   <see cref="wclEGattServer" /> exception is raised. </remarks>
 		/// <seealso cref="CwclGattLocalService" />
 		/// <exception cref="wclEInvalidArgument"></exception>
 		/// <exception cref="wclEGattServer"></exception>
 		CwclGattLocalService* GetServices(const size_t Index) const;
 		/// <summary> Gets the local GATT service by its index. </summary>
 		/// <value> The local GATT service object. </value>
-		/// <remarks> If server has not been initialized the
-		///   <see cref="wclEGattServer" /> exception raises. </remarks>
+		/// <remarks> If the server has not been initialized the
+		///   <see cref="wclEGattServer" /> exception is raised. </remarks>
 		/// <seealso cref="CwclGattLocalService" />
 		/// <exception cref="wclEInvalidArgument"></exception>
 		/// <exception cref="wclEGattServer"></exception>
@@ -7804,21 +7741,21 @@ namespace wclBluetooth
 		/// <value> The services count. </value>
 		__declspec(property(get = GetServicesCount)) size_t ServicesCount;
 		
-		/// <summary> The event fires when a client connected to the
+		/// <summary> The event fires when a client has connected to the
 		///   server. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Client"> The <see cref="CwclGattServerClient" /> object that
 		///   represents a GATT server client. </param>
 		/// <seealso cref="CwclGattServerClient" />
 		wclGattServerClientEvent(OnClientConnected);
-		/// <summary> The event fires when a client disconnected from
+		/// <summary> The event fires when a client has disconnected from
 		///   the server. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Client"> The <see cref="CwclGattServerClient" /> object that
 		///   represents a GATT server client. </param>
 		/// <seealso cref="CwclGattServerClient" />
 		wclGattServerClientEvent(OnClientDisconnected);
-		/// <summary> The event fires when the connection parameters changed. </summary>
+		/// <summary> The event fires when the connection parameters have changed. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Client"> The <see cref="CwclGattServerClient" /> object that
 		///   represents a GATT server client. </param>
@@ -7829,7 +7766,7 @@ namespace wclBluetooth
 		///   <c>Windows 11</c> and above. </para> </remarks>
 		/// <seealso cref="CwclGattServerClient" />
 		wclGattServerClientEvent(OnConnectionParamsChanged);
-		/// <summary> The event fires when the connection PHY changed. </summary>
+		/// <summary> The event fires when the connection PHY has changed. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Client"> The <see cref="CwclGattServerClient" /> object that
 		///   represents a GATT server client. </param>
@@ -7840,14 +7777,14 @@ namespace wclBluetooth
 		///   drivers on <c>Windows 11</c> and above. </para> </remarks>
 		/// <seealso cref="CwclGattServerClient" />
 		wclGattServerClientEvent(OnConnectionPhyChanged);
-		/// <summary> The event fires when maximum PDU size changed for the
+		/// <summary> The event fires when the maximum PDU size has changed for the
 		///   connected client. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Client"> The <see cref="CwclGattServerClient" /> object that
 		///   represents a GATT server client. </param>
 		/// <seealso cref="CwclGattServerClient" />
 		wclGattServerClientEvent(OnMaxPduSizeChanged);
-		/// <summary> The event fires when a maximum notification size of a
+		/// <summary> The event fires when the maximum notification size of a
 		///   subscribed client has been changed. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Client"> The <see cref="CwclGattServerClient" /> object that
@@ -7855,16 +7792,16 @@ namespace wclBluetooth
 		/// <seealso cref="CwclGattServerClient" />
 		wclGattServerClientEvent(OnNotificationSizeChanged);
 		/// <summary> The event fires when a remote GATT client requests
-		///   characteristic's data read. </summary>
+		///   a characteristic data read. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Client"> The <see cref="CwclGattServerClient" /> object that
 		///   requested read. </param>
-		/// <param name="Characteristic"> The characteristic object for which writes
-		///   is executing. </param>
+		/// <param name="Characteristic"> The characteristic object for which the read
+		///   is being executed. </param>
 		/// <param name="Request"> The GATT read request object. </param>
 		/// <seealso cref="CwclGattServerClient" />
 		/// <seealso cref="CwclGattLocalCharacteristic" />
-		/// <seealso cref="TwclGattLocalCharacteristicReadRequest" />
+		/// <seealso cref="wclGattLocalCharacteristicReadRequest" />
 		wclGattLocalCharacteristicReadEvent(OnRead);
 		/// <summary> The event fires when the Bluetooth LE GATT Server has been
 		///   successfully started. </summary>
@@ -7875,22 +7812,22 @@ namespace wclBluetooth
 		/// <param name="Sender"> The object that initiated the event. </param>
 		wclNotifyEvent(OnStopped);
 		/// <summary> The event fires when a remote GATT client subscribes to the
-		///   characteristic changes notifications or indications. </summary>
+		///   characteristic change notifications or indications. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Client"> The <see cref="CwclGattServerClient" /> object that
 		///   subscribed or unsubscribed. </param>
-		/// <param name="Characteristic"> The characteristic object for which writes
-		///   is executing. </param>
+		/// <param name="Characteristic"> The characteristic object to which the client
+		///   subscribed. </param>
 		/// <seealso cref="CwclGattServerClient" />
 		/// <seealso cref="CwclGattLocalCharacteristic" />
 		wclGattLocalCharacteristicSubscribedClientsChangedEvent(OnSubscribed);
 		/// <summary> The event fires when a remote GATT client unsubscribes from
-		///   the characteristic changes notifications or indications. </summary>
+		///   the characteristic change notifications or indications. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Client"> The <see cref="CwclGattServerClient" /> object that
 		///   subscribed or unsubscribed. </param>
-		/// <param name="Characteristic"> The characteristic object for which writes
-		///   is executing. </param>
+		/// <param name="Characteristic"> The characteristic object to which the client
+		///   subscribed. </param>
 		/// <seealso cref="CwclGattServerClient" />
 		/// <seealso cref="CwclGattLocalCharacteristic" />
 		wclGattLocalCharacteristicSubscribedClientsChangedEvent(OnUnsubscribed);
@@ -7899,12 +7836,12 @@ namespace wclBluetooth
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Client"> The <see cref="CwclGattServerClient" /> object that
 		///   requested write. </param>
-		/// <param name="Characteristic"> The characteristic object for which writes
-		///   is executing. </param>
+		/// <param name="Characteristic"> The characteristic object for which the write
+		///   is being executed. </param>
 		/// <param name="Request"> The GATT characteristic write request object. </param>
 		/// <seealso cref="CwclGattServerClient" />
 		/// <seealso cref="CwclGattLocalCharacteristic" />
-		/// <seealso cref="TwclGattLocalCharacteristicWriteRequest" />
+		/// <seealso cref="wclGattLocalCharacteristicWriteRequest" />
 		wclGattLocalCharacteristicWriteEvent(OnWrite);
 	};
 
@@ -8005,8 +7942,8 @@ namespace wclBluetooth
 		///   the selected scan parameters type. </param>
 		void GetScanParamValues(unsigned short& Interval, unsigned short& Window);
 		
-		/// <summary> The method called when a new notification message
-		///   received. </summary>
+		/// <summary> The method is called when a new notification message
+		///   is received. </summary>
 		/// <param name="Message"> A <see cref="CwclMessage" /> object
 		///   represents a notification message. </param>
 		/// <remarks> <para> This method is for internal use only. </para>
@@ -8023,7 +7960,7 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="Appearance"> The Bluetooth LE device appearance
 		///   value. </param>
@@ -8035,7 +7972,7 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="Name"> The Bluetooth LE advertiser's name. </param>
 		/// <param name="PacketType"> The Bluetooth LE advertisement data packet
@@ -8053,7 +7990,7 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="AddressType"> The Bluetooth LE address type. </param>
 		/// <param name="TxPower"> The received transmit power of the
@@ -8077,7 +8014,7 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="DataType"> The frame's data type. </param>
 		/// <param name="Data"> The frame's raw bytes data. If there is no data the
@@ -8091,10 +8028,10 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="Data"> The frame's raw bytes data. If there is no data the
-		///   value is <c>nil</c>. </param>
+		///   value is <c>NULL</c>. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 		virtual void DoAdvertisementReceived(const __int64 Address, const __int64 Timestamp,
 			const char Rssi, const wclBluetoothLeAdvertisementFrameRawData& Data);
@@ -8102,9 +8039,9 @@ namespace wclBluetooth
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="Uuid"> The 16 bit service UUID. </param>
+		/// <param name="Uuid"> The 16-bit service UUID. </param>
 		/// <param name="Data"> The service data. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 		virtual void DoAdvertisementService16DataFrame(const __int64 Address, const __int64 Timestamp,
@@ -8113,9 +8050,9 @@ namespace wclBluetooth
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="Uuid"> The 32 bit service UUID. </param>
+		/// <param name="Uuid"> The 32-bit service UUID. </param>
 		/// <param name="Data"> The service data. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 		virtual void DoAdvertisementService32DataFrame(const __int64 Address, const __int64 Timestamp,
@@ -8124,9 +8061,9 @@ namespace wclBluetooth
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="Uuid"> The 128 bit service UUID. </param>
+		/// <param name="Uuid"> The 128-bit service UUID. </param>
 		/// <param name="Data"> The service data. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 		virtual void DoAdvertisementService128DataFrame(const __int64 Address, const __int64 Timestamp,
@@ -8136,9 +8073,9 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="Uuid"> The 16 bit service UUID. </param>
+		/// <param name="Uuid"> The 16-bit service UUID. </param>
 		virtual void DoAdvertisementServiceSol16Frame(const __int64 Address, const __int64 Timestamp,
 			const char Rssi, const unsigned short Uuid);
 		/// <summary> Fires the <c>OnServiceSol32Frame</c> event. </summary>
@@ -8146,9 +8083,9 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="Uuid"> The 32 bit service UUID. </param>
+		/// <param name="Uuid"> The 32-bit service UUID. </param>
 		virtual void DoAdvertisementServiceSol32Frame(const __int64 Address, const __int64 Timestamp,
 			const char Rssi, const unsigned long Uuid);
 		/// <summary> Fires the <c>OnServiceSol128Frame</c> event. </summary>
@@ -8156,9 +8093,9 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="Uuid"> The 128 bit service UUID. </param>
+		/// <param name="Uuid"> The 128-bit service UUID. </param>
 		virtual void DoAdvertisementServiceSol128Frame(const __int64 Address, const __int64 Timestamp,
 			const char Rssi, const GUID& Uuid);
 		/// <summary> Fires the <c>OnAdvertisementTxPowerLevelFrame</c> event. </summary>
@@ -8166,9 +8103,9 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="TxPower"> The TX power level in range from -127 to 128
+		/// <param name="TxPower"> The TX power level in the range from -127 to 128
 		///   dBm. </param>
 		virtual void DoAdvertisementTxPowerLevelFrame(const __int64 Address, const __int64 Timestamp,
 			const char Rssi, const char TxPower);
@@ -8177,7 +8114,7 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="Uuid"> The advertised UUID value. </param>
 		virtual void DoAdvertisementUuidFrame(const __int64 Address, const __int64 Timestamp,
@@ -8187,14 +8124,14 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="CompanyId"> The beacon's manufacturer ID as defined in the
 		///   Bluetooth SIG Assigned Numbers. </param>
 		/// <param name="Major"> The beacon's Major value. </param>
 		/// <param name="Minor"> The beacon's Minor value. </param>
 		/// <param name="Uuid"> The beacon's UUID. </param>
-		/// <param name="TxRssi"> The beacon's RSSI value in dBm at range between
+		/// <param name="TxRssi"> The beacon's RSSI value in dBm in the range between
 		///   -100 dBm and +20 dBm at 1 dBm resolution measured at 1 meter
 		///   distance. </param>
 		/// <param name="Reserved"> A 1-byte value from 0x00 to 0xFF. Interpretation
@@ -8245,7 +8182,7 @@ namespace wclBluetooth
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementInfo" />
-		/// <seealso cref="wclBluetoothLeAppleHeySiriFrameData" />
+		/// <seealso cref="wclBluetoothLeAppleHandoffFrameData" />
 		virtual void DoAppleHandoffFrame(const wclBluetoothLeAdvertisementInfo& Info,
 			const wclBluetoothLeAppleHandoffFrameData& Data);
 		/// <summary> Fires the <c>OnAppleHeySiriFrame</c> event. </summary>
@@ -8325,7 +8262,7 @@ namespace wclBluetooth
 		/// <param name="Address"> The drone's MAC address. </param>
 		/// <param name="Timestamp"> The message's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="Raw"> The raw DRI ASD messages data. </param>
 		virtual void DoDriAsdMessage(const __int64 Address, const __int64 Timestamp,
@@ -8335,7 +8272,7 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="AdvCnt"> The running count of advertisement frames of all
 		///   types emitted by the beacon since power-up or reboot, useful for
@@ -8349,7 +8286,7 @@ namespace wclBluetooth
 		///   time since beacon power-up or reboot. If this value is reset (e.g. on
 		///   a reboot), the AdvCnt count field is also reset. </param>
 		/// <param name="Temp"> The beacon temperature in degrees Celsius sensed by
-		///   the beacon. If not supported the value is -128 °C. </param>
+		///   the beacon. If not supported the value is -128 deg CC. </param>
 		/// <param name="Data"> The additional frame data. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 		virtual void DoEddystoneTlmFrame(const __int64 Address, const __int64 Timestamp,
@@ -8361,9 +8298,9 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="TxRssi"> The beacon's RSSI value in dBm at range between
+		/// <param name="TxRssi"> The beacon's RSSI value in dBm in the range between
 		///   -100 dBm and +20 dBm at 1 dBm resolution measured at 0 meter
 		///   distance. </param>
 		/// <param name="Uuid"> The Eddystone ID: 10 bytes - Namespace ID and 6
@@ -8378,9 +8315,9 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="TxRssi"> The beacon's RSSI value in dBm at range between
+		/// <param name="TxRssi"> The beacon's RSSI value in dBm in the range between
 		///   -100 dBm and +20 dBm at 1 dBm resolution measured at 0 meter
 		///   distance. </param>
 		/// <param name="Url"> The Eddystone URL. </param>
@@ -8391,12 +8328,12 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="CompanyId"> The beacon's manufacturer ID as defined in the
 		///   Bluetooth SIG Assigned Numbers. </param>
 		/// <param name="Data"> The frame raw data. The value can be <c>NULL</c> if
-		///   there is no any data available in the frame. </param>
+		///   there is no data available in the frame. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 		virtual void DoManufacturerRawFrame(const __int64 Address, const __int64 Timestamp,
 			const char Rssi, const unsigned short CompanyId,
@@ -8406,7 +8343,7 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="ScenarioType"> The beacon scenario. </param>
 		/// <param name="Version"> The protocol version. </param>
@@ -8441,7 +8378,7 @@ namespace wclBluetooth
 
 		/// <summary> Implements a hardware-dependent code to start Bluetooth LE
 		///   Beacon monitoring. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -8449,7 +8386,7 @@ namespace wclBluetooth
 		virtual int HalStart() = 0;
 		/// <summary> Implements a hardware-dependent code to stop Bluetooth LE
 		///   Beacon monitoring. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -8472,7 +8409,7 @@ namespace wclBluetooth
 		/// <summary> Starts monitoring for Bluetooth LE Beacons. </summary>
 		/// <param name="AllowExtendedAdvertisements"> Set this parameter to
 		///   <c>True</c> to enable receiving advertisements of the Extended
-		///   Advertising format can be received. If this parameter set to
+		///   Advertising format. If this parameter is set to
 		///   <c>True</c> and a hardware or OS does not support Extended
 		///   Advertisements the
 		///   <see cref="WCL_E_BLUETOOTH_LE_EXT_ADV_NOT_SUPPORTED" /> error will
@@ -8482,13 +8419,13 @@ namespace wclBluetooth
 		/// <param name="ScanParametersType"> Specifies the Bluetooth LE scan
 		///   parameters type. </param>
 		/// <param name="ScanInterval"> Specifies the Bluetooth LE scan in
-		///   <c>0.625ms</c> units. The value must be in range between <c>4</c> and
+		///   <c>0.625ms</c> units. The value must be in the range between <c>4</c> and
 		///   <c>16384</c>. </param>
 		/// <param name="ScanWindow"> Specifies the Bluetooth LE scan window in
-		///   <c>0.625ms</c> units. The value must be in range between <c>4</c> and
-		///   <c>16384</c>. The scan window must be less or equal to
+		///   <c>0.625ms</c> units. The value must be in the range between <c>4</c> and
+		///   <c>16384</c>. The scan window must be less than or equal to
 		///   the <c>ScanInterval</c>. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclBluetoothLeScanningMode" />
@@ -8498,7 +8435,7 @@ namespace wclBluetooth
 			const wclBluetoothLeScanParametersType ScanParametersType,
 			const unsigned short ScanInterval, const unsigned short ScanWindow);
 		/// <summary> Stops monitoring for Bluetooth LE Beacons. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> This feature is supported on Windows 10 with the Microsoft
@@ -8524,12 +8461,12 @@ namespace wclBluetooth
 		__declspec(property(get = GetRadio)) CwclBluetoothRadio* Radio;
 
 		/// <summary> Gets the Extended Advertisement receiving flag. </summary>
-		/// <returns> <c>true</c> if the receiving the Extended Advertisement is
-		///   enabled. <c>false</c> otherwise. </returns>
+		/// <returns> <c>True</c> if receiving the Extended Advertisement is
+		///   enabled. <c>False</c> otherwise. </returns>
 		bool GetAllowExtendedAdvertisements() const;
 		/// <summary> Gets the Extended Advertisement receiving flag. </summary>
-		/// <value> <c>true</c> if the receiving the Extended Advertisement is
-		///   enabled. <c>false</c> otherwise. </value>
+		/// <value> <c>True</c> if receiving the Extended Advertisement is
+		///   enabled. <c>False</c> otherwise. </value>
 		__declspec(property(get = GetAllowExtendedAdvertisements)) bool AllowExtendedAdvertisements;
 
 		/// <summary> Gets the current scanning mode. </summary>
@@ -8565,12 +8502,12 @@ namespace wclBluetooth
 		__declspec(property(get = GetScanWindow)) unsigned short ScanWindow;
 
 		/// <summary> The event fires when an appearance advertisement frame
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="Appearance"> The Bluetooth LE device appearance
 		///   value. </param>
@@ -8582,7 +8519,7 @@ namespace wclBluetooth
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="Name"> The Bluetooth LE advertiser's name. </param>
 		/// <param name="PacketType"> The Bluetooth LE advertisement data packet
@@ -8599,7 +8536,7 @@ namespace wclBluetooth
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="AddressType"> The Bluetooth LE address type. </param>
 		/// <param name="TxPower"> The received transmit power of the
@@ -8620,7 +8557,7 @@ namespace wclBluetooth
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="DataType"> The frame's data type. </param>
 		/// <param name="Data"> The frame's raw bytes data. If there is no data the
@@ -8628,119 +8565,119 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 		wclBluetoothLeAdvertisementRawFrameEvent(OnAdvertisementRawFrame);
 		/// <summary> The event fires when any Bluetooth LE advertisement frame
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="Data"> The frame's raw bytes data. If there is no data the
-		///   value is <c>nil</c>. </param>
+		///   value is <c>NULL</c>. </param>
 		/// <remarks> Unlike the <c>OnAdvertisementRawFrame</c> and the
-		///   <c>OnManufacturerRawFrame</c> this even fires for any Bluetooth LE
+		///   <c>OnManufacturerRawFrame</c> this event fires for any Bluetooth LE
 		///   advertisement and contains unparsed raw frame data. </remarks>
 		/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 		wclBluetoothLeAdvertisementReceivedEvent(OnAdvertisementReceived);
-		/// <summary> The event fires when a Bluetooth LE 16 bit Service Data
-		///   advertisement frame received. </summary>
+		/// <summary> The event fires when a Bluetooth LE 16-bit Service Data
+		///   advertisement frame is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="Uuid"> The 16 bit service UUID. </param>
+		/// <param name="Uuid"> The 16-bit service UUID. </param>
 		/// <param name="Data"> The service data. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 		wclBluetoothLeAdvertisementService16DataFrameEvent(OnAdvertisementService16DataFrame);
-		/// <summary> The event fires when a Bluetooth LE 32 bit Service Data
-		///   advertisement frame received. </summary>
+		/// <summary> The event fires when a Bluetooth LE 32-bit Service Data
+		///   advertisement frame is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="Uuid"> The 32 bits service UUID. </param>
+		/// <param name="Uuid"> The 32-bit service UUID. </param>
 		/// <param name="Data"> The service data. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 		wclBluetoothLeAdvertisementService32DataFrameEvent(OnAdvertisementService32DataFrame);
-		/// <summary> The event fires when a Bluetooth LE 128 bit Service Data
-		///   advertisement frame received. </summary>
+		/// <summary> The event fires when a Bluetooth LE 128-bit Service Data
+		///   advertisement frame is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="Uuid"> The 128 bits service UUID. </param>
+		/// <param name="Uuid"> The 128-bit service UUID. </param>
 		/// <param name="Data"> The service data. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 		wclBluetoothLeAdvertisementService128DataFrameEvent(OnAdvertisementService128DataFrame);
-		/// <summary> The event fires when a Bluetooth LE 16 bit Service
-		///   Solicitation advertisement frame received. </summary>
+		/// <summary> The event fires when a Bluetooth LE 16-bit Service
+		///   Solicitation advertisement frame is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="Uuid"> The 16 bits service UUID. </param>
+		/// <param name="Uuid"> The 16-bit service UUID. </param>
 		wclBluetoothLeAdvertisementServiceSol16FrameEvent(OnAdvertisementServiceSol16Frame);
-		/// <summary> The event fires when a Bluetooth LE 32 bit Service
-		///   Solicitation advertisement frame received. </summary>
+		/// <summary> The event fires when a Bluetooth LE 32-bit Service
+		///   Solicitation advertisement frame is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="Uuid"> The 32 bits service UUID. </param>
+		/// <param name="Uuid"> The 32-bit service UUID. </param>
 		wclBluetoothLeAdvertisementServiceSol32FrameEvent(OnAdvertisementServiceSol32Frame);
-		/// <summary> The event fires when a Bluetooth LE 128 bit Service
-		///   Solicitation advertisement frame received. </summary>
+		/// <summary> The event fires when a Bluetooth LE 128-bit Service
+		///   Solicitation advertisement frame is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="Uuid"> The 128 bits service UUID. </param>
+		/// <param name="Uuid"> The 128-bit service UUID. </param>
 		wclBluetoothLeAdvertisementServiceSol128FrameEvent(OnAdvertisementServiceSol128Frame);
 		/// <summary> The event fires when a TX power level advertisement frame
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="TxPower"> The TX power level in range from -127 to 128
+		/// <param name="TxPower"> The TX power level in the range from -127 to 128
 		///   dBm. </param>
 		wclBluetoothLeAdvertisementTxPowerLevelFrameEvent(OnAdvertisementTxPowerLevelFrame);
 		/// <summary> The event fires when an UUID advertisement frame has been
-		///   received. </summary>
+	///   received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="Uuid"> The advertised UUID value. </param>
 		wclBluetoothLeAdvertisementUuidFrameEvent(OnAdvertisementUuidFrame);
 		/// <summary> The event fires when a Bluetooth LE Alt beacon
-		///   advertisement frame received. </summary>
+		///   advertisement frame is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="CompanyId"> The beacon's manufacturer ID as defined in the
 		///   Bluetooth SIG Assigned Numbers. </param>
 		/// <param name="Major"> The beacon's Major value. </param>
 		/// <param name="Minor"> The beacon's Minor value. </param>
 		/// <param name="Uuid"> The beacon's UUID. </param>
-		/// <param name="TxRssi"> The beacon's RSSI value in dBm at range between -100
+		/// <param name="TxRssi"> The beacon's RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution measured at 1 meter
 		///   distance. </param>
 		/// <param name="Reserved"> A 1-byte value from 0x00 to 0xFF. Interpretation
@@ -8750,7 +8687,7 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 		wclBluetoothLeAltBeaconFrameEvent(OnAltBeaconFrame);
 		/// <summary> The event fires when an Apple Airdrop advertisement frame
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
@@ -8758,7 +8695,7 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothLeAppleAirdropFrameData" />
 		wclBluetoothLeAppleAirdropFrameEvent(OnAppleAirdropFrame);
 		/// <summary> The event fires when an Apple Airplay Source advertisement
-		///   frame received. </summary>
+		///   frame is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
@@ -8766,7 +8703,7 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothLeAppleAirplaySourceFrameData" />
 		wclBluetoothLeAppleAirplaySourceFrameEvent(OnAppleAirplaySourceFrame);
 		/// <summary> The event fires when an Apple Airplay Target advertisement
-		///   frame received. </summary>
+		///   frame is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
@@ -8774,7 +8711,7 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothLeAppleAirplayTargetFrameData" />
 		wclBluetoothLeAppleAirplayTargetFrameEvent(OnAppleAirplayTargetFrame);
 		/// <summary> The event fires when an Apple Airprint advertisement frame
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
@@ -8782,7 +8719,7 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothLeAppleAirprintFrameData" />
 		wclBluetoothLeAppleAirprintFrameEvent(OnAppleAirprintFrame);
 		/// <summary> The event fires when an Apple Find My advertisement frame
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
@@ -8790,7 +8727,7 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothLeAppleFindMyFrameData" />
 		wclBluetoothLeAppleFindMyFrameEvent(OnAppleFindMyFrame);
 		/// <summary> The event fires when an Apple Handoff advertisement frame
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
@@ -8798,15 +8735,15 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothLeAppleHandoffFrameData" />
 		wclBluetoothLeAppleHandoffFrameEvent(OnAppleHandoffFrame);
 		/// <summary> The event fires when an Apple Hey Siri advertisement frame
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
-		/// <seealso cref="TwclBluetoothLeAdvertisementInfo" />
+		/// <seealso cref="wclBluetoothLeAdvertisementInfo" />
 		/// <seealso cref="wclBluetoothLeAppleHeySiriFrameData" />
 		wclBluetoothLeAppleHeySiriFrameEvent(OnAppleHeySiriFrame);
 		/// <summary> The event fires when an Apple HomeKit advertisement frame
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
@@ -8814,7 +8751,7 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothLeAppleHomeKitFrameData" />
 		wclBluetoothLeAppleHomeKitFrameEvent(OnAppleHomeKitFrame);
 		/// <summary> The event fires when an Apple iBeacon advertisement frame
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
@@ -8822,7 +8759,7 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothLeAppleiBeaconFrameData" />
 		wclBluetoothLeAppleiBeaconFrameEvent(OnAppleiBeaconFrame);
 		/// <summary> The event fires when an Apple Magic Switch advertisement frame
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
@@ -8830,7 +8767,7 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothLeAppleMagicSwitchFrameData" />
 		wclBluetoothLeAppleMagicSwitchFrameEvent(OnAppleMagicSwitchFrame);
 		/// <summary> The event fires when an Apple Nearby Action advertisement
-		///   frame received. </summary>
+		///   frame is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
@@ -8838,7 +8775,7 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothLeAppleNearbyActionFrameData" />
 		wclBluetoothLeAppleNearbyActionFrameEvent(OnAppleNearbyActionFrame);
 		/// <summary> The event fires when an Apple Nearby Info advertisement frame
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
@@ -8846,23 +8783,23 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothLeAppleNearbyInfoFrameData" />
 		wclBluetoothLeAppleNearbyInfoFrameEvent(OnAppleNearbyInfoFrame);
 		/// <summary> The event fires when an Apple Proximity Pairing advertisement
-		///   frame received. </summary>
+		///   frame is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementInfo" />
 		/// <seealso cref="wclBluetoothLeAppleProximityPairingFrameData" />
 		wclBluetoothLeAppleProximityPairingFrameEvent(OnAppleProximityPairingFrame);
-		/// <summary> The event fires when an Tethering Source advertisement frame
-		///   received. </summary>
+		/// <summary> The event fires when a Tethering Source advertisement frame
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementInfo" />
 		/// <seealso cref="wclBluetoothLeAppleTetheringSourceFrameData" />
 		wclBluetoothLeAppleTetheringSourceFrameEvent(OnAppleTetheringSourceFrame);
-		/// <summary> The event fires when an Tethering Target advertisement frame
-		///   received. </summary>
+		/// <summary> The event fires when a Tethering Target advertisement frame
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
@@ -8870,7 +8807,7 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothLeAppleTetheringTargetFrameData" />
 		wclBluetoothLeAppleTetheringTargetFrameEvent(OnAppleTetheringTargetFrame);
 		/// <summary> The event fires when an unknown Apple advertisement frame
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
@@ -8878,12 +8815,12 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothLeAppleUnknownFrameData" />
 		wclBluetoothLeAppleUnknownFrameEvent(OnAppleUnknownFrame);
 		/// <summary> The event fires when a Drone Remote ID ASD message
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Address"> The drone's MAC address. </param>
 		/// <param name="Timestamp"> The message's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="Raw"> The raw DRI ASD messages data. </param>
 		wclBluetoothLeDriAsdMessageEvent(OnDriAsdMessage);
@@ -8893,7 +8830,7 @@ namespace wclBluetooth
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="AdvCnt"> The running count of advertisement frames of all
 		///   types emitted by the beacon since power-up or reboot, useful for
@@ -8907,7 +8844,7 @@ namespace wclBluetooth
 		///   time since beacon power-up or reboot. If this value is reset (e.g. on
 		///   a reboot), the AdvCnt count field is also reset. </param>
 		/// <param name="Temp"> The beacon temperature in degrees Celsius sensed by
-		///   the beacon. If not supported the value is -128 °C. </param>
+		///   the beacon. If not supported the value is -128 deg CC. </param>
 		/// <param name="Data"> The additional frame data. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 		wclBluetoothLeEddystoneTlmFrameEvent(OnEddystoneTlmFrame);
@@ -8917,9 +8854,9 @@ namespace wclBluetooth
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="TxRssi"> The beacon's RSSI value in dBm at range between -100
+		/// <param name="TxRssi"> The beacon's RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution measured at 0 meter
 		///   distance. </param>
 		/// <param name="Uuid"> The Eddystone ID: 10 bytes - Namespace ID and 6
@@ -8933,9 +8870,9 @@ namespace wclBluetooth
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="TxRssi"> The beacon's RSSI value in dBm at range between -100
+		/// <param name="TxRssi"> The beacon's RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution measured at 0 meter
 		///   distance. </param>
 		/// <param name="Url"> The Eddystone URL. </param>
@@ -8946,20 +8883,20 @@ namespace wclBluetooth
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="CompanyId"> The beacon's manufacturer ID as defined in the
 		///   Bluetooth SIG Assigned Numbers. </param>
 		/// <param name="Data"> The frame raw data. The value can be <c>NULL</c> if
-		///   there is no any data available in the frame. </param>
+		///   there is no data available in the frame. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 		wclBluetoothLeManufacturerRawFrameEvent(OnManufacturerRawFrame);
-		/// <summary> The event fires when Microsoft CDP Beacon frame received. </summary>
+		/// <summary> The event fires when Microsoft CDP Beacon frame is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="ScenarioType"> The beacon scenario. </param>
 		/// <param name="Version"> The protocol version. </param>
@@ -8978,11 +8915,11 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothLeCdpBeaconExtendedDeviceStatuses" />
 		/// <seealso cref="wclBluetoothLeCdpBeaconHash" />
 		wclBluetoothLeMicrosoftCdpBeaconFrameEvent(OnMicrosoftCdpBeaconFrame);
-		/// <summary> The event fires when the Bluetooth LE beacon monitoring
+		/// <summary> The event fires when the Bluetooth LE beacon monitoring has
 		///   started. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		wclNotifyEvent(OnStarted);
-		/// <summary> The event fires when the Bluetooth LE beacon monitoring
+		/// <summary> The event fires when the Bluetooth LE beacon monitoring has
 		///   stopped. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		wclNotifyEvent(OnStopped);
@@ -9007,7 +8944,7 @@ namespace wclBluetooth
 		__declspec(property(get = GetCS)) CwclCriticalSection* CS;
 		
 	public:
-		/// <summary> Creates new Bluetooth LE advertisement object. </summary>
+		/// <summary> Creates a new Bluetooth LE advertisement object. </summary>
 		CwclBluetoothLeAdvertisement();
 		/// <summary> Frees the object. </summary>
 		virtual ~CwclBluetoothLeAdvertisement();
@@ -9032,8 +8969,8 @@ namespace wclBluetooth
 		char	FTxRssi;
 
 	public:
-		/// <summary> Creates new Bluetooth LE advertisement object. </summary>
-		/// <param name="TxRssi"> The calibrated RSSI value in dBm at range between
+		/// <summary> Creates a new Bluetooth LE advertisement object. </summary>
+		/// <param name="TxRssi"> The calibrated RSSI value in dBm in the range between
 		///   -100 dBm and +20 dBm at 1 dBm resolution measured at 1 meter
 		///   distance. </param>
 		/// <exception cref="wclEInvalidArgument"></exception>
@@ -9060,8 +8997,8 @@ namespace wclBluetooth
 		GUID			FUuid;
 		
 	public:
-		/// <summary> Creates new Bluetooth LE advertisement object. </summary>
-		/// <param name="TxRssi"> The calibrated RSSI value in dBm at range between
+		/// <summary> Creates a new Bluetooth LE advertisement object. </summary>
+		/// <param name="TxRssi"> The calibrated RSSI value in dBm in the range between
 		///   -100 dBm and +20 dBm at 1 dBm resolution measured at 1 meter
 		///   distance. </param>
 		/// <param name="Major"> The major value. </param>
@@ -9100,8 +9037,8 @@ namespace wclBluetooth
 		DISABLE_COPY(CwclBluetoothLeiBeaconAdvertisement);
 		
 	public:
-		/// <summary> Creates new Bluetooth LE advertisement object. </summary>
-		/// <param name="TxRssi"> The calibrated RSSI value in dBm at range between
+		/// <summary> Creates a new Bluetooth LE advertisement object. </summary>
+		/// <param name="TxRssi"> The calibrated RSSI value in dBm in the range between
 		///   -100 dBm and +20 dBm at 1 dBm resolution measured at 1 meter
 		///   distance. </param>
 		/// <param name="Major"> The major value. </param>
@@ -9131,8 +9068,8 @@ namespace wclBluetooth
 		unsigned short	FCompanyId;
 		
 	public:
-		/// <summary> Creates new Bluetooth LE advertisement object. </summary>
-		/// <param name="TxRssi"> The calibrated RSSI value in dBm at range between
+		/// <summary> Creates a new Bluetooth LE advertisement object. </summary>
+		/// <param name="TxRssi"> The calibrated RSSI value in dBm in the range between
 		///   -100 dBm and +20 dBm at 1 dBm resolution measured at 1 meter
 		///   distance. </param>
 		/// <param name="Major"> The major value. </param>
@@ -9161,8 +9098,8 @@ namespace wclBluetooth
 		DISABLE_COPY(CwclBluetoothLeProximityBeaconAdvertisement);
 		
 	public:
-		/// <summary> Creates new Bluetooth LE advertisement object. </summary>
-		/// <param name="TxRssi"> The calibrated RSSI value in dBm at range between
+		/// <summary> Creates a new Bluetooth LE advertisement object. </summary>
+		/// <param name="TxRssi"> The calibrated RSSI value in dBm in the range between
 		///   -100 dBm and +20 dBm at 1 dBm resolution measured at 1 meter
 		///   distance. </param>
 		/// <param name="Major"> The major value. </param>
@@ -9193,8 +9130,8 @@ namespace wclBluetooth
 		unsigned char	FReserved;
 		
 	public:
-		/// <summary> Creates new Bluetooth LE advertisement object. </summary>
-		/// <param name="TxRssi"> The calibrated RSSI value in dBm at range between
+		/// <summary> Creates a new Bluetooth LE advertisement object. </summary>
+		/// <param name="TxRssi"> The calibrated RSSI value in dBm in the range between
 		///   -100 dBm and +20 dBm at 1 dBm resolution measured at 1 meter
 		///   distance. </param>
 		/// <param name="Major"> The major value. </param>
@@ -9239,8 +9176,8 @@ namespace wclBluetooth
 		GUID	FUuid;
 		
 	public:
-		/// <summary> Creates new Bluetooth LE advertisement object. </summary>
-		/// <param name="TxRssi"> The calibrated RSSI value in dBm at range between
+		/// <summary> Creates a new Bluetooth LE advertisement object. </summary>
+		/// <param name="TxRssi"> The calibrated RSSI value in dBm in the range between
 		///   -100 dBm and +20 dBm at 1 dBm resolution measured at 1 meter
 		///   distance. </param>
 		/// <param name="Uuid"> The beacon's UUID. </param>
@@ -9278,8 +9215,8 @@ namespace wclBluetooth
 		int ParseUrl(const tstring& Value);
 		
 	public:
-		/// <summary> Creates new Bluetooth LE advertisement object. </summary>
-		/// <param name="TxRssi"> The calibrated RSSI value in dBm at range between
+		/// <summary> Creates a new Bluetooth LE advertisement object. </summary>
+		/// <param name="TxRssi"> The calibrated RSSI value in dBm in the range between
 		///   -100 dBm and +20 dBm at 1 dBm resolution measured at 1 meter
 		///   distance. </param>
 		/// <param name="Url"> The beacon's URL. </param>
@@ -9303,7 +9240,7 @@ namespace wclBluetooth
 		__declspec(property(get = GetUrl)) tstring Url;
 	};
 
-	/// <summary> The Bluetooth LE 16 bit UUID service advertisement. </summary>
+	/// <summary> The Bluetooth LE 16-bit UUID service advertisement. </summary>
 	/// <seealso cref="CwclBluetoothLeAdvertisement" />
 	class CwclBluetoothLe16ServiceAdvertisement : public CwclBluetoothLeAdvertisement
 	{
@@ -9313,8 +9250,8 @@ namespace wclBluetooth
 		unsigned short	FUuid;
 		
 	public:
-		/// <summary> Creates new Bluetooth LE advertisement object. </summary>
-		/// <param name="Uuid"> The 16 bit service's UUID. </param>
+		/// <summary> Creates a new Bluetooth LE advertisement object. </summary>
+		/// <param name="Uuid"> The 16-bit service's UUID. </param>
 		CwclBluetoothLe16ServiceAdvertisement(const unsigned short Uuid);
 		
 		/// <summary> Builds the Bluetooth LE advertisement frames array that
@@ -9326,14 +9263,14 @@ namespace wclBluetooth
 		virtual void GetFrames(wclBluetoothLeAdvertisementFrames& Frames) const override;
 		
 		/// <summary> Gets the service's UUID. </summary>
-		/// <returns> The 16 bit UUID. </returns>
+		/// <returns> The 16-bit UUID. </returns>
 		unsigned short GetUuid() const;
 		/// <summary> Gets the service's UUID. </summary>
-		/// <value> The 16 bit UUID. </value>
+		/// <value> The 16-bit UUID. </value>
 		__declspec(property(get = GetUuid)) unsigned short Uuid;
 	};
 
-	/// <summary> The Bluetooth LE 32 bit UUID service advertisement. </summary>
+	/// <summary> The Bluetooth LE 32-bit UUID service advertisement. </summary>
 	/// <seealso cref="CwclBluetoothLeAdvertisement" />
 	class CwclBluetoothLe32ServiceAdvertisement : public CwclBluetoothLeAdvertisement
 	{
@@ -9343,8 +9280,8 @@ namespace wclBluetooth
 		unsigned long	FUuid;
 		
 	public:
-		/// <summary> Creates new Bluetooth LE advertisement object. </summary>
-		/// <param name="Uuid"> The 32 bit service's UUID. </param>
+		/// <summary> Creates a new Bluetooth LE advertisement object. </summary>
+		/// <param name="Uuid"> The 32-bit service's UUID. </param>
 		CwclBluetoothLe32ServiceAdvertisement(const unsigned long Uuid);
 		
 		/// <summary> Builds the Bluetooth LE advertisement frames array that
@@ -9356,14 +9293,14 @@ namespace wclBluetooth
 		virtual void GetFrames(wclBluetoothLeAdvertisementFrames& Frames) const override;
 		
 		/// <summary> Gets the service's UUID. </summary>
-		/// <returns> The 32 bit UUID. </returns>
+		/// <returns> The 32-bit UUID. </returns>
 		unsigned long GetUuid() const;
 		/// <summary> Gets the service's UUID. </summary>
-		/// <value> The 32 bit UUID. </value>
+		/// <value> The 32-bit UUID. </value>
 		__declspec(property(get = GetUuid)) unsigned long Uuid;
 	};
 
-	/// <summary> The Bluetooth LE 128 bit UUID service advertisement. </summary>
+	/// <summary> The Bluetooth LE 128-bit UUID service advertisement. </summary>
 	/// <seealso cref="CwclBluetoothLeAdvertisement" />
 	class CwclBluetoothLe128ServiceAdvertisement : public CwclBluetoothLeAdvertisement
 	{
@@ -9373,8 +9310,8 @@ namespace wclBluetooth
 		GUID	FUuid;
 		
 	public:
-		/// <summary> Creates new Bluetooth LE advertisement object. </summary>
-		/// <param name="Uuid"> The 128 bit service's UUID. </param>
+		/// <summary> Creates a new Bluetooth LE advertisement object. </summary>
+		/// <param name="Uuid"> The 128-bit service's UUID. </param>
 		CwclBluetoothLe128ServiceAdvertisement(const GUID& Uuid);
 		
 		/// <summary> Builds the Bluetooth LE advertisement frames array that
@@ -9386,14 +9323,14 @@ namespace wclBluetooth
 		virtual void GetFrames(wclBluetoothLeAdvertisementFrames& Frames) const override;
 		
 		/// <summary> Gets the service's UUID. </summary>
-		/// <returns> The 128 bit UUID. </returns>
+		/// <returns> The 128-bit UUID. </returns>
 		GUID GetUuid() const;
 		/// <summary> Gets the service's UUID. </summary>
-		/// <value> The 128 bit UUID. </value>
+		/// <value> The 128-bit UUID. </value>
 		__declspec(property(get = GetUuid)) GUID Uuid;
 	};
 
-	/// <summary> The Bluetooth LE 16 bit UUID service advertisement. </summary>
+	/// <summary> The Bluetooth LE 16-bit UUID service advertisement. </summary>
 	/// <seealso cref="CwclBluetoothLe16ServiceAdvertisement" />
 	class CwclBluetoothLe16ServiceDataAdvertisement : public CwclBluetoothLe16ServiceAdvertisement
 	{
@@ -9403,8 +9340,8 @@ namespace wclBluetooth
 		wclBluetoothLeAdvertisementFrameRawData	FData;
 		
 	public:
-		/// <summary> Creates new Bluetooth LE advertisement object. </summary>
-		/// <param name="Uuid"> The 16 bit service's UUID. </param>
+		/// <summary> Creates a new Bluetooth LE advertisement object. </summary>
+		/// <param name="Uuid"> The 16-bit service's UUID. </param>
 		/// <param name="Data"> The service's data. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 		/// <exception cref="wclEInvalidArgument"></exception>
@@ -9429,7 +9366,7 @@ namespace wclBluetooth
 		__declspec(property(get = GetData)) wclBluetoothLeAdvertisementFrameRawData Data;
 	};
 
-	/// <summary> The Bluetooth LE 32 bit UUID service advertisement. </summary>
+	/// <summary> The Bluetooth LE 32-bit UUID service advertisement. </summary>
 	/// <seealso cref="CwclBluetoothLe32ServiceAdvertisement" />
 	class CwclBluetoothLe32ServiceDataAdvertisement : public CwclBluetoothLe32ServiceAdvertisement
 	{
@@ -9439,8 +9376,8 @@ namespace wclBluetooth
 		wclBluetoothLeAdvertisementFrameRawData	FData;
 		
 	public:
-		/// <summary> Creates new Bluetooth LE advertisement object. </summary>
-		/// <param name="Uuid"> The 32 bit service's UUID. </param>
+		/// <summary> Creates a new Bluetooth LE advertisement object. </summary>
+		/// <param name="Uuid"> The 32-bit service's UUID. </param>
 		/// <param name="Data"> The service's data. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 		/// <exception cref="wclEInvalidArgument"></exception>
@@ -9465,8 +9402,8 @@ namespace wclBluetooth
 		__declspec(property(get = GetData)) wclBluetoothLeAdvertisementFrameRawData Data;
 	};
 
-	/// <summary> The Bluetooth LE 128 bit UUID service advertisement. </summary>
-	/// <seealso cref="CwclBluetoothLe32ServiceAdvertisement" />
+	/// <summary> The Bluetooth LE 128-bit UUID service advertisement. </summary>
+	/// <seealso cref="CwclBluetoothLe128ServiceAdvertisement" />
 	class CwclBluetoothLe128ServiceDataAdvertisement : public CwclBluetoothLe128ServiceAdvertisement
 	{
 		DISABLE_COPY(CwclBluetoothLe128ServiceDataAdvertisement);
@@ -9475,8 +9412,8 @@ namespace wclBluetooth
 		wclBluetoothLeAdvertisementFrameRawData	FData;
 		
 	public:
-		/// <summary> Creates new Bluetooth LE advertisement object. </summary>
-		/// <param name="Uuid"> The 128 bit service's UUID. </param>
+		/// <summary> Creates a new Bluetooth LE advertisement object. </summary>
+		/// <param name="Uuid"> The 128-bit service's UUID. </param>
 		/// <param name="Data"> The service's data. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 		/// <exception cref="wclEInvalidArgument"></exception>
@@ -9493,7 +9430,7 @@ namespace wclBluetooth
 		
 		/// <summary> Gets the service's data. </summary>
 		/// <returns> The service's data. </returns>
-		/// <seealso cref="TwclBluetoothLeAdvertisementFrameRawData" />
+		/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 		wclBluetoothLeAdvertisementFrameRawData GetData() const;
 		/// <summary> Gets the service's data. </summary>
 		/// <value> The service's data. </value>
@@ -9512,9 +9449,9 @@ namespace wclBluetooth
 		unsigned char							FDataType;
 		
 	public:
-		/// <summary> Creates new Bluetooth LE advertisement object. </summary>
+		/// <summary> Creates a new Bluetooth LE advertisement object. </summary>
 		/// <param name="DataType"> <para> The Bluetooth LE advertisement data type.
-		///   This is one of the data type defined in the wclUUIDs. </para>
+		///   This is one of the data types defined in the wclUUIDs. </para>
 		///   <para> The following advertisement types <c>are reserved and
 		///   are not allowed</c>: </para>
 		///   <para> * Empty flags (LE_GAP_AD_TYPE_NONE [0x00]) </para>
@@ -9534,7 +9471,7 @@ namespace wclBluetooth
 		///   <para> * Incomplete List of 16-bit Service UUIDs
 		///            (LE_GAP_AD_TYPE_SERVICES_16_MORE [0x02]) </para>
 		///   <para> * Complete List of 16-bit Service Class UUIDs
-		///          * (LE_GAP_AD_TYPE_SERVICES_16_ALL [0x03]) </para>
+		///            (LE_GAP_AD_TYPE_SERVICES_16_ALL [0x03]) </para>
 		///   <para> * Incomplete List of 32-bit Service UUIDs
 		///            (LE_GAP_AD_TYPE_SERVICES_32_MORE [0x04]) </para>
 		///   <para> * Complete List of 32-bit Service Class UUIDs
@@ -9613,7 +9550,7 @@ namespace wclBluetooth
 		wclBluetoothLeAdvertisementFrameRawData	FData;
 		
 	public:
-		/// <summary> Creates new Bluetooth LE advertisement object. </summary>
+		/// <summary> Creates a new Bluetooth LE advertisement object. </summary>
 		/// <param name="CompanyId"> The manufacturer company ID. </param>
 		/// <param name="Data"> The Bluetooth LE advertisement raw data. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
@@ -9645,7 +9582,7 @@ namespace wclBluetooth
 	};
 
 	/// <summary> The Bluetooth LE custom raw advertisement. </summary>
-	/// <remarks> This class allows to build a Bluetooth LE advertisement from raw
+	/// <remarks> This class allows building a Bluetooth LE advertisement from raw
 	///   data bytes stream. </remarks>
 	/// <seealso cref="CwclBluetoothLeAdvertisement" />
 	class CwclBluetoothLeRawAdvertisement : public CwclBluetoothLeAdvertisement
@@ -9658,7 +9595,7 @@ namespace wclBluetooth
 		unsigned char GetFramesCount(const wclBluetoothLeAdvertisementFrameRawData& Data) const;
 
 	public:
-		/// <summary> Creates new Bluetooth LE advertisement object. </summary>
+		/// <summary> Creates a new Bluetooth LE advertisement object. </summary>
 		/// <param name="Data"> The Bluetooth LE advertisement raw data. </param>
 		/// <remarks> <para> The following advertisement data types <c>are reserved
 		///   and are not allowed</c>: </para>
@@ -9674,7 +9611,7 @@ namespace wclBluetooth
 		///   <para> * Incomplete List of 16-bit Service UUIDs
 		///            (LE_GAP_AD_TYPE_SERVICES_16_MORE [0x02]) </para>
 		///   <para> * Complete List of 16-bit Service Class UUIDs
-		///          * (LE_GAP_AD_TYPE_SERVICES_16_ALL [0x03]) </para>
+		///            (LE_GAP_AD_TYPE_SERVICES_16_ALL [0x03]) </para>
 		///   <para> * Incomplete List of 32-bit Service UUIDs
 		///            (LE_GAP_AD_TYPE_SERVICES_32_MORE [0x04]) </para>
 		///   <para> * Complete List of 32-bit Service Class UUIDs
@@ -9730,7 +9667,7 @@ namespace wclBluetooth
 		__declspec(property(get = GetData)) wclBluetoothLeAdvertisementFrameRawData Data;
 	};
 
-	/// <summary> The type represents a Bluetooth LE advertisements list, </summary>
+	/// <summary> The type represents a Bluetooth LE advertisements list. </summary>
 	/// <seealso cref="CwclBluetoothLeAdvertisement" />
 	typedef std::list<CwclBluetoothLeAdvertisement*>	WCL_BLE_ADV_LIST;
 
@@ -9766,8 +9703,8 @@ namespace wclBluetooth
 	protected:
 		/* Internal methods. */
 
-		/// <summary> The method called when a new notification message
-		///   received. </summary>
+		/// <summary> The method is called when a new notification message
+		///   is received. </summary>
 		/// <param name="Message"> A <see cref="CwclMessage" /> object
 		///   represents a notification message. </param>
 		/// <remarks> <para> This method is for internal use only. </para>
@@ -9787,7 +9724,7 @@ namespace wclBluetooth
 
 		/// <summary> Implements a hardware-dependent code to start Bluetooth LE
 		///   advertising. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -9795,7 +9732,7 @@ namespace wclBluetooth
 		virtual int HalStart() = 0;
 		/// <summary> Implements a hardware-dependent code to stop Bluetooth LE
 		///   advertising. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide
@@ -9819,7 +9756,7 @@ namespace wclBluetooth
 		/// <param name="Advertisements"> The Bluetooth LE Advertisements
 		///   list. </param>
 		/// <param name="Interval"> An advertising interval in 0.625 ms
-		///   units. The value must be in range between 32 and 16384. </param>
+		///   units. The value must be in the range between 32 and 16384. </param>
 		/// <param name="UseExtendedAdvertisement"> Specifies that the advertisement
 		///   publisher should use the Extended Advertising format. </param>
 		/// <param name="Anonymous"> Specifies whether or not the device address is
@@ -9828,11 +9765,11 @@ namespace wclBluetooth
 		///   is included in the advertisement header. </param>
 		/// <param name="PreferredTxRssi"> If specified, requests that the radio use
 		///   the indicated transmit power level for the advertisement. The
-		///   requested power level in dDm at range between -100 dBm and +20 for the
+		///   requested power level in dBm in the range between -100 dBm and +20 for the
 		///   radio transmission. </param>
 		/// <param name="PrimaryPhy"> Specifies a primary advertisement PHY. </param>
 		/// <param name="SecondaryPhy"> Specifies a secondary advertisement PHY. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="WCL_BLE_ADV_LIST" />
@@ -9843,7 +9780,7 @@ namespace wclBluetooth
 			const wclBluetoothLeAdvertisementPhy PrimaryPhy,
 			const wclBluetoothLeAdvertisementPhy SecondaryPhy);
 		/// <summary> Stops Bluetooth LE Advertising. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> This feature is supported on Windows 10 with the Microsoft
@@ -9900,12 +9837,12 @@ namespace wclBluetooth
 		
 		/// <summary> If specified, requests that the radio use the indicated
 		///   transmit power level for the advertisement. </summary>
-		/// <returns> The requested power level in dDm at range between -100
+		/// <returns> The requested power level in dBm in the range between -100
 		///   dBm and +20 for the radio transmission. </returns>
 		char GetPreferredTxRssi() const;
 		/// <summary> If specified, requests that the radio use the indicated
 		///   transmit power level for the advertisement. </summary>
-		/// <value> The requested power level in dDm at range between -100
+		/// <value> The requested power level in dBm in the range between -100
 		///   dBm and +20 for the radio transmission. </value>
 		__declspec(property(get = GetPreferredTxRssi)) char PreferredTxRssi;
 
@@ -9938,11 +9875,11 @@ namespace wclBluetooth
 		///   be used. </value>
 		__declspec(property(get = GetUseExtendedAdvertisement)) bool UseExtendedAdvertisement;
 
-		/// <summary> The event fires when the Bluetooth LE advertising
+		/// <summary> The event fires when the Bluetooth LE advertising has
 		///   started. </summary>
 		/// <param name="Sender"> The object that initiated the event. </param>
 		wclNotifyEvent(OnStarted);
-		/// <summary> The event fires when the Bluetooth LE advertising
+		/// <summary> The event fires when the Bluetooth LE advertising has
 		///   stopped. </summary>
 		/// <param name="Sender"> The object that initiated the event. </param>
 		wclNotifyEvent(OnStopped);
@@ -10080,8 +10017,8 @@ namespace wclBluetooth
 		///   to process received reports. </remarks>
 		void ProcessReport(const unsigned char* const Report);
 		
-		/// <summary> The method called when a new notification message
-		///   received. </summary>
+		/// <summary> The method is called when a new notification message
+		///   is received. </summary>
 		/// <param name="Message"> A <see cref="CwclMessage" /> object
 		///   represents a notification message. </param>
 		/// <remarks> <para> This method is for internal use only. </para>
@@ -10092,8 +10029,8 @@ namespace wclBluetooth
 		
 		/// <summary> Implements a hardware-dependent code that connects to a
 		///   remote device. </summary>
-		/// <param name="Event"> The system even object handle. </param>
-		/// <returns> If the function succeed the return value is
+		/// <param name="Event"> The system event object handle. </param>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> Derived classes must override this method to implement
@@ -10106,32 +10043,32 @@ namespace wclBluetooth
 		///   <para> If connection to a remote device was terminated the method
 		///   must release all allocated resources because the <c>HalDisconnect</c>
 		///   will not be called. </para>
-		///   <para> A derived class must always call inherited
+		///   <para> A derived class must always call the inherited
 		///   method. </para> </remarks>
 		virtual int HalConnect(CwclEvent* const Event) override;
 		/// <summary> Implements a hardware-dependent code that disconnects from the
 		///   connected remote device. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> The method is called only if a connection to a remote
-		///   device was established with success (the <c>Connect</c> method was
-		///   success). </para>
-		///   <para> The method will not be called if the connection to the  remote
+		///   device was established successfully (the <c>Connect</c> method
+		///   succeeded). </para>
+		///   <para> The method will not be called if the connection to the remote
 		///   device was terminated in the middle of the <c>HalConnect</c>
 		///   method. </para>
 		///   <para> A derived HalConnect implementation <c>must</c> always call
 		///   the <c>HalConnect</c> method first, before any other connection
-		///   operation. If the connection is failed the derived implementation
+		///   operation. If the connection fails the derived implementation
 		///   <c>must</c> always call inherited <c>HalDisconnect</c> method. </para>
-		///   <para> A derived class must always call inherited
+		///   <para> A derived class must always call the inherited
 		///   method. </para> </remarks>
 		virtual int HalDisconnect() override;
 		/// <summary> Implements a hardware-dependent code that writes data report
 		///   to the connected Wii Remote controller. </summary>
 		/// <param name="Report"> The pointer to the report data buffer. </param>
 		/// <param name="Size"> The report data size. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> A derived class must override this method to implement
@@ -10139,14 +10076,14 @@ namespace wclBluetooth
 		///   The method executes in the main thread and must be
 		///   synchronous. </para>
 		///   <para> A derived implementation must always call this method in case
-		///   of the derived <c>HalConnect</c> failed. </para> </remarks>
+		///   the derived <c>HalConnect</c> failed. </para> </remarks>
 		virtual int HalWrite(const unsigned char* const Report, const unsigned char Size) = 0;
 		
-		/// <summary> Fire the <c>OnAccelChanged</c> event. </summary>
+		/// <summary> Fires the <c>OnAccelChanged</c> event. </summary>
 		/// <param name="Accel"> The current accelerometer data. </param>
 		/// <seealso cref="wclWiiRemoteAccel" />
 		virtual void DoAccelChanged(const wclWiiRemoteAccel& Accel);
-		/// <summary> Fires the <c>OnBalanceBoardChanged</c> event </summary>
+		/// <summary> Fires the <c>OnBalanceBoardChanged</c> event. </summary>
 		/// <param name="Board"> The new Balance Board extension
 		///   state. </param>
 		/// <seealso cref="wclWiiRemoteBalanceBoard" />
@@ -10170,7 +10107,7 @@ namespace wclBluetooth
 		/// <summary> Fires the <c>OnDisconnect</c> event. </summary>
 		/// <param name="Reason"> The disconnection code. If the
 		///   parameter is <see cref="WCL_E_SUCCESS" /> the connection was closed
-		///   by the <c>Disconnect</c> call. Otherwise indicates the disconnection
+		///   by the <c>Disconnect</c> call. Otherwise, it indicates the disconnection
 		///   reason. </param>
 		virtual void DoDisconnect(const int Reason);
 		/// <summary> Fires the <c>OnDrumsChanged</c> event. </summary>
@@ -10194,8 +10131,8 @@ namespace wclBluetooth
 		/// <seealso cref="wclWiiRemoteNunchuk" />
 		virtual void DoNunchukChanged(const wclWiiRemoteNunchuk& Nunchuk);
 		/// <summary> Fires the <c>OnStatusChanged</c> event. </summary>
-		/// <param name="Batt"> The WeDo Remote battery level. </param>
-		/// <param name="Leds"> The We Do Remote LEDs state. </param>
+		/// <param name="Batt"> The Wii Remote battery level. </param>
+		/// <param name="Leds"> The Wii Remote LEDs state. </param>
 		/// <seealso cref="wclWiiRemoteLeds" />
 		virtual void DoStatusChanged(const double Batt, const wclWiiRemoteLeds& Leds);
 		
@@ -10207,7 +10144,7 @@ namespace wclBluetooth
 		__declspec(property(get = GetDisconnectEvent)) CwclEvent* DisconnectEvent;
 		
 	public:
-		/// <summary> Create new Wii Remote client connection. </summary>
+		/// <summary> Creates a new Wii Remote client connection. </summary>
 		/// <param name="Radio"> The Radio object that owns the connection. </param>
 		/// <remarks> An application must never create this class directly.
 		///   Instead of that an application must use upper-level methods and
@@ -10219,11 +10156,11 @@ namespace wclBluetooth
 		/// <summary> Connects to a remote device. </summary>
 		/// <param name="Address"> The remote Bluetooth device address. </param>
 		/// <param name="Timeout"> The connect timeout in milliseconds. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> The method starts a connection operation to a remote
-		///   device. If the method success that does not mean that the connection
+		///   device. If the method succeeds, that does not mean that the connection
 		///   was established. That just means that the connection operation was
 		///   started. The real connection result will be passed to the
 		///   <c>OnConnect</c> event handler. </para>
@@ -10232,7 +10169,7 @@ namespace wclBluetooth
 		int Connect(const __int64 Address, const unsigned long Timeout);
 		
 		/// <summary> Requests the Wii Remote status. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> This is asynchronous method. When operation completes the
@@ -10241,7 +10178,7 @@ namespace wclBluetooth
 		
 		/// <summary> Changes the Wii Remote LEDs state. </summary>
 		/// <param name="Leds"> The new LEDs state. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclWiiRemoteLeds" />
@@ -10251,25 +10188,25 @@ namespace wclBluetooth
 		/// <param name="Led2"> The new LED 2 state. </param>
 		/// <param name="Led3"> The new LED 3 state. </param>
 		/// <param name="Led4"> The new LED 4 state. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int SetLeds(const bool Led1, const bool Led2, const bool Led3, const bool Led4);
 		/// <summary> Turns the Rumble On and Off. </summary>
 		/// <param name="TurnOn"> Set to <c>True</c> to turn the Rumble On. Set
 		///   to <c>False</c> to turn the Rumble Off. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int SetRumble(const bool TurnOn);
 		
 		/// <summary> Enables accelerometer. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int EnableAccel();
 		/// <summary> Disables accelerometer. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int DisableAccel();
@@ -10277,7 +10214,7 @@ namespace wclBluetooth
 		/// <summary> Sets IR IR sensor sensitivity (and turns it ON or
 		///   OFF). </summary>
 		/// <param name="Sensitivity"> The IR sensor sensitivity. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclWiiRemoteIrSensitivity" />
@@ -10301,11 +10238,11 @@ namespace wclBluetooth
 
 		/// <summary> Gets the current connected extension type. </summary>
 		/// <returns> The currently connected extension. </returns>
-		/// <seealso cref="wclWiiRemoteExtension " />
+		/// <seealso cref="wclWiiRemoteExtension" />
 		wclWiiRemoteExtension GetExtension() const;
 		/// <summary> Gets the current connected extension type. </summary>
 		/// <value> The currently connected extension. </value>
-		/// <seealso cref="wclWiiRemoteExtension " />
+		/// <seealso cref="wclWiiRemoteExtension" />
 		__declspec(property(get = GetExtension)) wclWiiRemoteExtension Extension;
 
 		/// <summary> Gets the current IR sensor mode. </summary>
@@ -10328,11 +10265,11 @@ namespace wclBluetooth
 
 		/// <summary> Gets the current LEDs state. </summary>
 		/// <returns> The LEDs state. </returns>
-		/// <seealso cref="wclWiiRemoteLeds " />
+		/// <seealso cref="wclWiiRemoteLeds" />
 		wclWiiRemoteLeds GetLeds() const;
 		/// <summary> Gets the current LEDs state. </summary>
 		/// <value> The LEDs state. </value>
-		/// <seealso cref="wclWiiRemoteLeds " />
+		/// <seealso cref="wclWiiRemoteLeds" />
 		__declspec(property(get = GetLeds)) wclWiiRemoteLeds Leds;
 
 		/// <summary> Gets the connection owner. </summary>
@@ -10359,7 +10296,7 @@ namespace wclBluetooth
 		/// <param name="Accel"> The current accelerometer data. </param>
 		/// <seealso cref="wclWiiRemoteAccel" />
 		wclWiiRemoteAccelChangedEvent(OnAccelChanged);
-		/// <summary> The event fires when the stat eof the Balance Board extension
+		/// <summary> The event fires when the state of the Balance Board extension
 		///   has been changed. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Board"> The new Balance Board extension
@@ -10411,11 +10348,11 @@ namespace wclBluetooth
 		/// <param name="Nunchuk"> The current Nunchuk extension state. </param>
 		/// <seealso cref="wclWiiRemoteNunchuk" />
 		wclWiiRemoteNunchukChangedEvent(OnNunchukChanged);
-		/// <summary> The event fires when the WeDo Remote status
+		/// <summary> The event fires when the Wii Remote status
 		///   changed. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="Batt"> The WeDo Remote battery level. </param>
-		/// <param name="Leds"> The We Do Remote LEDs state. </param>
+		/// <param name="Batt"> The Wii Remote battery level. </param>
+		/// <param name="Leds"> The Wii Remote LEDs state. </param>
 		/// <seealso cref="wclWiiRemoteLeds" />
 		wclWiiRemoteStatusChangedEvent(OnStatusChanged);
 	};
@@ -10444,12 +10381,12 @@ namespace wclBluetooth
 		CwclManualResetEvent*	FReadEvent;
 		// Overlapped write event.
 		CwclManualResetEvent*	FWriteEvent;
-		// True of Wii Remote was paired by user.
+		// True if the Wii Remote was paired by the user.
 		bool					FWasInstalled;
 		
 		// Enumerates installed (paired) Wii Remote devices.
 		int EnumWiis(WIIS& Wiis);
-		// Return device path for the Wii Remote with given MAC.
+		// Returns the device path for the Wii Remote with the given MAC.
 		int GetPath(tstring& Path);
 		// Install Wii Remote device as HID one.
 		int InstallDevice(CwclEvent* const Event, tstring& Path);
@@ -10469,35 +10406,35 @@ namespace wclBluetooth
 		
 	protected:
 		/// <summary> Connects to the Wii Remote as to HID device. </summary>
-		/// <param name="Event"> The system even object handle. </param>
-		/// <returns> If the function succeed the return value is
+		/// <param name="Event"> The system event object handle. </param>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		virtual int HalConnect(CwclEvent* const Event) override;
 		/// <summary> Communicates with the Wii Remote as with HID
 		///   device. </summary>
-		/// <param name="Event"> The system even object handle (disconnect
+		/// <param name="Event"> The system event object handle (disconnect
 		///   event). </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		virtual int HalCommunicate(CwclEvent* const Event) override;
 		/// <summary> Disconnects from the Wii Remote as from HID device. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		virtual int HalDisconnect() override;
 		/// <summary> Sends data to the Wii Remote as to HID device. </summary>
 		/// <param name="Report"> The pointer to the report data buffer. </param>
 		/// <param name="Size"> The report data size. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		virtual int HalWrite(const unsigned char* const Report, const unsigned char Size) override;
 		
 	public:
-		/// <summary> Create new Wii Remote HID client connection. </summary>
-		/// <param name="Radio"> The Radio object that owns the connection. </param>\
+		/// <summary> Creates a new Wii Remote HID client connection. </summary>
+		/// <param name="Radio"> The Radio object that owns the connection. </param>
 		/// <remarks> An application must never create this class directly.
 		///   Instead of that an application must use upper-level methods and
 		///   classes. </remarks>
@@ -10582,8 +10519,8 @@ namespace wclBluetooth
 		/// <param name="Data"> The pointer to the received data buffer.
 		///   It is guaranteed that the parameter points to a valid data buffer.
 		///   The data buffer is valid only inside the event handler. If an
-		///   application needs to use the data outside the event handle it must
-		///   allocate own buffer and copy data into it. </param>
+		///   application needs to use the data outside the event handler it must
+		///   allocate its own buffer and copy data into it. </param>
 		/// <param name="Size"> The data buffer size. It is guaranteed that the size
 		///   is greater than 0. </param>
 		virtual void DoData(const void* const Data, const unsigned long Size);
@@ -10595,12 +10532,12 @@ namespace wclBluetooth
 		/// <summary> Fires the <c>OnDisconnect</c> event. </summary>
 		/// <param name="Reason"> The disconnection code. If the
 		///   parameter is <see cref="WCL_E_SUCCESS" /> the connection was closed
-		///   by the <c>Disconnect</c> call. Otherwise indicates the disconnection
+		///   by the <c>Disconnect</c> call. Otherwise, it indicates the disconnection
 		///   reason. </param>
 		virtual void DoDisconnect(const int Reason);
 
 	public:
-		/// <summary> Creates new RFCOMM client component. </summary>
+		/// <summary> Creates a new RFCOMM client component. </summary>
 		CwclRfCommClient();
 		/// <summary> Frees the component. </summary>
 		virtual ~CwclRfCommClient();
@@ -10608,39 +10545,39 @@ namespace wclBluetooth
 		/// <summary> Starts connecting to a remote Bluetooth device. </summary>
 		/// <param name="Radio"> The <see cref="CwclBluetoothRadio" /> object
 		///   that handles the connection. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="CwclBluetoothRadio" />
 		int Connect(CwclBluetoothRadio* const Radio);
-		/// <summary> Disconnects from the connection remote device. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <summary> Disconnects from the connected remote device. </summary>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Disconnect();
 
 		/// <summary> Reads the read buffer size. </summary>
-		/// <param name="Size"> On output he read buffer size in bytes. </param>
-		/// <returns> If the function succeed the return value is
+		/// <param name="Size"> On output the read buffer size in bytes. </param>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetReadBufferSize(unsigned long& Size);
 		/// <summary> Reads the write buffer size. </summary>
 		/// <param name="Size"> On output the write buffer size in bytes. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetWriteBufferSize(unsigned long& Size);
 
 		/// <summary> Sets the read buffer size. </summary>
 		/// <param name="Size"> The new read buffer size in bytes. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int SetReadBufferSize(const unsigned long Size);
 		/// <summary> Sets the write buffer size. </summary>
 		/// <param name="Size"> The new write buffer size in bytes. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int SetWriteBufferSize(const unsigned long Size);
@@ -10651,10 +10588,10 @@ namespace wclBluetooth
 		/// <param name="Size"> The data buffer size. </param>
 		/// <param name="Written"> The amount of bytes actually written to the
 		///   device. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
-		/// <remarks> The write is synchronous operation. </remarks>
+		/// <remarks> The write is a synchronous operation. </remarks>
 		int Write(const void* const Data, const unsigned long Size, unsigned long& Written);
 
 		/// <summary> Gets the Data Processor created for the connection. </summary>
@@ -10686,7 +10623,7 @@ namespace wclBluetooth
 		/// <param name="Value"> The Bluetooth service's UUID. </param>
 		/// <remarks> If an application changes the property when connection is
 		///   active the <see cref="wclEBluetoothClient" /> exception
-		///   raises. </remarks>
+		///   is raised. </remarks>
 		/// <exception cref="wclEBluetoothClient"></exception>
 		void SetService(const GUID& Value);
 		/// <summary> Gets and sets the service's UUID that should be used
@@ -10694,7 +10631,7 @@ namespace wclBluetooth
 		/// <value> The Bluetooth service's UUID. </value>
 		/// <remarks> If an application changes the property when connection is
 		///   active the <see cref="wclEBluetoothClient" /> exception
-		///   raises. </remarks>
+		///   is raised. </remarks>
 		/// <exception cref="wclEBluetoothClient"></exception>
 		__declspec(property(get = GetService, put = SetService)) GUID Service;
 
@@ -10716,7 +10653,7 @@ namespace wclBluetooth
 		/// <param name="Value"> The Bluetooth MAC address. </param>
 		/// <remarks> If an application changes the property when connection is
 		///   active the <see cref="wclEBluetoothClient" /> exception
-		///   raises. </remarks>
+		///   is raised. </remarks>
 		/// <exception cref="wclEBluetoothClient"></exception>
 		void SetAddress(const __int64 Value);
 		/// <summary> Gets and sets a target Bluetooth device's MAC
@@ -10724,7 +10661,7 @@ namespace wclBluetooth
 		/// <value> The Bluetooth MAC address. </value>
 		/// <remarks> If an application changes the property when connection
 		///   is active the <see cref="wclEBluetoothClient" /> exception
-		///   raises. </remarks>
+		///   is raised. </remarks>
 		/// <exception cref="wclEBluetoothClient"></exception>
 		__declspec(property(get = GetAddress, put = SetAddress)) __int64 Address;
 
@@ -10737,8 +10674,8 @@ namespace wclBluetooth
 		/// <param name="Value"> <c>True</c> if the authentication is enabled. </param>
 		/// <remarks> <para> If an application changes the property when connection
 		///   is active the <see cref="wclEBluetoothClient" /> exception
-		///   raises. </para>
-		///   <para> If the Authentication if switched off (<c>False</c>) the
+		///   is raised. </para>
+		///   <para> If the Authentication is switched off (<c>False</c>) the
 		///   <c>Encryption</c> is also switched off. </para> </remarks>
 		/// <exception cref="wclEBluetoothClient"></exception>
 		void SetAuthentication(const bool Value);
@@ -10747,8 +10684,8 @@ namespace wclBluetooth
 		/// <value> <c>True</c> if the authentication is enabled. </value>
 		/// <remarks> <para> If an application changes the property when connection
 		///   is active the <see cref="wclEBluetoothClient" /> exception
-		///   raises. </para>
-		///   <para> If the Authentication if switched off (<c>False</c>) the
+		///   is raised. </para>
+		///   <para> If the Authentication is switched off (<c>False</c>) the
 		///   <c>Encryption</c> is also switched off. </para> </remarks>
 		/// <exception cref="wclEBluetoothClient"></exception>
 		__declspec(property(get = GetAuthentication, put = SetAuthentication))
@@ -10756,18 +10693,18 @@ namespace wclBluetooth
 
 		/// <summary> Gets the RFCOMM channel number used for
 		///   connection. </summary>
-		/// <returns> The RF COMM channel number. The value must be between 0 and 33
+		/// <returns> The RFCOMM channel number. The value must be between 0 and 33
 		///   (including 0 and 32). </returns>
 		unsigned char GetChannel() const;
 		/// <summary> Sets the RFCOMM channel number used for
 		///   connection. </summary>
-		/// <param name="Value"> The RF COMM channel number. The value must be between 0 and 33
+		/// <param name="Value"> The RFCOMM channel number. The value must be between 0 and 33
 		///   (including 0 and 32). </param>
 		/// <remarks> <para> If an application changes the property when connection
 		///   is active the <see cref="wclEBluetoothClient" /> exception
-		///   raises. </para>
-		///   <para> If the <c>Channel</c> value is 0 a Bluetooth driver try to
-		///   resolve required channel number by querying a target devices SDP
+		///   is raised. </para>
+		///   <para> If the <c>Channel</c> value is 0 a Bluetooth driver tries to
+		///   resolve the required channel number by querying the target device's SDP
 		///   using the service's UUID. In this case it will use the first found
 		///   service that matches the UUID. </para> </remarks>
 		/// <exception cref="wclEBluetoothClient"></exception>
@@ -10775,13 +10712,13 @@ namespace wclBluetooth
 		void SetChannel(const unsigned char Value);
 		/// <summary> Gets and sets the RFCOMM channel number used for
 		///   connection. </summary>
-		/// <value> The RF COMM channel number. The value must be between 0 and 33
+		/// <value> The RFCOMM channel number. The value must be between 0 and 33
 		///   (including 0 and 32). </value>
 		/// <remarks> <para> If an application changes the property when connection
 		///   is active the <see cref="wclEBluetoothClient" /> exception
-		///   raises. </para>
-		///   <para> If the <c>Channel</c> value is 0 a Bluetooth driver try to
-		///   resolve required channel number by querying a target devices SDP
+		///   is raised. </para>
+		///   <para> If the <c>Channel</c> value is 0 a Bluetooth driver tries to
+		///   resolve the required channel number by querying the target device's SDP
 		///   using the service's UUID. In this case it will use the first found
 		///   service that matches the UUID. </para> </remarks>
 		/// <exception cref="wclEBluetoothClient"></exception>
@@ -10798,7 +10735,7 @@ namespace wclBluetooth
 		///   connection. </param>
 		/// <remarks> <para> If an application changes the property when connection
 		///   is active the <see cref="wclEBluetoothClient" /> exception
-		///   raises. </para>
+		///   is raised. </para>
 		///   <para> The Encryption can be turned on (<c>True</c>) only if
 		///   the <c>Authentication</c> property is also set to
 		///   <c>True</c>. </para> </remarks>
@@ -10811,7 +10748,7 @@ namespace wclBluetooth
 		///   connection. </value>
 		/// <remarks> <para> If an application changes the property when connection
 		///   is active the <see cref="wclEBluetoothClient" /> exception
-		///   raises. </para>
+		///   is raised. </para>
 		///   <para> The Encryption can be turned on (<c>True</c>) only if
 		///   the <c>Authentication</c> property is also set to
 		///   <c>True</c>. </para> </remarks>
@@ -10826,8 +10763,8 @@ namespace wclBluetooth
 		/// <param name="Value"> The connect timeout value in milliseconds. </param>
 		/// <remarks> If an application changes the property when client is
 		///   connected the <see cref="wclEClientActive" /> exception
-		///   raises. If new value of the <c>Timeout</c> is <c>0</c> the
-		///   <see cref="wclEInvalidArgument" /> exception raises. </remarks>
+		///   is raised. If the new value of the <c>Timeout</c> is <c>0</c> the
+		///   <see cref="wclEInvalidArgument" /> exception is raised. </remarks>
 		/// <exception cref="wclEClientActive"></exception>
 		/// <exception cref="wclEInvalidArgument"></exception>
 		void SetTimeout(const unsigned long Value);
@@ -10835,8 +10772,8 @@ namespace wclBluetooth
 		/// <value> The connect timeout value in milliseconds. </value>
 		/// <remarks> If an application changes the property when client is
 		///   connected the <see cref="wclEClientActive" /> exception
-		///   raises. If new value of the <c>Timeout</c> is <c>0</c> the
-		///   <see cref="wclEInvalidArgument" /> exception raises. </remarks>
+		///   is raised. If the new value of the <c>Timeout</c> is <c>0</c> the
+		///   <see cref="wclEInvalidArgument" /> exception is raised. </remarks>
 		/// <exception cref="wclEClientActive"></exception>
 		/// <exception cref="wclEInvalidArgument"></exception>
 		__declspec(property(get = GetTimeout, put = SetTimeout)) unsigned long Timeout;
@@ -10854,7 +10791,7 @@ namespace wclBluetooth
 		///   method again from inside the event handler. </remarks>
 		wclClientConnectionConnectEvent(OnConnect);
 		/// <summary> The event fires when connection to a remote device has
-		///   been established with success to allow application provide a
+		///   been established successfully to allow an application to provide a
 		///   data processor for the connection. </summary>
 		/// <param name="Sender"> The object that initiated the event. </param>
 		/// <param name="Connection"> The <see cref="CwclClientDataConnection" />
@@ -10872,8 +10809,8 @@ namespace wclBluetooth
 		/// <param name="Data"> The pointer to the received data buffer.
 		///   It is guaranteed that the parameter points to a valid data buffer.
 		///   The data buffer is valid only inside the event handler. If an
-		///   application needs to use the data outside the event handle it must
-		///   allocate own buffer and copy data into it. </param>
+		///   application needs to use the data outside the event handler it must
+		///   allocate its own buffer and copy data into it. </param>
 		/// <param name="Size"> The data buffer size. It is guaranteed that the size
 		///   is greater than 0. </param>
 		wclConnectionDataEvent(OnData);
@@ -10891,13 +10828,13 @@ namespace wclBluetooth
 		/// <param name="Sender"> The object that initiated the event. </param>
 		/// <param name="Reason"> The disconnection code. If the
 		///   parameter is <see cref="WCL_E_SUCCESS" /> the connection was closed
-		///   by the <c>Disconnect</c> call. Otherwise indicates the disconnection
+		///   by the <c>Disconnect</c> call. Otherwise, it indicates the disconnection
 		///   reason. </param>
 		wclClientConnectionDisconnectEvent(OnDisconnect);
 	};
 
 	/// <summary> Bluetooth RFCOMM server. </summary>
-	/// <remarks> The <c>TwclRfCommClient</c> component enables an
+	/// <remarks> The <c>CwclRfCommServer</c> component enables an
 	///   application to accept connections from Bluetooth devices through RFCOMM
 	///   protocol and work with RFCOMM based profiles (SPP, OBEX,
 	///   others). </remarks>
@@ -10953,8 +10890,8 @@ namespace wclBluetooth
 		/// <param name="Data"> The pointer to the received data buffer.
 		///   It is guaranteed that the parameter points to a valid data buffer.
 		///   The data buffer is valid only inside the event handler. If an
-		///   application needs to use the data outside the event handle it must
-		///   allocate own buffer and copy data into it. </param>
+		///   application needs to use the data outside the event handler it must
+		///   allocate its own buffer and copy data into it. </param>
 		/// <param name="Size"> The data buffer size. It is guaranteed that the size
 		///   is greater than 0. </param>
 		/// <seealso cref="CwclRfCommServerClientConnection" />
@@ -10972,7 +10909,7 @@ namespace wclBluetooth
 		///   connected client. </param>
 		/// <param name="Reason"> The disconnection code. If the
 		///   parameter is <see cref="WCL_E_SUCCESS" /> the connection was closed
-		///   by the <c>Disconnect</c> call. Otherwise indicates the disconnection
+		///   by the <c>Disconnect</c> call. Otherwise, it indicates the disconnection
 		///   reason. </param>
 		/// <seealso cref="CwclRfCommServerClientConnection" />
 		virtual void DoDisconnect(CwclRfCommServerClientConnection* const Client, const int Reason);
@@ -10998,11 +10935,11 @@ namespace wclBluetooth
 		///   specification, Section 1.2. (This resource may not be available in some
 		///   languages and countries.) </para> </param>
 		/// <remarks> <para> The HAL Radio implementation calls this method when
-		///   needs to add custom attributes into the SDP record. </para>
+		///   it needs to add custom attributes into the SDP record. </para>
 		///   <para> BlueSoleil driver does not support custom SDP records and this
 		///   method does not work with BlueSoleil Bluetooth driver. </para>
 		///   <para> A derived class must always call the inherited
-		///   method.  </para> </remarks>
+		///   method. </para> </remarks>
 		/// <seealso cref="wclBluetoothSdpProtocols" />
 		/// <seealso cref="wclBluetoothSdpProfiles" />
 		/// <seealso cref="wclBluetoothSdpFormats" />
@@ -11016,14 +10953,14 @@ namespace wclBluetooth
 		virtual ~CwclRfCommServer();
 
 		/// <summary> Closes the server. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Close();
 		/// <summary> The method starts listening for client connections. </summary>
 		/// <param name="Radio"> The Bluetooth Radio that should handle the
 		///   connection. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="CwclBluetoothRadio"/>
@@ -11037,10 +10974,10 @@ namespace wclBluetooth
 		__declspec(property(get = GetAssignedChannel)) unsigned char AssignedChannel;
 
 		/// <summary> Gets the number of the connected clients. </summary>
-		/// <returns> The number of the connected clients. </returns>
+		/// <returns> The number of connected clients. </returns>
 		size_t GetCount() const;
 		/// <summary> Gets the number of the connected clients. </summary>
-		/// <value> The number of the connected clients. </value>
+		/// <value> The number of connected clients. </value>
 		__declspec(property(get = GetCount)) size_t Count;
 
 		/// <summary> Gets the connected client by its index. </summary>
@@ -11074,8 +11011,8 @@ namespace wclBluetooth
 		/// <param name="Value"> A Bluetooth service UUID. </param>
 		/// <remarks> <para> If an application changes the property when connection
 		///   is active the <see cref="wclEBluetoothServer" /> exception
-		///   raises. </para>
-		///   <para> If the Authentication if switched off (<c>False</c>) the
+		///   is raised. </para>
+		///   <para> If the Authentication is switched off (<c>False</c>) the
 		///   <c>Encryption</c> is also switched off. </para> </remarks>
 		/// <exception cref="wclEBluetoothServer"></exception>
 		void SetService(const GUID& Value);
@@ -11084,18 +11021,18 @@ namespace wclBluetooth
 		/// <value> A Bluetooth service UUID. </value>
 		/// <remarks> <para> If an application changes the property when connection
 		///   is active the <see cref="wclEBluetoothServer" /> exception
-		///   raises. </para>
-		///   <para> If the Authentication if switched off (<c>False</c>) the
+		///   is raised. </para>
+		///   <para> If the Authentication is switched off (<c>False</c>) the
 		///   <c>Encryption</c> is also switched off. </para> </remarks>
 		/// <exception cref="wclEBluetoothServer"></exception>
 		__declspec(property(get = GetService, put = SetService)) GUID Service;
 
 		/// <summary> Gets the current connection state. </summary>
-		/// <returns> The client connection state. </returns>
+		/// <returns> The server connection state. </returns>
 		/// <seealso cref="wclServerState" />
 		wclServerState GetState() const;
 		/// <summary> Gets the current connection state. </summary>
-		/// <value> The client connection state. </value>
+		/// <value> The server connection state. </value>
 		/// <seealso cref="wclServerState" />
 		__declspec(property(get = GetState)) wclServerState State;
 
@@ -11108,8 +11045,8 @@ namespace wclBluetooth
 		///   <c>False</c> otherwise. </param>
 		/// <remarks> <para> If an application changes the property when connection
 		///   is active the <see cref="wclEBluetoothServer" /> exception
-		///   raises. </para>
-		///   <para> If the Authentication if switched off (<c>False</c>) the
+		///   is raised. </para>
+		///   <para> If the Authentication is switched off (<c>False</c>) the
 		///   <c>Encryption</c> is also switched off. </para> </remarks>
 		/// <exception cref="wclEBluetoothServer"></exception>
 		void SetAuthentication(const bool Value);
@@ -11118,32 +11055,32 @@ namespace wclBluetooth
 		///   <c>False</c> otherwise. </value>
 		/// <remarks> <para> If an application changes the property when connection
 		///   is active the <see cref="wclEBluetoothServer" /> exception
-		///   raises. </para>
-		///   <para> If the Authentication if switched off (<c>False</c>) the
+		///   is raised. </para>
+		///   <para> If the Authentication is switched off (<c>False</c>) the
 		///   <c>Encryption</c> is also switched off. </para> </remarks>
 		/// <exception cref="wclEBluetoothServer"></exception>
 		__declspec(property(get = GetAuthentication, put = SetAuthentication))
 			bool Authentication;
 
-		/// <summary> Gets the service RFCOMM channel number. <c>0</c> to
+		/// <summary> Gets the service RFCOMM channel number. <c>0</c> for
 		///   auto detection. </summary>
 		/// <returns> The RFCOMM channel number used for connection. </returns>
 		unsigned char GetChannel() const;
-		/// <summary> Sets the service RFCOMM channel number. <c>0</c> to
+		/// <summary> Sets the service RFCOMM channel number. <c>0</c> for
 		///   auto detection. </summary>
 		/// <param name="Value"> The RFCOMM channel number used for connection. </param>
 		/// <remarks> If an application changes the property when connection
 		///   is active the <see cref="wclEBluetoothServer" /> exception
-		///   raises. </remarks>
+		///   is raised. </remarks>
 		/// <exception cref="wclEBluetoothServer"></exception>
 		/// <exception cref="wclEInvalidArgument"></exception>
 		void SetChannel(const unsigned char Value);
-		/// <summary> Gets and sets the service RFCOMM channel number. <c>0</c> to
+		/// <summary> Gets and sets the service RFCOMM channel number. <c>0</c> for
 		///   auto detection. </summary>
 		/// <value> The RFCOMM channel number used for connection. </value>
 		/// <remarks> If an application changes the property when connection
 		///   is active the <see cref="wclEBluetoothServer" /> exception
-		///   raises. </remarks>
+		///   is raised. </remarks>
 		/// <exception cref="wclEBluetoothServer"></exception>
 		/// <exception cref="wclEInvalidArgument"></exception>
 		__declspec(property(get = GetChannel, put = SetChannel)) unsigned char Channel;
@@ -11157,7 +11094,7 @@ namespace wclBluetooth
 		///   otherwise. </param>
 		/// <remarks> <para> If an application changes the property when connection
 		///   is active the <see cref="wclEBluetoothServer" /> exception
-		///   raises. </para>
+		///   is raised. </para>
 		///   <para> The Encryption can be turned on (<c>True</c>) only if
 		///   the <c>Authentication</c> property is also set to
 		///   <c>True</c>. </para> </remarks>
@@ -11170,7 +11107,7 @@ namespace wclBluetooth
 		///   otherwise. </value>
 		/// <remarks> <para> If an application changes the property when connection
 		///   is active the <see cref="wclEBluetoothServer" /> exception
-		///   raises. </para>
+		///   is raised. </para>
 		///   <para> The Encryption can be turned on (<c>True</c>) only if
 		///   the <c>Authentication</c> property is also set to
 		///   <c>True</c>. </para> </remarks>
@@ -11185,14 +11122,14 @@ namespace wclBluetooth
 		/// <param name="Value"> The service name. </param>
 		/// <remarks> If an application changes the property when connection
 		///   is active the <see cref="wclEBluetoothServer" /> exception
-		///   raises. </remarks>
+		///   is raised. </remarks>
 		/// <exception cref="wclEBluetoothServer"></exception>
 		void SetServiceName(const tstring& Value);
 		/// <summary> Gets and sets the service name. </summary>
 		/// <value> The service name. </value>
 		/// <remarks> If an application changes the property when connection
 		///   is active the <see cref="wclEBluetoothServer" /> exception
-		///   raises. </remarks>
+		///   is raised. </remarks>
 		/// <exception cref="wclEBluetoothServer"></exception>
 		__declspec(property(get = GetServiceName, put = SetServiceName))
 			tstring ServiceName;
@@ -11200,7 +11137,7 @@ namespace wclBluetooth
 		/// <summary> The event fires when the server builds SDP record for
 		///   the service it runs. If an application needs to provide
 		///   additional attributes it should handle the event. By default no
-		///   additional attributes is added for the SDP record. </summary>
+		///   additional attributes are added for the SDP record. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Protocols"> The additional protocol descriptors array that
 		///   should be added to SDP record. </param>
@@ -11230,7 +11167,7 @@ namespace wclBluetooth
 		/// <param name="Sender"> The object that initiated the event. </param>
 		/// <param name="Reason"> The disconnection code. If the
 		///   parameter is <see cref="WCL_E_SUCCESS" /> the connection was closed
-		///   by the <c>Disconnect</c> call. Otherwise indicates the disconnection
+		///   by the <c>Disconnect</c> call. Otherwise, it indicates the disconnection
 		///   reason. </param>
 		wclClientConnectionDisconnectEvent(OnClosed);
 		/// <summary> The event fires when a remote client is connected to
@@ -11247,7 +11184,7 @@ namespace wclBluetooth
 		/// <seealso cref="CwclRfCommServerClientConnection" />
 		wclRfCommServerConnectEvent(OnConnect);
 		/// <summary> The event fires when connection to a remote device has
-		///   been established with success to allow application provide a
+		///   been established successfully to allow an application to provide a
 		///   data processor for the connection. </summary>
 		/// <param name="Sender"> The object that initiated the event. </param>
 		/// <param name="Connection"> The
@@ -11270,8 +11207,8 @@ namespace wclBluetooth
 		/// <param name="Data"> The pointer to the received data buffer.
 		///   It is guaranteed that the parameter points to a valid data buffer.
 		///   The data buffer is valid only inside the event handler. If an
-		///   application needs to use the data outside the event handle it must
-		///   allocate own buffer and copy data into it. </param>
+		///   application needs to use the data outside the event handler it must
+		///   allocate its own buffer and copy data into it. </param>
 		/// <param name="Size"> The data buffer size. It is guaranteed that the size
 		///   is greater than 0. </param>
 		/// <seealso cref="CwclRfCommServerClientConnection" />
@@ -11295,7 +11232,7 @@ namespace wclBluetooth
 		///   connected client. </param>
 		/// <param name="Reason"> The disconnection code. If the
 		///   parameter is <see cref="WCL_E_SUCCESS" /> the connection was closed
-		///   by the <c>Disconnect</c> call. Otherwise indicates the disconnection
+		///   by the <c>Disconnect</c> call. Otherwise, it indicates the disconnection
 		///   reason. </param>
 		/// <seealso cref="CwclRfCommServerClientConnection" />
 		wclRfCommServerDisconnectEvent(OnDisconnect);
@@ -11306,7 +11243,7 @@ namespace wclBluetooth
 	};
 
 	/// <summary> Bluetooth Low Energy GATT client. </summary>
-	/// <remarks> The <c>TwclGattClient</c> component enables an
+	/// <remarks> The <c>CwclGattClient</c> component enables an
 	///   application to connect to a Bluetooth Low Energy device and work
 	///   with GATT profiles. </remarks>
 	/// <seealso cref="CwclBluetoothComponent" />
@@ -11354,11 +11291,11 @@ namespace wclBluetooth
 		/// <summary> Fires the <c>OnConnected</c> event. </summary>
 		/// <param name="Error"> The operation result. </param>
 		virtual void DoConnect(const int Error);
-		/// <summary> Fires then <c>OnDisconnected</c> event. </summary>
+		/// <summary> Fires the <c>OnDisconnected</c> event. </summary>
 		virtual void DoDisconnect(const int Reason);
 
 	public:
-		/// <summary> Creates new <c>TwclGattClient</c>
+		/// <summary> Creates a new <c>CwclGattClient</c>
 		///   component. </summary>
 		CwclGattClient();
 		/// <summary> Frees the component. </summary>
@@ -11369,30 +11306,30 @@ namespace wclBluetooth
 		/// <summary> Connects to a remote Bluetooth LE device. </summary>
 		/// <param name="Radio"> The <see cref="CwclBluetoothRadio" /> object used
 		///   to communicate with a remote Bluetooth device. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> The method starts connection to a remote Bluetooth LE device.
-		///   When connection operation completed the <c>OnConnected</c> event will
+		///   When the connection operation is completed the <c>OnConnected</c> event will
 		///   fire. The operation result will be passed into the <c>OnConnected</c>
 		///   event. </remarks>
 		/// <seealso cref="CwclBluetoothRadio" />
 		int Connect(CwclBluetoothRadio* const Radio);
 		/// <summary> Disconnects from a remote device. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Disconnect();
 
-		/// <summary> The method searches the characteristic in given service with
+		/// <summary> The method searches the characteristic in the given service with
 		///   the specified UUID. </summary>
 		/// <param name="Service"> The GATT services. </param>
 		/// <param name="Uuid"> The required characteristic's UUID. </param>
-		/// <param name="Characteristic"> If the method completed with success on
-		///   output contains the required characteristic. If the method failed the
+		/// <param name="Characteristic"> If the method completes successfully, on
+		///   output contains the required characteristic. If the method fails, the
 		///   value is undefined. </param>
 		/// <param name="Flag"> Operation behavior flag. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclGattService" />
@@ -11401,13 +11338,13 @@ namespace wclBluetooth
 		/// <seealso cref="wclGattOperationFlag" />
 		int FindCharacteristic(const wclGattService& Service, const wclGattUuid& Uuid,
 			wclGattCharacteristic& Characteristic, const wclGattOperationFlag Flag = goNone);
-		/// <summary> The method searches the service with specified UUID. </summary>
+		/// <summary> The method searches the service with the specified UUID. </summary>
 		/// <param name="Uuid"> The required service's UUID. </param>
-		/// <param name="Service"> If the method completed with success on output
-		///   contains the required service. If the method failed the value is
+		/// <param name="Service"> If the method completes successfully, on output it
+		///   contains the required service. If the method fails, the value is
 		///   undefined. </param>
 		/// <param name="Flag"> Operation behavior flag. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclGattUuid" />
@@ -11422,9 +11359,9 @@ namespace wclBluetooth
 		///   the <c>ReadServices</c> method. </param>
 		/// <param name="Flag"> Operation behavior flag. </param>
 		/// <param name="Characteristics"> On output a list of the service's
-		///   characteristics. An application is responsible to clean up a memory
+		///   characteristics. An application is responsible for cleaning up the memory
 		///   allocated for the dynamic array. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclGattService" />
@@ -11435,16 +11372,16 @@ namespace wclBluetooth
 		/// <summary> The method reads the value of the specified
 		///   characteristic. </summary>
 		/// <param name="Characteristic"> A <see cref="wclGattCharacteristic" />
-		///   structure obtained by previous call to the <c>ReadCaracteristics</c>
+		///   structure obtained by a previous call to the <c>ReadCharacteristics</c>
 		///   method. </param>
 		/// <param name="Flag"> Operation behavior flag. </param>
 		/// <param name="Value"> On output contains a pointer to the characteristic's value.
-		///   An application is responsible to clean up a memory allocated for the value. </param>
+		///   An application is responsible for cleaning up the memory allocated for the value. </param>
 		/// <param name="Length"> On output contains a characteristic value length in
 		///   bytes. </param>
 		/// <param name="Protection"> Describes the required protection
 		///   level. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclGattCharacteristic" />
@@ -11456,12 +11393,12 @@ namespace wclBluetooth
 		/// <summary> The method reads all the descriptors available for the
 		///   specified characteristic. </summary>
 		/// <param name="Characteristic"> A <see cref="wclGattCharacteristic" />
-		///   structure obtained by previous call to the <c>ReadCaracteristics</c>
+		///   structure obtained by a previous call to the <c>ReadCharacteristics</c>
 		///   method. </param>
 		/// <param name="Flag"> Operation behavior flag. </param>
 		/// <param name="Descriptors"> On output contains the list of the
 		///   characteristic's descriptors. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclGattCharacteristic" />
@@ -11477,7 +11414,7 @@ namespace wclBluetooth
 		/// <param name="Value"> A descriptor's value. </param>
 		/// <param name="Protection"> Describes the required protection
 		///   level. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclGattDescriptor" />
@@ -11492,9 +11429,9 @@ namespace wclBluetooth
 		///   the <c>ReadServices</c> method. </param>
 		/// <param name="Flag"> Operation behavior flag. </param>
 		/// <param name="Services"> On output a list of available GATT services.
-		///   An application is responsible to clean up a memory allocated for the
+		///   An application is responsible for cleaning up the memory allocated for the
 		///   dynamic array. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclGattService" />
@@ -11506,9 +11443,9 @@ namespace wclBluetooth
 		///   device. </summary>
 		/// <param name="Flag"> Operation behavior flag. </param>
 		/// <param name="Services"> On output a list of available GATT services.
-		///   An application is responsible to clean up a memory allocated for the
+		///   An application is responsible for cleaning up the memory allocated for the
 		///   dynamic array. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclGattOperationFlag" />
@@ -11518,14 +11455,14 @@ namespace wclBluetooth
 		/// <summary> The method writes the specified characteristic value to the
 		///   Bluetooth device. </summary>
 		/// <param name="Characteristic"> A <see cref="wclGattCharacteristic" />
-		///   structure obtained by previous call to the <c>ReadCaracteristics</c>
+		///   structure obtained by a previous call to the <c>ReadCharacteristics</c>
 		///   method. </param>
 		/// <param name="Value"> A pointer to the characteristic's value. </param>
 		/// <param name="Length"> A characteristic value length in bytes. </param>
 		/// <param name="Protection"> Describes the required protection
 		///   level. </param>
 		/// <param name="WriteKind"> The write operation mode. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclGattCharacteristic" />
@@ -11542,7 +11479,7 @@ namespace wclBluetooth
 		/// <param name="Value"> A descriptor's value. </param>
 		/// <param name="Protection"> Describes the required protection
 		///   level. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclGattDescriptor" />
@@ -11552,49 +11489,26 @@ namespace wclBluetooth
 			const wclGattDescriptorValue& Value,
 			const wclGattProtectionLevel Protection = plNone);
 
-		/// <summary> The method specifies the end of reliable write procedures, and
-		///   the writes should be aborted. </summary>
-		/// <returns> If the function succeed the return value is
-		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
-		///   the WCL error codes. </returns>
-		int AbortReliableWrite();
-		/// <summary> The method specifies that reliable writes are about to
-		///   begin. </summary>
-		/// <param name="Characteristic"> A <see cref="wclGattCharacteristic" />
-		///   structure obtained by previous call to the <c>ReadCaracteristics</c>
-		///   method. </param>
-		/// <returns> If the function succeed the return value is
-		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
-		///   the WCL error codes. </returns>
-		/// <seealso cref="wclGattCharacteristic" />
-		int BeginReliableWrite(const wclGattCharacteristic& Characteristic);
-		/// <summary> The method specifies the end of reliable writes, and the
-		///   writes should be committed. </summary>
-		/// <returns> If the function succeed the return value is
-		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
-		///   the WCL error codes. </returns>
-		int EndReliableWrite();
-
 		/// <summary> Writes the client configuration descriptor to the
 		///   device. </summary>
-		/// <param name="Characteristic"> A characteristic object in that changes
-		///   an application is interested. </param>
-		/// <param name="Subscribe"> The value indicates should we subscribe
-		///   or unsubscribe from the characteristic value changes. </param>
+		/// <param name="Characteristic"> The characteristic object whose changes
+		///   the application is interested in. </param>
+		/// <param name="Subscribe"> The value indicates whether the application should subscribe
+		///   to or unsubscribe from the characteristic value changes. </param>
 		/// <param name="Flag"> Operation behavior flag. </param>
 		/// <param name="Protection"> Describes the required protection
 		///   level. </param>
 		/// <param name="SubscribeKind"> Indicates a characteristic value change
 		///   notification method that should be used. If a characteristic has both
 		///   <c>IsIndicatable</c> and <c>IsNotifiable</c> properties set then this
-		///   parameter allows to control which notification method should be
+		///   parameter controls which notification method should be
 		///   used. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> In order to receive notifications about characteristic
 		///   value changes the client must set the Client Configuration Descriptor.
-		///   An application can use this method to do it in easy way. </remarks>
+		///   An application can use this method to do it in an easy way. </remarks>
 		/// <seealso cref="wclGattCharacteristic" />
 		/// <seealso cref="wclGattOperationFlag" />
 		/// <seealso cref="wclGattProtectionLevel" />
@@ -11604,16 +11518,16 @@ namespace wclBluetooth
 			const wclGattProtectionLevel Protection = plNone,
 			const wclGattSubscribeKind SubscribeKind = skManual);
 
-		/// <summary> Subscribes for the characteristic changes
+		/// <summary> Subscribes to the characteristic change
 		///   notifications. </summary>
-		/// <param name="Characteristic"> A characteristic object in that changes
-		///   an application is interested. </param>
+		/// <param name="Characteristic"> The characteristic object whose changes
+		///   the application is interested in. </param>
 		/// <param name="SubscribeKind"> Indicates a characteristic value change
 		///   notification method that should be used. If a characteristic has both
 		///   <c>IsIndicatable</c> and <c>IsNotifiable</c> properties set then this
-		///   parameter allows to control which notification method should be
+		///   parameter controls which notification method should be
 		///   used. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclGattCharacteristic" />
@@ -11621,16 +11535,16 @@ namespace wclBluetooth
 		/// <seealso cref="wclGattSubscribeKind" />
 		int Subscribe(const wclGattCharacteristic& Characteristic,
 			wclGattSubscribeKind SubscribeKind = skManual);
-		/// <summary> Unsubscribes from the characteristic changes
+		/// <summary> Unsubscribes from the characteristic change
 		///   notifications. </summary>
-		/// <param name="Characteristic"> A characteristic object in that changes
-		///   an application is not interested any more. </param>
+		/// <param name="Characteristic"> The characteristic object whose changes
+		///   the application is no longer interested in. </param>
 		/// <param name="SubscribeKind"> Indicates a characteristic value change
 		///   notification method that should be used. If a characteristic has both
 		///   <c>IsIndicatable</c> and <c>IsNotifiable</c> properties set then this
-		///   parameter allows to control which notification method should be
+		///   parameter controls which notification method should be
 		///   used. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclGattCharacteristic" />
@@ -11639,24 +11553,24 @@ namespace wclBluetooth
 		int Unsubscribe(const wclGattCharacteristic& Characteristic,
 			const wclGattSubscribeKind SubscribeKind = skManual);
 		
-		/// <summary> Subscribes for the characteristic changes
+		/// <summary> Subscribes to the characteristic change
 		///   notifications and writes the client configuration descriptor to the
 		///   device. </summary>
-		/// <param name="Characteristic"> A characteristic object in that changes
-		///   an application is interested. </param>
+		/// <param name="Characteristic"> The characteristic object whose changes
+		///   the application is interested in. </param>
 		/// <param name="Flag"> Operation behavior flag. </param>
 		/// <param name="Protection"> Describes the required protection
 		///   level. </param>
 		/// <param name="SubscribeKind"> Indicates a characteristic value change
 		///   notification method that should be used. If a characteristic has both
 		///   <c>IsIndicatable</c> and <c>IsNotifiable</c> properties set then this
-		///   parameter allows to control which notification method should be
+		///   parameter controls which notification method should be
 		///   used. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> You can use this method to replace calls to the
-		///   <c>Subscribe</c> and to the <c>WriteClientConfiguration</c>
+		///   <c>Subscribe</c> and <c>WriteClientConfiguration</c>
 		///   methods. </remarks>
 		/// <seealso cref="wclGattCharacteristic" />
 		/// <seealso cref="wclGattOperationFlag" />
@@ -11666,24 +11580,24 @@ namespace wclBluetooth
 			const wclGattOperationFlag Flag = goNone,
 			const wclGattProtectionLevel Protection = plNone,
 			const wclGattSubscribeKind SubscribeKind = skManual);
-		/// <summary> Unsubscribes from the characteristic changes
+		/// <summary> Unsubscribes from the characteristic change
 		///   notifications and writes the client configuration descriptor to the
 		///   device. </summary>
-		/// <param name="Characteristic"> A characteristic object in that changes
-		///   an application is interested. </param>
+		/// <param name="Characteristic"> The characteristic object whose changes
+		///   the application is interested in. </param>
 		/// <param name="Flag"> Operation behavior flag. </param>
 		/// <param name="Protection"> Describes the required protection
 		///   level. </param>
 		/// <param name="SubscribeKind"> Indicates a characteristic value change
 		///   notification method that should be used. If a characteristic has both
 		///   <c>IsIndicatable</c> and <c>IsNotifiable</c> properties set then this
-		///   parameter allows to control which notification method should be
+		///   parameter controls which notification method should be
 		///   used. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> You can use this method to replace calls to the
-		///   <c>Unsubscribe</c> and to the <c>WriteClientConfiguration</c>
+		///   <c>Unsubscribe</c> and <c>WriteClientConfiguration</c>
 		///   methods. </remarks>
 		/// <seealso cref="wclGattCharacteristic" />
 		/// <seealso cref="wclGattOperationFlag" />
@@ -11695,9 +11609,9 @@ namespace wclBluetooth
 			const wclGattSubscribeKind SubscribeKind = skManual);
 
 		/// <summary> Gets the current connection parameters. </summary>
-		/// <param name="Params"> If the function completed with success on output
+		/// <param name="Params"> If the function completes successfully, on output it
 		///   contains the current connection parameters. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> This feature is supported with <c>BLED112</c> dongle and with
@@ -11705,11 +11619,11 @@ namespace wclBluetooth
 		///   above. </remarks>
 		/// <seealso cref="wclBluetoothLeConnectionParameters" />
 		int GetConnectionParams(wclBluetoothLeConnectionParameters& Params);
-		/// <summary> Request the connection parameters change to the specified
+		/// <summary> Requests the connection parameters change to the specified
 		///   preferred connection parameters. </summary>
 		/// <param name="Params"> The preferred Bluetooth LE connection parameters
 		///   type. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> When performing firmware updates, higher throughput is
@@ -11726,21 +11640,21 @@ namespace wclBluetooth
 		///   connections concurrently, and reduces power usage on both the host OS
 		///   and on the peripheral device. </para>
 		///   <para> If the connection parameters were changed successfully the
-		///   <c>OnConnectionParamsChanged</c> even fires. </para>
+		///   <c>OnConnectionParamsChanged</c> event fires. </para>
 		///   <para> This feature is supported with <c>BLED112</c> dongle and with
 		///   <c>Microsoft</c> Bluetooth drivers on <c>Windows 11</c> and
 		///   above. </para> </remarks>
 		/// <seealso cref="wclBluetoothLeConnectionParametersType" />
 		int SetConnectionParams(const wclBluetoothLeConnectionParametersType Params);
-		/// <summary> Request the connection parameters change to the specified
+		/// <summary> Requests the connection parameters change to the specified
 		///   preferred connection parameters. </summary>
 		/// <param name="Params"> The preferred Bluetooth LE connection parameters
 		///   value. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks><para> If the connection parameters were changed successfully
-		///   the <c>OnConnectionParamsChanged</c> even fires. </para>
+		///   the <c>OnConnectionParamsChanged</c> event fires. </para>
 		///   <para> This feature is supported with <c>BLED112</c> dongle and with
 		///   <c>Microsoft</c> Bluetooth drivers on <c>Windows 11</c> and
 		///   above. </para> </remarks>
@@ -11748,52 +11662,43 @@ namespace wclBluetooth
 		int SetConnectionParams(const wclBluetoothLeConnectionParametersValue& Params);
 
 		/// <summary> Reads the maximum PDU size for the current connection. </summary>
-		/// <param name="Size"> If the method completed with success on output
+		/// <param name="Size"> If the method completes successfully, on output it
 		///   contains the maximum PDU size. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
-		/// <remarks> The PDU size includes header and payload. For example if
-		///   PDU size is 23 bytes the allowed payload is 20 bytes. </remarks>
+		/// <remarks> The PDU size includes header and payload. For example, if
+		///   the PDU size is 23 bytes, the allowed payload is 20 bytes. </remarks>
 		int GetMaxPduSize(unsigned short& Size);
 		/// <summary> Reads the maximum payload size for the current
 		///   connection. </summary>
-		/// <param name="Size"> If the method completed with success on output
+		/// <param name="Size"> If the method completes successfully, on output it
 		///   contains the maximum payload size. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetMaxPayloadSize(unsigned short& Size);
 
 		/// <summary> Reads the Bluetooth LE physical layer (PHY)
 		///   information. </summary>
-		/// <param name="Info"> If the method completed with success on output
+		/// <param name="Info"> If the method completes successfully, on output it
 		///   contains the connection PHY information. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclBluetoothLeConnectionPhy" />
 		int GetConnectionPhyInfo(wclBluetoothLeConnectionPhy& Info);
 
 		/// <summary> Gets the Radio used for connection. </summary>
-		/// <returns> The <see cref="CwclBluetoothRadio" /> object that used for
+		/// <returns> The <see cref="CwclBluetoothRadio" /> object that is used for
 		///   connection. </returns>
 		/// <seealso cref="CwclBluetoothRadio" />
 		CwclBluetoothRadio* GetRadio() const;
 		/// <summary> Gets the Radio used for connection. </summary>
-		/// <value> The <see cref="CwclBluetoothRadio" /> object that used for
+		/// <value> The <see cref="CwclBluetoothRadio" /> object that is used for
 		///   connection. </value>
 		/// <seealso cref="CwclBluetoothRadio" />
 		__declspec(property(get = GetRadio)) CwclBluetoothRadio* Radio;
-
-		/// <summary> Gets a reliable write operation status. </summary>
-		/// <returns> <c>True</c> when a reliable write operation was started and is
-		///   still active. <c>False</c> otherwise. </returns>
-		bool GetReliableWriteActive() const;
-		/// <summary> Gets a reliable write operation status. </summary>
-		/// <value> <c>True</c> when a reliable write operation was started and is
-		///   still active. <c>False</c> otherwise. </value>
-		__declspec(property(get = GetReliableWriteActive)) bool ReliableWriteActive;
 
 		/// <summary> Gets the client state. </summary>
 		/// <returns> The client state. </returns>
@@ -11813,7 +11718,7 @@ namespace wclBluetooth
 		/// <param name="Value"> The Bluetooth MAC address. </param>
 		/// <remarks> If an application changes the property when connection is
 		///   active the <see cref="wclEGattClient" /> exception
-		///   raises. </remarks>
+		///   is raised. </remarks>
 		/// <exception cref="wclEGattClient"></exception>
 		void SetAddress(const __int64 Value);
 		/// <summary> Gets and sets a target Bluetooth device's MAC
@@ -11821,28 +11726,28 @@ namespace wclBluetooth
 		/// <value> The Bluetooth MAC address. </value>
 		/// <remarks> If an application changes the property when connection is
 		///   active the <see cref="wclEGattClient" /> exception
-		///   raises. </remarks>
+		///   is raised. </remarks>
 		/// <exception cref="wclEGattClient"></exception>
 		__declspec(property(get = GetAddress, put = SetAddress)) __int64 Address;
 
 		/// <summary> Gets connection mode. </summary>
-		/// <returns> The Boolean indicates the connection mode. </returns>
-		/// <remarks> If this property set to <c>True</c> the connection to a target
+		/// <returns> A Boolean that indicates the connection mode. </returns>
+		/// <remarks> If this property is set to <c>True</c> the connection to a target
 		///   device will be executed on first services read or when the OS decided
 		///   to do that. If the property is <c>False</c> the connection will be
 		///   executed (if possible) on <c>Connect</c> call. </remarks>
 		bool GetConnectOnRead() const;
 		/// <summary> Sets connection mode. </summary>
-		/// <param name="Value"> The Boolean indicates the connection mode. </param>
-		/// <remarks> If this property set to <c>True</c> the connection to a target
+		/// <param name="Value"> A Boolean that indicates the connection mode. </param>
+		/// <remarks> If this property is set to <c>True</c> the connection to a target
 		///   device will be executed on first services read or when the OS decided
 		///   to do that. If the property is <c>False</c> the connection will be
 		///   executed (if possible) on <c>Connect</c> call. </remarks>
 		/// <exception cref="wclEGattClient"></exception>
 		void SetConnectOnRead(const bool Value);
 		/// <summary> Gets and sets connection mode. </summary>
-		/// <value> The Boolean indicates the connection mode. </value>
-		/// <remarks> If this property set to <c>True</c> the connection to a target
+		/// <value> A Boolean that indicates the connection mode. </value>
+		/// <remarks> If this property is set to <c>True</c> the connection to a target
 		///   device will be executed on first services read or when the OS decided
 		///   to do that. If the property is <c>False</c> the connection will be
 		///   executed (if possible) on <c>Connect</c> call. </remarks>
@@ -11851,27 +11756,27 @@ namespace wclBluetooth
 			bool ConnectOnRead;
 
 		/// <summary> Gets the notifications mode. </summary>
-		/// <returns> The Boolean indicates the notifications mode. </returns>
-		/// <remarks> If this property set to <c>True</c> the characteristic value
+		/// <returns> A Boolean that indicates the notifications mode. </returns>
+		/// <remarks> If this property is set to <c>True</c> the characteristic value
 		///   changes notification (and/or indication) will work correctly with
-		///   some boards (such as <c>Bluno</c>, <c>Bluno Meag</c> and some others)
-		///   that do not have <c>Characteristic Client Configucation
+		///   some boards (such as <c>Bluno</c>, <c>Bluno Mega</c> and some others)
+		///   that do not have <c>Characteristic Client Configuration
 		///   Descriptor</c>. </remarks>
 		bool GetForceNotifications() const;
 		/// <summary> Sets the notifications mode. </summary>
-		/// <param name="Value"> The Boolean indicates the notifications mode. </param>
-		/// <remarks> If this property set to <c>True</c> the characteristic value
+		/// <param name="Value"> A Boolean that indicates the notifications mode. </param>
+		/// <remarks> If this property is set to <c>True</c> the characteristic value
 		///   changes notification (and/or indication) will work correctly with
-		///   some boards (such as <c>Bluno</c>, <c>Bluno Meag</c> and some others)
-		///   that do not have <c>Characteristic Client Configucation
+		///   some boards (such as <c>Bluno</c>, <c>Bluno Mega</c> and some others)
+		///   that do not have <c>Characteristic Client Configuration
 		///   Descriptor</c>. </remarks>
 		void SetForceNotifications(const bool Value);
 		/// <summary> Gets and sets the notifications mode. </summary>
-		/// <value> The Boolean indicates the notifications mode. </value>
-		/// <remarks> If this property set to <c>True</c> the characteristic value
+		/// <value> A Boolean that indicates the notifications mode. </value>
+		/// <remarks> If this property is set to <c>True</c> the characteristic value
 		///   changes notification (and/or indication) will work correctly with
-		///   some boards (such as <c>Bluno</c>, <c>Bluno Meag</c> and some others)
-		///   that do not have <c>Characteristic Client Configucation
+		///   some boards (such as <c>Bluno</c>, <c>Bluno Mega</c> and some others)
+		///   that do not have <c>Characteristic Client Configuration
 		///   Descriptor</c>. </remarks>
 		/// <exception cref="wclEGattClient"></exception>
 		__declspec(property(get = GetForceNotifications, put = SetForceNotifications))
@@ -11887,7 +11792,7 @@ namespace wclBluetooth
 		///   handler. If an application needs to use it outside the event handler
 		///   it must be copied. </para>
 		///   <para> To receive characteristic value change events an application
-		///   must first subscribe for characteristic changes notification
+		///   must first subscribe to the characteristic change notifications
 		///   by calling <c>Subscribe</c> method. </para> </remarks>
 		wclGattCharacteristicChangedEvent(OnCharacteristicChanged);
 		/// <summary> The event fires when a connection to a remote device has been
@@ -11902,7 +11807,7 @@ namespace wclBluetooth
 		///   <see cref="WCL_E_SUCCESS" /> an application may call <c>Connect</c>
 		///   method again from inside the event handler. </remarks>
 		wclClientConnectionConnectEvent(OnConnect);
-		/// <summary> The event fires when the connection parameters
+		/// <summary> The event fires when the connection parameters have
 		///   changed. </summary>
 		/// <param name="Sender"> The object that initiated the event. </param>
 		/// <remarks> <para> Once this event received an application can use the
@@ -11912,7 +11817,7 @@ namespace wclBluetooth
 		///   <c>Microsoft</c> Bluetooth drivers on <c>Windows 11</c> and
 		///   above. </para> </remarks>
 		wclNotifyEvent(OnConnectionParamsChanged);
-		/// <summary> The event fires when the connection PHY changed. </summary>
+		/// <summary> The event fires when the connection PHY has changed. </summary>
 		/// <param name="Sender"> The object that initiated the event. </param>
 		/// <remarks> <para> Once this event received an application can use the
 		///   <c>GetConnectionParams</c> method to get the current connection
@@ -11920,15 +11825,15 @@ namespace wclBluetooth
 		///   <para> This feature is supported with <c>Microsoft</c> Bluetooth
 		///   drivers on <c>Windows 11</c> and above. </para> </remarks>
 		wclNotifyEvent(OnConnectionPhyChanged);
-		/// <summary> The even fires when a connection to a remote device has been
+		/// <summary> The event fires when a connection to a remote device has been
 		///   closed. </summary>
 		/// <param name="Sender"> The object that initiated the event. </param>
 		/// <param name="Reason"> The disconnection code. If the
 		///   parameter is <see cref="WCL_E_SUCCESS" /> the connection was closed
-		///   by the <c>Disconnect</c> call. Otherwise indicates the disconnection
+		///   by the <c>Disconnect</c> call. Otherwise, it indicates the disconnection
 		///   reason. </param>
 		wclClientConnectionDisconnectEvent(OnDisconnect);
-		/// <summary> The event fires when the maximum PDU size changed. </summary>
+		/// <summary> The event fires when the maximum PDU size has changed. </summary>
 		/// <remarks> Once the event fires an application can use the
 		///   <c>GetMaxPduSize</c> method to read the current maximum PDU
 		///   size. </remarks>
@@ -11936,7 +11841,7 @@ namespace wclBluetooth
 	};
 
 	/// <summary> Bluetooth Low Energy GATT server. </summary>
-	/// <remarks> The <c>TwclGattServer</c> component enables an
+	/// <remarks> The <c>CwclGattServer</c> component enables an
 	///   application to act as GATT peripheral device. </remarks>
 	/// <seealso cref="CwclBluetoothComponent" />
 	class CwclGattServer : public CwclBluetoothComponent
@@ -11978,12 +11883,12 @@ namespace wclBluetooth
 		virtual void DoClientDisconnected(CwclGattServerClient* const Client);
 		/// <summary> Fires the <c>OnConnectionParamsChanged</c> event. </summary>
 		/// <param name="Client"> The <see cref="CwclGattServerClient" /> object
-		///   that represents a disconnected client. </param>
+		///   that represents a GATT server client. </param>
 		/// <seealso cref="CwclGattServerClient" />
 		virtual void DoConnectionParamsChanged(CwclGattServerClient* const Client);
 		/// <summary> Fires the <c>OnConnectionPhyChanged</c> event. </summary>
 		/// <param name="Client"> The <see cref="CwclGattServerClient" /> object
-		///   that represents a disconnected client. </param>
+		///   that represents a GATT server client. </param>
 		/// <seealso cref="CwclGattServerClient" />
 		virtual void DoConnectionPhyChanged(CwclGattServerClient* const Client);
 		/// <summary> Fires the <c>OnMaxPduSizeChanged</c> event. </summary>
@@ -11999,7 +11904,7 @@ namespace wclBluetooth
 		/// <param name="Client"> The <see cref="CwclGattServerClient" /> object
 		///   that requested read. </param>
 		/// <param name="Characteristic"> The local GATT characteristic object
-		///   that requested the write operation. </param>
+		///   that requested the read operation. </param>
 		/// <param name="Request"> The GATT read request object. </param>
 		/// <remarks> This method is called when a remote GATT client requests
 		///   read from the characteristic. An application must call the
@@ -12017,8 +11922,8 @@ namespace wclBluetooth
 		/// <summary> Fires the <c>OnSubscribed</c> event. </summary>
 		/// <param name="Client"> The <see cref="CwclGattServerClient" /> object
 		///   that subscribed. </param>
-		/// <param name="Characteristic"> The characteristic object for which writes
-		///   is executing. </param>
+		/// <param name="Characteristic"> The characteristic object for which the subscription
+		///   is being executed. </param>
 		/// <seealso cref="CwclGattServerClient" />
 		/// <seealso cref="CwclGattLocalCharacteristic" />
 		virtual void DoSubscribed(CwclGattServerClient* const Client,
@@ -12026,8 +11931,8 @@ namespace wclBluetooth
 		/// <summary> Fires the <c>OnUnsubscribed</c> event. </summary>
 		/// <param name="Client"> The <see cref="CwclGattServerClient" /> object
 		///   that unsubscribed. </param>
-		/// <param name="Characteristic"> The characteristic object for which writes
-		///   is executing. </param>
+		/// <param name="Characteristic"> The characteristic object for which the subscription
+		///   is being executed. </param>
 		/// <seealso cref="CwclGattServerClient" />
 		/// <seealso cref="CwclGattLocalCharacteristic" />
 		virtual void DoUnsubscribed(CwclGattServerClient* const Client,
@@ -12047,7 +11952,7 @@ namespace wclBluetooth
 			CwclGattLocalCharacteristicWriteRequest* const Request);
 		
 	public:
-		/// <summary> Creates new component. </summary>
+		/// <summary> Creates a new component. </summary>
 		CwclGattServer();
 		/// <summary> Frees the component. </summary>
 		/// <remarks> The component must always be destroyed in the same thread it
@@ -12057,7 +11962,7 @@ namespace wclBluetooth
 		/// <summary> Initializes Bluetooth LE GATT Server. </summary>
 		/// <param name="Radio"> The <see cref="CwclBluetoothRadio" /> object used
 		///   to communicate with a remote Bluetooth device. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> Before adding services and characteristics an
@@ -12068,7 +11973,7 @@ namespace wclBluetooth
 		/// <seealso cref="CwclBluetoothRadio" />
 		int Initialize(CwclBluetoothRadio* const Radio);
 		/// <summary> Uninitializes the Bluetooth LE GATT Server. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> An application must call this method after stopping the
@@ -12079,36 +11984,36 @@ namespace wclBluetooth
 		int Uninitialize();
 		
 		/// <summary> Starts the GATT server. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Start();
 		/// <summary> Stops the GATT server. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Stop();
 		
-		/// <summary> Creates new local GATT service and adds it to the services
+		/// <summary> Creates a new local GATT service and adds it to the services
 		///   list. </summary>
 		/// <param name="Uuid"> The service's UUID. </param>
-		/// <param name="Service"> If the function completed with success this
+		/// <param name="Service"> If the function completes successfully this
 		///   parameter receives a just created GATT local service object. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclGattUuid" />
 		/// <seealso cref="CwclGattLocalService" />
 		int AddService(const wclGattUuid& Uuid, CwclGattLocalService*& Service);
 		/// <summary> Clears the local services list. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int ClearServices();
-		/// <summary> Deletes the service with given index. </summary>
+		/// <summary> Deletes the service with the given index. </summary>
 		/// <param name="Index"> The service's index. The parameter must be in range
 		///   between 0 and ServicesCount - 1. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int DeleteService(const size_t Index);
@@ -12141,7 +12046,7 @@ namespace wclBluetooth
 		/// <summary> Gets the local GATT service by its index. </summary>
 		/// <param name="Index"> The service's index. The parameter must be in range
 		///   between 0 and ServicesCount - 1. If the parameter is out of range the
-		///   <see cref="wclEInvalidArgument" /> exception raises. </param>
+		///   <see cref="wclEInvalidArgument" /> exception is raised. </param>
 		/// <returns> The local GATT service object. </returns>
 		/// <seealso cref="CwclGattLocalService" />
 		/// <exception cref="wclEInvalidArgument"></exception>
@@ -12164,7 +12069,7 @@ namespace wclBluetooth
 		/// <summary> Gets the GATT server client by its index. </summary>
 		/// <param name="Index"> The client's index. The parameter must be in range
 		///   between 0 and ClientsCount - 1. If the parameter is out of range the
-		///   <see cref="wclEInvalidArgument" /> exception raises. </param>
+		///   <see cref="wclEInvalidArgument" /> exception is raised. </param>
 		/// <returns> The GATT server client object. </returns>
 		/// <seealso cref="CwclGattServerClient" />
 		/// <exception cref="wclEInvalidArgument"></exception>
@@ -12182,7 +12087,7 @@ namespace wclBluetooth
 		/// <value> The clients count. </value>
 		__declspec(property(get = GetClientsCount)) size_t ClientsCount;
 
-		/// <summary> The event fires when a client connected to the
+		/// <summary> The event fires when a client has connected to the
 		///   server. </summary>
 		/// <summary> The GATT server client event handlers prototype. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
@@ -12190,7 +12095,7 @@ namespace wclBluetooth
 		///   represents a GATT server client. </param>
 		/// <seealso cref="CwclGattServerClient" />
 		wclGattServerClientEvent(OnClientConnected);
-		/// <summary> The event fires when a client disconnected from
+		/// <summary> The event fires when a client has disconnected from
 		///   the server. </summary>
 		/// <summary> The GATT server client event handlers prototype. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
@@ -12198,7 +12103,7 @@ namespace wclBluetooth
 		///   represents a GATT server client. </param>
 		/// <seealso cref="CwclGattServerClient" />
 		wclGattServerClientEvent(OnClientDisconnected);
-		/// <summary> The event fires when the connection parameters
+		/// <summary> The event fires when the connection parameters have
 		///   changed. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Client"> The <see cref="CwclGattServerClient" /> object that
@@ -12210,7 +12115,7 @@ namespace wclBluetooth
 		///   drivers on <c>Windows 11</c> and above. </para> </remarks>
 		/// <seealso cref="CwclGattServerClient" />
 		wclGattServerClientEvent(OnConnectionParamsChanged);
-		/// <summary> The event fires when the connection PHY changed. </summary>
+		/// <summary> The event fires when the connection PHY has changed. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Client"> The <see cref="CwclGattServerClient" /> object that
 		///   represents a GATT server client. </param>
@@ -12221,14 +12126,14 @@ namespace wclBluetooth
 		///   drivers on <c>Windows 11</c> and above. </para> </remarks>
 		/// <seealso cref="CwclGattServerClient" />
 		wclGattServerClientEvent(OnConnectionPhyChanged);
-		/// <summary> The event fires when maximum PDU size changed for the
+		/// <summary> The event fires when the maximum PDU size has changed for the
 		///   connected client. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Client"> The <see cref="CwclGattServerClient" /> object that
 		///   represents a GATT server client. </param>
 		/// <seealso cref="CwclGattServerClient" />
 		wclGattServerClientEvent(OnMaxPduSizeChanged);
-		/// <summary> The event fires when a maximum notification size of a
+		/// <summary> The event fires when the maximum notification size of a
 		///   subscribed client has been changed. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Client"> The <see cref="CwclGattServerClient" /> object that
@@ -12236,16 +12141,16 @@ namespace wclBluetooth
 		/// <seealso cref="CwclGattServerClient" />
 		wclGattServerClientEvent(OnNotificationSizeChanged);
 		/// <summary> The event fires when a remote GATT client requests
-		///   characteristic's data read. </summary>
+		///   a characteristic data read. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Client"> The <see cref="CwclGattServerClient" /> object that
 		///   requested read. </param>
-		/// <param name="Characteristic"> The characteristic object for which writes
-		///   is executing. </param>
+		/// <param name="Characteristic"> The characteristic object for which the read
+		///   is being executed. </param>
 		/// <param name="Request"> The GATT read request object. </param>
 		/// <seealso cref="CwclGattServerClient" />
 		/// <seealso cref="CwclGattLocalCharacteristic" />
-		/// <seealso cref="TwclGattLocalCharacteristicReadRequest" />
+		/// <seealso cref="wclGattLocalCharacteristicReadRequest" />
 		wclGattLocalCharacteristicReadEvent(OnRead);
 		/// <summary> The event fires when the Bluetooth LE GATT Server has been
 		///   successfully started. </summary>
@@ -12256,22 +12161,22 @@ namespace wclBluetooth
 		/// <param name="Sender"> The object that initiated the event. </param>
 		wclNotifyEvent(OnStopped);
 		/// <summary> The event fires when a remote GATT client subscribes to the
-		///   characteristic changes notifications or indications. </summary>
+		///   characteristic change notifications or indications. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Client"> The <see cref="CwclGattServerClient" /> object that
 		///   subscribed or unsubscribed. </param>
-		/// <param name="Characteristic"> The characteristic object for which writes
-		///   is executing. </param>
+		/// <param name="Characteristic"> The characteristic object to which the client
+		///   subscribed. </param>
 		/// <seealso cref="CwclGattServerClient" />
 		/// <seealso cref="CwclGattLocalCharacteristic" />
 		wclGattLocalCharacteristicSubscribedClientsChangedEvent(OnSubscribed);
 		/// <summary> The event fires when a remote GATT client unsubscribes from
-		///   the characteristic changes notifications or indications. </summary>
+		///   the characteristic change notifications or indications. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Client"> The <see cref="CwclGattServerClient" /> object that
 		///   subscribed or unsubscribed. </param>
-		/// <param name="Characteristic"> The characteristic object for which writes
-		///   is executing. </param>
+		/// <param name="Characteristic"> The characteristic object to which the client
+		///   subscribed. </param>
 		/// <seealso cref="CwclGattServerClient" />
 		/// <seealso cref="CwclGattLocalCharacteristic" />
 		wclGattLocalCharacteristicSubscribedClientsChangedEvent(OnUnsubscribed);
@@ -12280,17 +12185,17 @@ namespace wclBluetooth
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Client"> The <see cref="CwclGattServerClient" /> object that
 		///   requested write. </param>
-		/// <param name="Characteristic"> The characteristic object for which writes
-		///   is executing. </param>
+		/// <param name="Characteristic"> The characteristic object for which the write
+		///   is being executed. </param>
 		/// <param name="Request"> The GATT characteristic write request object. </param>
 		/// <seealso cref="CwclGattServerClient" />
 		/// <seealso cref="CwclGattLocalCharacteristic" />
-		/// <seealso cref="TwclGattLocalCharacteristicWriteRequest" />
+		/// <seealso cref="wclGattLocalCharacteristicWriteRequest" />
 		wclGattLocalCharacteristicWriteEvent(OnWrite);
 	};
 
 	/// <summary> The Bluetooth LE Beacon watcher. </summary>
-	/// <remarks> The component allows to monitor Bluetooth LE Beacon advertisement
+	/// <remarks> The component allows monitoring Bluetooth LE Beacon advertisement
 	///   packets. </remarks>
 	/// <seealso cref="CwclBluetoothComponent" />
 	class CwclBluetoothLeBeaconWatcher : public CwclBluetoothComponent
@@ -12411,7 +12316,7 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="Appearance"> The Bluetooth LE device appearance
 		///   value. </param>
@@ -12423,7 +12328,7 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="Name"> The Bluetooth LE advertiser's name. </param>
 		/// <param name="PacketType"> The Bluetooth LE advertisement data packet
@@ -12442,7 +12347,7 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="AddressType"> The Bluetooth LE address type. </param>
 		/// <param name="TxPower"> The received transmit power of the
@@ -12467,7 +12372,7 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="DataType"> The frame's data type. </param>
 		/// <param name="Data"> The frame's raw bytes data. If there is no data the
@@ -12481,10 +12386,10 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="Data"> The frame's raw bytes data. If there is no data the
-		///   value is <c>nil</c>. </param>
+		///   value is <c>NULL</c>. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 		virtual void DoAdvertisementReceived(const __int64 Address, const __int64 Timestamp,
 			const char Rssi, const wclBluetoothLeAdvertisementFrameRawData& Data);
@@ -12492,9 +12397,9 @@ namespace wclBluetooth
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="Uuid"> The 16 bit service UUID. </param>
+		/// <param name="Uuid"> The 16-bit service UUID. </param>
 		/// <param name="Data"> The service data. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 		virtual void DoAdvertisementService16DataFrame(const __int64 Address,
@@ -12504,9 +12409,9 @@ namespace wclBluetooth
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="Uuid"> The 32 bit service UUID. </param>
+		/// <param name="Uuid"> The 32-bit service UUID. </param>
 		/// <param name="Data"> The service data. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 		virtual void DoAdvertisementService32DataFrame(const __int64 Address,
@@ -12516,9 +12421,9 @@ namespace wclBluetooth
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="Uuid"> The 128 bit service UUID. </param>
+		/// <param name="Uuid"> The 128-bit service UUID. </param>
 		/// <param name="Data"> The service data. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 		virtual void DoAdvertisementService128DataFrame(const __int64 Address,
@@ -12529,9 +12434,9 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="Uuid"> The 16 bit service UUID. </param>
+		/// <param name="Uuid"> The 16-bit service UUID. </param>
 		virtual void DoAdvertisementServiceSol16Frame(const __int64 Address,
 			const __int64 Timestamp, const char Rssi, const unsigned short Uuid);
 		/// <summary> Fires the <c>OnServiceSol32Frame</c> event. </summary>
@@ -12539,9 +12444,9 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="Uuid"> The 32 bit service UUID. </param>
+		/// <param name="Uuid"> The 32-bit service UUID. </param>
 		virtual void DoAdvertisementServiceSol32Frame(const __int64 Address,
 			const __int64 Timestamp, const char Rssi, const unsigned long Uuid);
 		/// <summary> Fires the <c>OnServiceSol128Frame</c> event. </summary>
@@ -12549,9 +12454,9 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="Uuid"> The 128 bit service UUID. </param>
+		/// <param name="Uuid"> The 128-bit service UUID. </param>
 		virtual void DoAdvertisementServiceSol128Frame(const __int64 Address,
 			const __int64 Timestamp, const char Rssi, const GUID& Uuid);
 		/// <summary> Fires the <c>OnAdvertisementTxPowerLevelFrame</c> event. </summary>
@@ -12559,9 +12464,9 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="TxPower"> The TX power level in range from -127 to 128
+		/// <param name="TxPower"> The TX power level in the range from -127 to 128
 		///   dBm. </param>
 		virtual void DoAdvertisementTxPowerLevelFrame(const __int64 Address,
 			const __int64 Timestamp, const char Rssi, const char TxPower);
@@ -12570,7 +12475,7 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="Uuid"> The advertised UUID value. </param>
 		virtual void DoAdvertisementUuidFrame(const __int64 Address, const __int64 Timestamp,
@@ -12580,14 +12485,14 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="CompanyId"> The beacon's manufacturer ID as defined in the
 		///   Bluetooth SIG Assigned Numbers. </param>
 		/// <param name="Major"> The beacon's Major value. </param>
 		/// <param name="Minor"> The beacon's Minor value. </param>
 		/// <param name="Uuid"> The beacon's UUID. </param>
-		/// <param name="TxRssi"> The beacon's RSSI value in dBm at range between
+		/// <param name="TxRssi"> The beacon's RSSI value in dBm in the range between
 		///   -100 dBm and +20 dBm at 1 dBm resolution measured at 1 meter
 		///   distance. </param>
 		/// <param name="Reserved"> A 1-byte value from 0x00 to 0xFF. Interpretation
@@ -12638,7 +12543,7 @@ namespace wclBluetooth
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementInfo" />
-		/// <seealso cref="wclBluetoothLeAppleHeySiriFrameData" />
+		/// <seealso cref="wclBluetoothLeAppleHandoffFrameData" />
 		virtual void DoAppleHandoffFrame(const wclBluetoothLeAdvertisementInfo& Info,
 			const wclBluetoothLeAppleHandoffFrameData& Data);
 		/// <summary> Fires the <c>OnAppleHeySiriFrame</c> event. </summary>
@@ -12718,7 +12623,7 @@ namespace wclBluetooth
 		/// <param name="Address"> The drone's MAC address. </param>
 		/// <param name="Timestamp"> The message's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="Raw"> The raw DRI ASD messages data. </param>
 		virtual void DoDriAsdMessage(const __int64 Address, const __int64 Timestamp,
@@ -12728,7 +12633,7 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="AdvCnt"> The running count of advertisement frames of all
 		///   types emitted by the beacon since power-up or reboot, useful for
@@ -12742,7 +12647,7 @@ namespace wclBluetooth
 		///   time since beacon power-up or reboot. If this value is reset (e.g. on
 		///   a reboot), the AdvCnt count field is also reset. </param>
 		/// <param name="Temp"> The beacon temperature in degrees Celsius sensed by
-		///   the beacon. If not supported the value is -128 °C. </param>
+		///   the beacon. If not supported the value is -128 deg CC. </param>
 		/// <param name="Data"> The additional frame data. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 		virtual void DoEddystoneTlmFrame(const __int64 Address, const __int64 Timestamp,
@@ -12754,9 +12659,9 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="TxRssi"> The beacon's RSSI value in dBm at range between
+		/// <param name="TxRssi"> The beacon's RSSI value in dBm in the range between
 		///   -100 dBm and +20 dBm at 1 dBm resolution measured at 0 meter
 		///   distance. </param>
 		/// <param name="Uuid"> The Eddystone ID: 10 bytes - Namespace ID and 6
@@ -12771,9 +12676,9 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="TxRssi"> The beacon's RSSI value in dBm at range between
+		/// <param name="TxRssi"> The beacon's RSSI value in dBm in the range between
 		///   -100 dBm and +20 dBm at 1 dBm resolution measured at 0 meter
 		///   distance. </param>
 		/// <param name="Url"> The Eddystone URL. </param>
@@ -12784,12 +12689,12 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="CompanyId"> The beacon's manufacturer ID as defined in the
 		///   Bluetooth SIG Assigned Numbers. </param>
 		/// <param name="Data"> The frame raw data. The value can be <c>NULL</c> if
-		///   there is no any data available in the frame. </param>
+		///   there is no data available in the frame. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 		virtual void DoManufacturerRawFrame(const __int64 Address, const __int64 Timestamp,
 			const char Rssi, const unsigned short CompanyId,
@@ -12799,7 +12704,7 @@ namespace wclBluetooth
 		///   address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="ScenarioType"> The beacon scenario. </param>
 		/// <param name="Version"> The protocol version. </param>
@@ -12830,7 +12735,7 @@ namespace wclBluetooth
 		virtual void DoStopped();
 
 	public:
-		/// <summary> Creates new component. </summary>
+		/// <summary> Creates a new component. </summary>
 		CwclBluetoothLeBeaconWatcher();
 		/// <summary> Frees the component. </summary>
 		/// <remarks> The component must always be destroyed in the same thread it
@@ -12840,15 +12745,15 @@ namespace wclBluetooth
 		/// <summary> Starts monitoring for Bluetooth LE Beacons. </summary>
 		/// <param name="Radio"> The <see cref="CwclBluetoothRadio" /> object used
 		///   to communicate with a remote Bluetooth device. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> If the method returns error try to call this method with
 		///   default scan parameters. </remarks>
-		/// <seealso cref="TwclBluetoothRadio" />
+		/// <seealso cref="CwclBluetoothRadio" />
 		int Start(CwclBluetoothRadio* const Radio);
 		/// <summary> Stops monitoring for Bluetooth LE Beacons. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> This feature is supported on Windows 10 with the Microsoft
@@ -12856,7 +12761,7 @@ namespace wclBluetooth
 		int Stop();
 
 		/// <summary> Restores the default scan parameters. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int RestoreDefaults();
@@ -12880,19 +12785,17 @@ namespace wclBluetooth
 		__declspec(property(get = GetRadio)) CwclBluetoothRadio* Radio;
 
 		/// <summary> Gets the Extended Advertisement receiving flag. </summary>
-		/// <returns> <c>True</c> if the Extended Advertising format enabled. </returns>
+		/// <returns> <c>True</c> if the Extended Advertising format is enabled. </returns>
 		bool GetAllowExtendedAdvertisements() const;
 		/// <summary> Sets the Extended Advertisement receiving flag. </summary>
 		/// <param name="Value"> Set this parameter to <c>True</c> to enable receiving
-		///   advertisements of the Extended Advertising format can be
-		///   received. </param>
+		///   advertisements of the Extended Advertising format. </param>
 		/// <exception cref="wclEBluetoothLeBeacon"></exception>
 		void SetAllowExtendedAdvertisements(const bool Value);
 		/// <summary> Gets and sets the Extended Advertisement receiving
 		///   flag. </summary>
 		/// <value> Set this parameter to <c>True</c> to enable receiving
-		///   advertisements of the Extended Advertising format can be
-		///   received. </value>
+		///   advertisements of the Extended Advertising format. </value>
 		/// <exception cref="wclEBluetoothLeBeacon"></exception>
 		__declspec(property(get = GetAllowExtendedAdvertisements, put = SetAllowExtendedAdvertisements))
 			bool AllowExtendedAdvertisements;
@@ -12915,27 +12818,27 @@ namespace wclBluetooth
 
 		/// <summary> Gets a Bluetooth LE scan parameters type. </summary>
 		/// <returns> A Bluetooth LE scan parameters type. </returns>
-		/// <remarks> If the <c>ScanParametersType</c> set to <c>ptCustom</c> the
+		/// <remarks> If the <c>ScanParametersType</c> is set to <c>ptCustom</c> the
 		///   <c>ScanInterval</c> and <c>ScanWindow</c> properties are used as the
-		///   scan parameters. If the <c>ScanParametersType</c> set to any other
+		///   scan parameters. If the <c>ScanParametersType</c> is set to any other
 		///   value the <c>ScanInterval</c> and <c>ScanWindow</c> properties are
 		///   ignored. </remarks>
 		/// <seealso cref="wclBluetoothLeScanParametersType" />
 		wclBluetoothLeScanParametersType GetScanParametersType() const;
 		/// <summary> Sets a Bluetooth LE scan parameters type. </summary>
 		/// <param name="Value"> A Bluetooth LE scan parameters type. </param>
-		/// <remarks> If the <c>ScanParametersType</c> set to <c>ptCustom</c> the
+		/// <remarks> If the <c>ScanParametersType</c> is set to <c>ptCustom</c> the
 		///   <c>ScanInterval</c> and <c>ScanWindow</c> properties are used as the
-		///   scan parameters. If the <c>ScanParametersType</c> set to any other
+		///   scan parameters. If the <c>ScanParametersType</c> is set to any other
 		///   value the <c>ScanInterval</c> and <c>ScanWindow</c> properties are
 		///   ignored. </remarks>
 		/// <seealso cref="wclBluetoothLeScanParametersType" />
 		void SetScanParametersType(const wclBluetoothLeScanParametersType Value);
 		/// <summary> Gets and sets a Bluetooth LE scan parameters type. </summary>
 		/// <value> A Bluetooth LE scan parameters type. </value>
-		/// <remarks> If the <c>ScanParametersType</c> set to <c>ptCustom</c> the
+		/// <remarks> If the <c>ScanParametersType</c> is set to <c>ptCustom</c> the
 		///   <c>ScanInterval</c> and <c>ScanWindow</c> properties are used as the
-		///   scan parameters. If the <c>ScanParametersType</c> set to any other
+		///   scan parameters. If the <c>ScanParametersType</c> is set to any other
 		///   value the <c>ScanInterval</c> and <c>ScanWindow</c> properties are
 		///   ignored. </remarks>
 		/// <seealso cref="wclBluetoothLeScanParametersType" />
@@ -12943,17 +12846,17 @@ namespace wclBluetooth
 			wclBluetoothLeScanParametersType ScanParametersType;
 
 		/// <summary> Gets the current scan interval value. </summary>
-		/// <returns> The Bluetooth LE scan interval in 0.625 ms units </returns>
+		/// <returns> The Bluetooth LE scan interval in 0.625 ms units. </returns>
 		unsigned short GetScanInterval() const;
 		/// <summary> Sets scan interval value. </summary>
-		/// <param name="Value"> Specifies the Bluetooth LE scan in 0.625 ms units. The value
-		///   must be in range between 4 and 16384. </param>
+		/// <param name="Value"> Specifies the Bluetooth LE scan interval in 0.625 ms units. The value
+		///   must be in the range between 4 and 16384. </param>
 		/// <exception cref="wclEInvalidArgument"></exception>
 		/// <exception cref="wclEBluetoothLeBeacon"></exception>
 		void SetScanInterval(unsigned short Value);
 		/// <summary> Gets and sets the current scan interval value. </summary>
-		/// <value> Specifies the Bluetooth LE scan in 0.625 ms units. The value
-		///   must be in range between 4 and 16384. </value>
+		/// <value> Specifies the Bluetooth LE scan interval in 0.625 ms units. The value
+		///   must be in the range between 4 and 16384. </value>
 		/// <exception cref="wclEInvalidArgument"></exception>
 		/// <exception cref="wclEBluetoothLeBeacon"></exception>
 		__declspec(property(get = GetScanInterval, put = SetScanInterval))
@@ -12964,27 +12867,27 @@ namespace wclBluetooth
 		unsigned short GetScanWindow() const;
 		/// <summary> Sets the current scan window value. </summary>
 		/// <param name="Value"> Specifies the Bluetooth LE scan window in 0.625 ms units.
-		///   The value must be in range between 4 and 16384. The scan window must
-		///   be less or equal to <c>ScanInterval</c>. </param>
+		///   The value must be in the range between 4 and 16384. The scan window must
+		///   be less than or equal to <c>ScanInterval</c>. </param>
 		/// <exception cref="wclEInvalidArgument"></exception>
 		/// <exception cref="wclEBluetoothLeBeacon"></exception>
 		void SetScanWindow(const unsigned short Value);
 		/// <summary> Gets and sets the current scan window value. </summary>
 		/// <value> Specifies the Bluetooth LE scan window in 0.625 ms units.
-		///   The value must be in range between 4 and 16384. The scan window must
-		///   be less or equal to <c>ScanInterval</c>. </value>
+		///   The value must be in the range between 4 and 16384. The scan window must
+		///   be less than or equal to <c>ScanInterval</c>. </value>
 		/// <exception cref="wclEInvalidArgument"></exception>
 		/// <exception cref="wclEBluetoothLeBeacon"></exception>
 		__declspec(property(get = GetScanWindow, put = SetScanWindow))
 			unsigned short ScanWindow;
 
 		/// <summary> The event fires when an appearance advertisement frame
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="Appearance"> The Bluetooth LE device appearance
 		///   value. </param>
@@ -12996,7 +12899,7 @@ namespace wclBluetooth
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="Name"> The Bluetooth LE advertiser's name. </param>
 		/// <param name="PacketType"> The Bluetooth LE advertisement data packet
@@ -13013,7 +12916,7 @@ namespace wclBluetooth
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="AddressType"> The Bluetooth LE address type. </param>
 		/// <param name="TxPower"> The received transmit power of the
@@ -13034,7 +12937,7 @@ namespace wclBluetooth
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="DataType"> The frame's data type. </param>
 		/// <param name="Data"> The frame's raw bytes data. If there is no data the
@@ -13042,119 +12945,119 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 		wclBluetoothLeAdvertisementRawFrameEvent(OnAdvertisementRawFrame);
 		/// <summary> The event fires when any Bluetooth LE advertisement frame
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="Data"> The frame's raw bytes data. If there is no data the
-		///   value is <c>nil</c>. </param>
+		///   value is <c>NULL</c>. </param>
 		/// <remarks> Unlike the <c>OnAdvertisementRawFrame</c> and the
-		///   <c>OnManufacturerRawFrame</c> this even fires for any Bluetooth LE
+		///   <c>OnManufacturerRawFrame</c> this event fires for any Bluetooth LE
 		///   advertisement and contains unparsed raw frame data. </remarks>
 		/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 		wclBluetoothLeAdvertisementReceivedEvent(OnAdvertisementReceived);
-		/// <summary> The event fires when a Bluetooth LE 16 bit Service Data
-		///   advertisement frame received. </summary>
+		/// <summary> The event fires when a Bluetooth LE 16-bit Service Data
+		///   advertisement frame is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="Uuid"> The 16 bit service UUID. </param>
+		/// <param name="Uuid"> The 16-bit service UUID. </param>
 		/// <param name="Data"> The service data. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 		wclBluetoothLeAdvertisementService16DataFrameEvent(OnAdvertisementService16DataFrame);
-		/// <summary> The event fires when a Bluetooth LE 32 bit Service Data
-		///   advertisement frame received. </summary>
+		/// <summary> The event fires when a Bluetooth LE 32-bit Service Data
+		///   advertisement frame is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="Uuid"> The 32 bits service UUID. </param>
+		/// <param name="Uuid"> The 32-bit service UUID. </param>
 		/// <param name="Data"> The service data. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 		wclBluetoothLeAdvertisementService32DataFrameEvent(OnAdvertisementService32DataFrame);
-		/// <summary> The event fires when a Bluetooth LE 128 bit Service Data
-		///   advertisement frame received. </summary>
+		/// <summary> The event fires when a Bluetooth LE 128-bit Service Data
+		///   advertisement frame is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="Uuid"> The 128 bits service UUID. </param>
+		/// <param name="Uuid"> The 128-bit service UUID. </param>
 		/// <param name="Data"> The service data. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 		wclBluetoothLeAdvertisementService128DataFrameEvent(OnAdvertisementService128DataFrame);
-		/// <summary> The event fires when a Bluetooth LE 16 bit Service
-		///   Solicitation advertisement frame received. </summary>
+		/// <summary> The event fires when a Bluetooth LE 16-bit Service
+		///   Solicitation advertisement frame is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="Uuid"> The 16 bits service UUID. </param>
+		/// <param name="Uuid"> The 16-bit service UUID. </param>
 		wclBluetoothLeAdvertisementServiceSol16FrameEvent(OnAdvertisementServiceSol16Frame);
-		/// <summary> The event fires when a Bluetooth LE 32 bit Service
-		///   Solicitation advertisement frame received. </summary>
+		/// <summary> The event fires when a Bluetooth LE 32-bit Service
+		///   Solicitation advertisement frame is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="Uuid"> The 32 bits service UUID. </param>
+		/// <param name="Uuid"> The 32-bit service UUID. </param>
 		wclBluetoothLeAdvertisementServiceSol32FrameEvent(OnAdvertisementServiceSol32Frame);
-		/// <summary> The event fires when a Bluetooth LE 128 bit Service
-		///   Solicitation advertisement frame received. </summary>
+		/// <summary> The event fires when a Bluetooth LE 128-bit Service
+		///   Solicitation advertisement frame is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="Uuid"> The 128 bits service UUID. </param>
+		/// <param name="Uuid"> The 128-bit service UUID. </param>
 		wclBluetoothLeAdvertisementServiceSol128FrameEvent(OnAdvertisementServiceSol128Frame);
 		/// <summary> The event fires when a TX power level advertisement frame
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="TxPower"> The TX power level in range from -127 to 128
+		/// <param name="TxPower"> The TX power level in the range from -127 to 128
 		///   dBm. </param>
 		wclBluetoothLeAdvertisementTxPowerLevelFrameEvent(OnAdvertisementTxPowerLevelFrame);
 		/// <summary> The event fires when an UUID advertisement frame has been
-		///   received. </summary>
+	///   received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="Uuid"> The advertised UUID value. </param>
 		wclBluetoothLeAdvertisementUuidFrameEvent(OnAdvertisementUuidFrame);
 		/// <summary> The event fires when a Bluetooth LE Alt beacon
-		///   advertisement frame received. </summary>
+		///   advertisement frame is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="CompanyId"> The beacon's manufacturer ID as defined in the
 		///   Bluetooth SIG Assigned Numbers. </param>
 		/// <param name="Major"> The beacon's Major value. </param>
 		/// <param name="Minor"> The beacon's Minor value. </param>
 		/// <param name="Uuid"> The beacon's UUID. </param>
-		/// <param name="TxRssi"> The beacon's RSSI value in dBm at range between -100
+		/// <param name="TxRssi"> The beacon's RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution measured at 1 meter
 		///   distance. </param>
 		/// <param name="Reserved"> A 1-byte value from 0x00 to 0xFF. Interpretation
@@ -13164,7 +13067,7 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 		wclBluetoothLeAltBeaconFrameEvent(OnAltBeaconFrame);
 		/// <summary> The event fires when an Apple Airdrop advertisement frame
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
@@ -13172,7 +13075,7 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothLeAppleAirdropFrameData" />
 		wclBluetoothLeAppleAirdropFrameEvent(OnAppleAirdropFrame);
 		/// <summary> The event fires when an Apple Airplay Source advertisement
-		///   frame received. </summary>
+		///   frame is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
@@ -13180,7 +13083,7 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothLeAppleAirplaySourceFrameData" />
 		wclBluetoothLeAppleAirplaySourceFrameEvent(OnAppleAirplaySourceFrame);
 		/// <summary> The event fires when an Apple Airplay Target advertisement
-		///   frame received. </summary>
+		///   frame is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
@@ -13188,7 +13091,7 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothLeAppleAirplayTargetFrameData" />
 		wclBluetoothLeAppleAirplayTargetFrameEvent(OnAppleAirplayTargetFrame);
 		/// <summary> The event fires when an Apple Airprint advertisement frame
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
@@ -13196,7 +13099,7 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothLeAppleAirprintFrameData" />
 		wclBluetoothLeAppleAirprintFrameEvent(OnAppleAirprintFrame);
 		/// <summary> The event fires when an Apple Find My advertisement frame
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
@@ -13204,7 +13107,7 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothLeAppleFindMyFrameData" />
 		wclBluetoothLeAppleFindMyFrameEvent(OnAppleFindMyFrame);
 		/// <summary> The event fires when an Apple Handoff advertisement frame
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
@@ -13212,15 +13115,15 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothLeAppleHandoffFrameData" />
 		wclBluetoothLeAppleHandoffFrameEvent(OnAppleHandoffFrame);
 		/// <summary> The event fires when an Apple Hey Siri advertisement frame
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
-		/// <seealso cref="TwclBluetoothLeAdvertisementInfo" />
+		/// <seealso cref="wclBluetoothLeAdvertisementInfo" />
 		/// <seealso cref="wclBluetoothLeAppleHeySiriFrameData" />
 		wclBluetoothLeAppleHeySiriFrameEvent(OnAppleHeySiriFrame);
 		/// <summary> The event fires when an Apple HomeKit advertisement frame
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
@@ -13228,7 +13131,7 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothLeAppleHomeKitFrameData" />
 		wclBluetoothLeAppleHomeKitFrameEvent(OnAppleHomeKitFrame);
 		/// <summary> The event fires when an Apple iBeacon advertisement frame
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
@@ -13236,7 +13139,7 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothLeAppleiBeaconFrameData" />
 		wclBluetoothLeAppleiBeaconFrameEvent(OnAppleiBeaconFrame);
 		/// <summary> The event fires when an Apple Magic Switch advertisement
-		///   frame received. </summary>
+		///   frame is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
@@ -13244,7 +13147,7 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothLeAppleMagicSwitchFrameData" />
 		wclBluetoothLeAppleMagicSwitchFrameEvent(OnAppleMagicSwitchFrame);
 		/// <summary> The event fires when an Apple Nearby Action advertisement
-		///   frame received. </summary>
+		///   frame is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
@@ -13252,7 +13155,7 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothLeAppleNearbyActionFrameData" />
 		wclBluetoothLeAppleNearbyActionFrameEvent(OnAppleNearbyActionFrame);
 		/// <summary> The event fires when an Apple Nearby Info advertisement frame
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
@@ -13260,23 +13163,23 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothLeAppleNearbyInfoFrameData" />
 		wclBluetoothLeAppleNearbyInfoFrameEvent(OnAppleNearbyInfoFrame);
 		/// <summary> The event fires when an Apple Proximity Pairing advertisement
-		///   frame received. </summary>
+		///   frame is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementInfo" />
 		/// <seealso cref="wclBluetoothLeAppleProximityPairingFrameData" />
 		wclBluetoothLeAppleProximityPairingFrameEvent(OnAppleProximityPairingFrame);
-		/// <summary> The event fires when an Tethering Source advertisement frame
-		///   received. </summary>
+		/// <summary> The event fires when a Tethering Source advertisement frame
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementInfo" />
 		/// <seealso cref="wclBluetoothLeAppleTetheringSourceFrameData" />
 		wclBluetoothLeAppleTetheringSourceFrameEvent(OnAppleTetheringSourceFrame);
-		/// <summary> The event fires when an Tethering Target advertisement frame
-		///   received. </summary>
+		/// <summary> The event fires when a Tethering Target advertisement frame
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
@@ -13284,7 +13187,7 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothLeAppleTetheringTargetFrameData" />
 		wclBluetoothLeAppleTetheringTargetFrameEvent(OnAppleTetheringTargetFrame);
 		/// <summary> The event fires when an unknown Apple advertisement frame
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Info"> The Bluetooth LE advertisement information. </param>
 		/// <param name="Data"> The advertisement frame decoded data. </param>
@@ -13292,12 +13195,12 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothLeAppleUnknownFrameData" />
 		wclBluetoothLeAppleUnknownFrameEvent(OnAppleUnknownFrame);
 		/// <summary> The event fires when a Drone Remote ID ASD message
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Address"> The drone's MAC address. </param>
 		/// <param name="Timestamp"> The message's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="Raw"> The raw DRI ASD messages data. </param>
 		wclBluetoothLeDriAsdMessageEvent(OnDriAsdMessage);
@@ -13307,7 +13210,7 @@ namespace wclBluetooth
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="AdvCnt"> The running count of advertisement frames of all
 		///   types emitted by the beacon since power-up or reboot, useful for
@@ -13321,7 +13224,7 @@ namespace wclBluetooth
 		///   time since beacon power-up or reboot. If this value is reset (e.g. on
 		///   a reboot), the AdvCnt count field is also reset. </param>
 		/// <param name="Temp"> The beacon temperature in degrees Celsius sensed by
-		///   the beacon. If not supported the value is -128 °C. </param>
+		///   the beacon. If not supported the value is -128 deg CC. </param>
 		/// <param name="Data"> The additional frame data. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 		wclBluetoothLeEddystoneTlmFrameEvent(OnEddystoneTlmFrame);
@@ -13331,9 +13234,9 @@ namespace wclBluetooth
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="TxRssi"> The beacon's RSSI value in dBm at range between -100
+		/// <param name="TxRssi"> The beacon's RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution measured at 0 meter
 		///   distance. </param>
 		/// <param name="Uuid"> The Eddystone ID: 10 bytes - Namespace ID and 6
@@ -13347,9 +13250,9 @@ namespace wclBluetooth
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
-		/// <param name="TxRssi"> The beacon's RSSI value in dBm at range between -100
+		/// <param name="TxRssi"> The beacon's RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution measured at 0 meter
 		///   distance. </param>
 		/// <param name="Url"> The Eddystone URL. </param>
@@ -13360,20 +13263,20 @@ namespace wclBluetooth
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="CompanyId"> The beacon's manufacturer ID as defined in the
 		///   Bluetooth SIG Assigned Numbers. </param>
 		/// <param name="Data"> The frame raw data. The value can be <c>NULL</c> if
-		///   there is no any data available in the frame. </param>
+		///   there is no data available in the frame. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementFrameRawData" />
 		wclBluetoothLeManufacturerRawFrameEvent(OnManufacturerRawFrame);
-		/// <summary> The event fires when Microsoft CDP Beacon frame received. </summary>
+		/// <summary> The event fires when Microsoft CDP Beacon frame is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Address"> The Bluetooth LE advertiser's MAC address. </param>
 		/// <param name="Timestamp"> The frame's timestamp in Universal Time
 		///   format. </param>
-		/// <param name="Rssi"> The measured RSSI value in dBm at range between -100
+		/// <param name="Rssi"> The measured RSSI value in dBm in the range between -100
 		///   dBm and +20 dBm at 1 dBm resolution. </param>
 		/// <param name="ScenarioType"> The beacon scenario. </param>
 		/// <param name="Version"> The protocol version. </param>
@@ -13392,11 +13295,11 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothLeCdpBeaconExtendedDeviceStatuses" />
 		/// <seealso cref="wclBluetoothLeCdpBeaconHash" />
 		wclBluetoothLeMicrosoftCdpBeaconFrameEvent(OnMicrosoftCdpBeaconFrame);
-		/// <summary> The event fires when the Bluetooth LE beacon monitoring
+		/// <summary> The event fires when the Bluetooth LE beacon monitoring has
 		///   started. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		wclNotifyEvent(OnStarted);
-		/// <summary> The event fires when the Bluetooth LE beacon monitoring
+		/// <summary> The event fires when the Bluetooth LE beacon monitoring has
 		///   stopped. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		wclNotifyEvent(OnStopped);
@@ -13442,7 +13345,7 @@ namespace wclBluetooth
 		virtual void DoStopped();
 		
 	public:
-		/// <summary> Creates new component. </summary>
+		/// <summary> Creates a new component. </summary>
 		CwclBluetoothLeAdvertiser();
 		/// <summary> Frees the component. </summary>
 		/// <remarks> The component must always be destroyed in the same thread it
@@ -13453,21 +13356,21 @@ namespace wclBluetooth
 		///   list. </summary>
 		/// <param name="Advertisement"> The Bluetooth LE advertisement
 		///   object. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="CwclBluetoothLeAdvertisement" />
 		int Add(CwclBluetoothLeAdvertisement* const Advertisement);
 		/// <summary> Clears the advertisements list. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Clear();
 		/// <summary> Deletes the Bluetooth LE advertisement from the advertisements
 		///   list. </summary>
 		/// <param name="Index"> The advertisement index. The <c>Index</c> must be
-		///   in range between <c>0</c> and <c>Count - 1</c>. </param>
-		/// <returns> If the function succeed the return value is
+		///   in the range between <c>0</c> and <c>Count - 1</c>. </param>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Delete(const size_t Index);
@@ -13475,13 +13378,13 @@ namespace wclBluetooth
 		/// <summary> Starts advertising. </summary>
 		/// <param name="Radio"> The <see cref="CwclBluetoothRadio" /> object used
 		///   to communicate with a remote Bluetooth device. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="CwclBluetoothRadio" />
 		int Start(CwclBluetoothRadio* const Radio);
 		/// <summary> Stops advertising. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> This feature is supported on Windows 10 with the Microsoft
@@ -13489,14 +13392,14 @@ namespace wclBluetooth
 		int Stop();
 
 		/// <summary> Restores the default advertising parameters. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int RestoreDefaults();
 		
 		/// <summary> Gets the Bluetooth LE advertisement object by its index. </summary>
 		/// <param name="Index"> The advertisement index. The <c>Index</c> must be
-		///   in range between <c>0</c> and <c>Count - 1</c>. </param>
+		///   in the range between <c>0</c> and <c>Count - 1</c>. </param>
 		/// <returns> The Bluetooth LE advertisement object. </returns>
 		/// <seealso cref="CwclBluetoothLeAdvertisement" />
 		/// <exception cref="wclEInvalidArgument"></exception>
@@ -13565,7 +13468,7 @@ namespace wclBluetooth
 		///   value of this property is ignored. </para>
 		///   <para> If the advertiser is running and an application changes the
 		///   property the <see cref="wclEBluetoothLeBeacon" /> exception
-		///   raises. </para> </remarks>
+		///   is raised. </para> </remarks>
 		/// <exception cref="wclEBluetoothLeBeacon"></exception>
 		void SetAnonymous(const bool value);
 		/// <summary> Specifies whether or not the device address is included in the
@@ -13579,7 +13482,7 @@ namespace wclBluetooth
 		///   value of this property is ignored. </para>
 		///   <para> If the advertiser is running and an application changes the
 		///   property the <see cref="wclEBluetoothLeBeacon" /> exception
-		///   raises. </para> </remarks>
+		///   is raised. </para> </remarks>
 		/// <exception cref="wclEBluetoothLeBeacon"></exception>
 		__declspec(property(get = GetAnonymous, put = SetAnonymous)) bool Anonymous;
 
@@ -13598,7 +13501,7 @@ namespace wclBluetooth
 		///   value of this property is ignored. </para>
 		///   <para> If the advertiser is running and an application changes the
 		///   property the <see cref="wclEBluetoothLeBeacon" /> exception
-		///   raises. </para> </remarks>
+		///   is raised. </para> </remarks>
 		/// <exception cref="wclEBluetoothLeBeacon"></exception>
 		void SetIncludeTxRssi(const bool value);
 		/// <summary> Specifies whether the transmit power level is included in
@@ -13611,71 +13514,71 @@ namespace wclBluetooth
 		///   value of this property is ignored. </para>
 		///   <para> If the advertiser is running and an application changes the
 		///   property the <see cref="wclEBluetoothLeBeacon" /> exception
-		///   raises. </para> </remarks>
+		///   is raised. </para> </remarks>
 		/// <exception cref="wclEBluetoothLeBeacon"></exception>
 		__declspec(property(get = GetIncludeTxRssi, put = SetIncludeTxRssi))
 			bool IncludeTxRssi;
 
 		/// <summary> If specified, requests that the radio use the indicated
 		///   transmit power level for the advertisement. </summary>
-		/// <returns> The requested power level in dDm at range between -100
+		/// <returns> The requested power level in dBm in the range between -100
 		///   dBm and +20 for the radio transmission. </returns>
 		char GetPreferredTxRssi() const;
 		/// <summary> If specified, requests that the radio use the indicated
 		///   transmit power level for the advertisement. </summary>
-		/// <param name="value"> The requested power level in dDm at range between -100
+		/// <param name="value"> The requested power level in dBm in the range between -100
 		///   dBm and +20 for the radio transmission. The default is -127 indicating
 		///   that this feature is disabled. If the parameter is out of range the
-		///   <see cref="wclEInvalidArgument" /> exception raises. </param>
+		///   <see cref="wclEInvalidArgument" /> exception is raised. </param>
 		/// <remarks> <para> Enabling the Extended Advertising format is necessary
 		///   to enable several other related properties. </para>
 		///  <para> If the advertiser is running and an application changes the
 		///   property the <see cref="wclEBluetoothLeBeacon" /> exception
-		///   raises. </para> </remarks>
+		///   is raised. </para> </remarks>
 		/// <exception cref="wclEInvalidArgument"></exception>
 		/// <exception cref="wclEBluetoothLeBeacon"></exception>
 		void SetPreferredTxRssi(const char value);
 		/// <summary> If specified, requests that the radio use the indicated
 		///   transmit power level for the advertisement. </summary>
-		/// <value> The requested power level in dDm at range between -100
+		/// <value> The requested power level in dBm in the range between -100
 		///   dBm and +20 for the radio transmission. The default is -127 indicating
 		///   that this feature is disabled. If the parameter is out of range the
-		///   <see cref="wclEInvalidArgument" /> exception raises.</value>
+		///   <see cref="wclEInvalidArgument" /> exception is raised.</value>
 		/// <remarks> <para> Enabling the Extended Advertising format is necessary
 		///   to enable several other related properties. </para>
 		///  <para> If the advertiser is running and an application changes the
 		///   property the <see cref="wclEBluetoothLeBeacon" /> exception
-		///   raises. </para> </remarks>
+		///   is raised. </para> </remarks>
 		/// <exception cref="wclEInvalidArgument"></exception>
 		/// <exception cref="wclEBluetoothLeBeacon"></exception>
 		__declspec(property(get = GetPreferredTxRssi, put = SetPreferredTxRssi))
 			char PreferredTxRssi;
 
-		/// <summary> Gets a primary advertismeent PHY. </summary>
+		/// <summary> Gets a primary advertisement PHY. </summary>
 		/// <returns> The advertisement PHY. </returns>
 		/// <seealso cref="wclBluetoothLeAdvertisementPhy" />
 		wclBluetoothLeAdvertisementPhy GetPrimaryPhy() const;
-		/// <summary> Sets a primary advertismeent PHY. </summary>
+		/// <summary> Sets a primary advertisement PHY. </summary>
 		/// <param name="value"> The advertisement PHY. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementPhy" />
 		/// <exception cref="wclEBluetoothLeBeacon"></exception>
 		void SetPrimaryPhy(const wclBluetoothLeAdvertisementPhy value);
-		/// <summary> Gets and sets a primary advertismeent PHY. </summary>
+		/// <summary> Gets and sets a primary advertisement PHY. </summary>
 		/// <value> The advertisement PHY. </value>
 		/// <seealso cref="wclBluetoothLeAdvertisementPhy" />
 		/// <exception cref="wclEBluetoothLeBeacon"></exception>
 		__declspec(property(get = GetPrimaryPhy, put = SetPrimaryPhy)) wclBluetoothLeAdvertisementPhy PrimaryPhy;
 		
-		/// <summary> Gets a secondary advertismeent PHY. </summary>
+		/// <summary> Gets a secondary advertisement PHY. </summary>
 		/// <returns> The advertisement PHY. </returns>
 		/// <seealso cref="wclBluetoothLeAdvertisementPhy" />
 		wclBluetoothLeAdvertisementPhy GetSecondaryPhy() const;
-		/// <summary> Sets a secondary advertismeent PHY. </summary>
+		/// <summary> Sets a secondary advertisement PHY. </summary>
 		/// <param name="value"> The advertisement PHY. </param>
 		/// <seealso cref="wclBluetoothLeAdvertisementPhy" />
 		/// <exception cref="wclEBluetoothLeBeacon"></exception>
 		void SetSecondaryPhy(const wclBluetoothLeAdvertisementPhy value);
-		/// <summary> Gets and sets a secondary advertismeent PHY. </summary>
+		/// <summary> Gets and sets a secondary advertisement PHY. </summary>
 		/// <value> The advertisement PHY. </value>
 		/// <seealso cref="wclBluetoothLeAdvertisementPhy" />
 		/// <exception cref="wclEBluetoothLeBeacon"></exception>
@@ -13694,7 +13597,7 @@ namespace wclBluetooth
 		///   to enable several other related properties. </para>
 		///  <para> If the advertiser is running and an application changes the
 		///   property the <see cref="wclEBluetoothLeBeacon" /> exception
-		///   raises. </para> </remarks>
+		///   is raised. </para> </remarks>
 		/// <exception cref="wclEBluetoothLeBeacon"></exception>
 		void SetUseExtendedAdvertisement(const bool value);
 		/// <summary> Specifies that the advertisement publisher should use the
@@ -13705,7 +13608,7 @@ namespace wclBluetooth
 		///   to enable several other related properties. </para>
 		///  <para> If the advertiser is running and an application changes the
 		///   property the <see cref="wclEBluetoothLeBeacon" /> exception
-		///   raises. </para> </remarks>
+		///   is raised. </para> </remarks>
 		/// <exception cref="wclEBluetoothLeBeacon"></exception>
 		__declspec(property(get = GetUseExtendedAdvertisement, put = SetUseExtendedAdvertisement))
 			bool UseExtendedAdvertisement;
@@ -13749,11 +13652,11 @@ namespace wclBluetooth
 		void ClientStatusChanged(void* Sender, const double Batt, const wclWiiRemoteLeds& Leds);
 		
 	protected:
-		/// <summary> Fire the <c>OnAccelChanged</c> event. </summary>
+		/// <summary> Fires the <c>OnAccelChanged</c> event. </summary>
 		/// <param name="Accel"> The current accelerometer data. </param>
 		/// <seealso cref="wclWiiRemoteAccel" />
 		virtual void DoAccelChanged(const wclWiiRemoteAccel& Accel);
-		/// <summary> Fires the <c>OnBalanceBoardChanged</c> event </summary>
+		/// <summary> Fires the <c>OnBalanceBoardChanged</c> event. </summary>
 		/// <param name="Board"> The new Balance Board extension
 		///   state. </param>
 		/// <seealso cref="wclWiiRemoteBalanceBoard" />
@@ -13777,7 +13680,7 @@ namespace wclBluetooth
 		/// <summary> Fires the <c>OnDisconnect</c> event. </summary>
 		/// <param name="Reason"> The disconnection code. If the
 		///   parameter is <see cref="WCL_E_SUCCESS" /> the connection was closed
-		///   by the <c>Disconnect</c> call. Otherwise indicates the disconnection
+		///   by the <c>Disconnect</c> call. Otherwise, it indicates the disconnection
 		///   reason. </param>
 		virtual void DoDisconnect(const int Reason);
 		/// <summary> Fires the <c>OnDrumsChanged</c> event. </summary>
@@ -13801,33 +13704,33 @@ namespace wclBluetooth
 		/// <seealso cref="wclWiiRemoteNunchuk" />
 		virtual void DoNunchukChanged(const wclWiiRemoteNunchuk& Nunchuk);
 		/// <summary> Fires the <c>OnStatusChanged</c> event. </summary>
-		/// <param name="Batt"> The WeDo Remote battery level. </param>
-		/// <param name="Leds"> The We Do Remote LEDs state. </param>
+		/// <param name="Batt"> The Wii Remote battery level. </param>
+		/// <param name="Leds"> The Wii Remote LEDs state. </param>
 		/// <seealso cref="wclWiiRemoteLeds" />
 		virtual void DoStatusChanged(const double Batt, const wclWiiRemoteLeds& Leds);
 		
 	public:
-		/// <summary> Creates new Wii Remote client component. </summary>
+		/// <summary> Creates a new Wii Remote client component. </summary>
 		CwclWiiRemoteClient();
 		/// <summary> Frees the component. </summary>
 		virtual ~CwclWiiRemoteClient();
 		
 		/// <summary> Starts connecting to a Wii Remote device. </summary>
-		/// <param name="Radio"> The <see cref="TwclBluetoothRadio" /> object
+		/// <param name="Radio"> The <see cref="CwclBluetoothRadio" /> object
 		///   that handles the connection. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="CwclBluetoothRadio" />
 		int Connect(CwclBluetoothRadio* const Radio);
 		/// <summary> Disconnects from the Wii Remote. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Disconnect();
 		
 		/// <summary> Requests the Wii Remote status. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> This is asynchronous method. When operation completes the
@@ -13836,7 +13739,7 @@ namespace wclBluetooth
 		
 		/// <summary> Changes the Wii Remote LEDs state. </summary>
 		/// <param name="Leds"> The new LEDs state. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclWiiRemoteLeds" />
@@ -13846,25 +13749,25 @@ namespace wclBluetooth
 		/// <param name="Led2"> The new LED 2 state. </param>
 		/// <param name="Led3"> The new LED 3 state. </param>
 		/// <param name="Led4"> The new LED 4 state. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int SetLeds(const bool Led1, const bool Led2, const bool Led3, const bool Led4);
 		/// <summary> Turns the Rumble On and Off. </summary>
 		/// <param name="TurnOn"> Set to <c>True</c> to turn the Rumble On. Set
 		///   to <c>False</c> to turn the Rumble Off. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int SetRumble(const bool TurnOn);
 		
 		/// <summary> Enables accelerometer. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int EnableAccel();
 		/// <summary> Disables accelerometer. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int DisableAccel();
@@ -13872,7 +13775,7 @@ namespace wclBluetooth
 		/// <summary> Sets IR IR sensor sensitivity (and turns it ON or
 		///   OFF). </summary>
 		/// <param name="Sensitivity"> The IR sensor sensitivity. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclWiiRemoteIrSensitivity" />
@@ -13889,11 +13792,11 @@ namespace wclBluetooth
 
 		/// <summary> Gets the current connected extension type. </summary>
 		/// <returns> The currently connected extension. </returns>
-		/// <seealso cref="wclWiiRemoteExtension " />
+		/// <seealso cref="wclWiiRemoteExtension" />
 		wclWiiRemoteExtension GetExtension() const;
 		/// <summary> Gets the current connected extension type. </summary>
 		/// <value> The currently connected extension. </value>
-		/// <seealso cref="wclWiiRemoteExtension " />
+		/// <seealso cref="wclWiiRemoteExtension" />
 		__declspec(property(get = GetExtension)) wclWiiRemoteExtension Extension;
 
 		/// <summary> Gets the current IR sensor mode. </summary>
@@ -13916,19 +13819,19 @@ namespace wclBluetooth
 
 		/// <summary> Gets the current LEDs state. </summary>
 		/// <returns> The LEDs state. </returns>
-		/// <seealso cref="wclWiiRemoteLeds " />
+		/// <seealso cref="wclWiiRemoteLeds" />
 		wclWiiRemoteLeds GetLeds() const;
 		/// <summary> Gets the current LEDs state. </summary>
 		/// <value> The LEDs state. </value>
-		/// <seealso cref="wclWiiRemoteLeds " />
+		/// <seealso cref="wclWiiRemoteLeds" />
 		__declspec(property(get = GetLeds)) wclWiiRemoteLeds Leds;
 
 		/// <summary> Gets the radio object used for connection. </summary>
-		/// <returns> The <see cref="TwclBluetoothRadio" /> object. </returns>
+		/// <returns> The <see cref="CwclBluetoothRadio" /> object. </returns>
 		/// <seealso cref="CwclBluetoothRadio" />
 		CwclBluetoothRadio* GetRadio() const;
 		/// <summary> Gets the radio object used for connection. </summary>
-		/// <value> The <see cref="TwclBluetoothRadio" /> object. </value>
+		/// <value> The <see cref="CwclBluetoothRadio" /> object. </value>
 		/// <seealso cref="CwclBluetoothRadio" />
 		__declspec(property(get = GetRadio)) CwclBluetoothRadio* Radio;
 
@@ -13956,7 +13859,7 @@ namespace wclBluetooth
 		/// <param name="Address"> The Bluetooth MAC address. </param>
 		/// <remarks> If an application changes the property when connection
 		///   is active the <see cref="wclEBluetoothClient" /> exception
-		///   raises. </remarks>
+		///   is raised. </remarks>
 		/// <exception cref="wclEBluetoothClient"></exception>
 		void SetAddress(const __int64 Address);
 		/// <summary> Gets and sets a target WiiRemote device's MAC
@@ -13964,7 +13867,7 @@ namespace wclBluetooth
 		/// <value> The Bluetooth MAC address. </value>
 		/// <remarks> If an application changes the property when connection
 		///   is active the <see cref="wclEBluetoothClient" /> exception
-		///   raises. </remarks>
+		///   is raised. </remarks>
 		/// <exception cref="wclEBluetoothClient"></exception>
 		__declspec(property(get = GetAddress, put = SetAddress)) __int64 Address;
 		
@@ -13977,8 +13880,8 @@ namespace wclBluetooth
 		/// <param name="Timeout"> The connect timeout value in milliseconds. </param>
 		/// <remarks> If an application changes the property when client is
 		///   connected the <see cref="wclEClientActive" /> exception
-		///   raises. If new value of the <c>Timeout</c> is <c>0</c> the
-		///   <see cref="wclEInvalidArgument" /> exception raises. </remarks>
+		///   is raised. If the new value of the <c>Timeout</c> is <c>0</c> the
+		///   <see cref="wclEInvalidArgument" /> exception is raised. </remarks>
 		/// <exception cref="wclEClientActive"></exception>
 		/// <exception cref="wclEInvalidArgument"></exception>
 		void SetTimeout(const unsigned long Timeout);
@@ -13986,8 +13889,8 @@ namespace wclBluetooth
 		/// <value> The connect timeout value in milliseconds. </value>
 		/// <remarks> If an application changes the property when client is
 		///   connected the <see cref="wclEClientActive" /> exception
-		///   raises. If new value of the <c>Timeout</c> is <c>0</c> the
-		///   <see cref="wclEInvalidArgument" /> exception raises. </remarks>
+		///   is raised. If the new value of the <c>Timeout</c> is <c>0</c> the
+		///   <see cref="wclEInvalidArgument" /> exception is raised. </remarks>
 		/// <exception cref="wclEClientActive"></exception>
 		/// <exception cref="wclEInvalidArgument"></exception>
 		__declspec(property(get = GetTimeout, put = SetTimeout)) unsigned long Timeout;
@@ -13998,7 +13901,7 @@ namespace wclBluetooth
 		/// <param name="Accel"> The current accelerometer data. </param>
 		/// <seealso cref="wclWiiRemoteAccel" />
 		wclWiiRemoteAccelChangedEvent(OnAccelChanged);
-		/// <summary> The event fires when the stat eof the Balance Board extension
+		/// <summary> The event fires when the state of the Balance Board extension
 		///   has been changed. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="Board"> The new Balance Board extension
@@ -14036,7 +13939,7 @@ namespace wclBluetooth
 		/// <param name="Sender"> The object that initiated the event. </param>
 		/// <param name="Reason"> The disconnection code. If the
 		///   parameter is <see cref="WCL_E_SUCCESS" /> the connection was closed
-		///   by the <c>Disconnect</c> call. Otherwise indicates the disconnection
+		///   by the <c>Disconnect</c> call. Otherwise, it indicates the disconnection
 		///   reason. </param>
 		wclClientConnectionDisconnectEvent(OnDisconnect);
 		/// <summary> The event fires when the Drums extension state has been
@@ -14070,11 +13973,11 @@ namespace wclBluetooth
 		/// <param name="Nunchuk"> The current Nunchuk extension state. </param>
 		/// <seealso cref="wclWiiRemoteNunchuk" />
 		wclWiiRemoteNunchukChangedEvent(OnNunchukChanged);
-		/// <summary> The event fires when the WeDo Remote status
+		/// <summary> The event fires when the Wii Remote status
 		///   changed. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
-		/// <param name="Batt"> The WeDo Remote battery level. </param>
-		/// <param name="Leds"> The We Do Remote LEDs state. </param>
+		/// <param name="Batt"> The Wii Remote battery level. </param>
+		/// <param name="Leds"> The Wii Remote LEDs state. </param>
 		/// <seealso cref="wclWiiRemoteLeds" />
 		wclWiiRemoteStatusChangedEvent(OnStatusChanged);
 	};
@@ -14122,8 +14025,8 @@ namespace wclBluetooth
 		void SnifferThread();
 
 	protected:
-		/// <summary> The method called when a new notification message
-		///   received. </summary>
+		/// <summary> The method is called when a new notification message
+		///   is received. </summary>
 		/// <param name="Message"> A <see cref="CwclMessage" /> object
 		///   represents a notification message. </param>
 		/// <remarks> <para> This method is for internal use only. </para>
@@ -14138,10 +14041,10 @@ namespace wclBluetooth
 		/// <param name="TargetA"> The address of the device to which this PDU
 		///   is addressed. </param>
 		/// <remarks> The <c>TxAdd</c> field of the <c>PduHeader</c> parameter
-		///   indicates whether the advertiser’s address in the <c>AdvA</c>
+		///   indicates whether the advertiser's address in the <c>AdvA</c>
 		///   parameter is public (TxAdd = False) or random (TxAdd = True).
 		///   The <c>RxAdd</c> field of the <c>PduHeader</c> parameter indicates
-		///   whether the target’s address in the <c>TargetA</c> parameter is
+		///   whether the target's address in the <c>TargetA</c> parameter is
 		///   public (RxAdd = False) or random (RxAdd = True). The <c>ChSel</c>
 		///   field in the <c>PduHeader</c> parameter is <c>True</c> if the
 		///   advertiser supports the LE Channel Selection Algorithm #2
@@ -14158,7 +14061,7 @@ namespace wclBluetooth
 		///   handler. </param>
 		/// <param name="AdvDataLen"> The advertisement data length in bytes. </param>
 		/// <remarks> The <c>TxAdd</c> field of the <c>PduHeader</c> parameter
-		///   indicates whether the advertiser’s address in the <c>AdvA</c>
+		///   indicates whether the advertiser's address in the <c>AdvA</c>
 		///   parameter is public (TxAdd = False) or random (TxAdd = True). The
 		///   <c>ChSel</c> field in the <c>PduHeader</c> parameter is <c>True</c>
 		///   if the advertiser supports the LE Channel Selection Algorithm #2
@@ -14175,7 +14078,7 @@ namespace wclBluetooth
 		///   handler. </param>
 		/// <param name="AdvDataLen"> The advertisement data length in bytes. </param>
 		/// <remarks> The <c>TxAdd</c> field of the <c>PduHeader</c> parameter
-		///   indicates whether the advertiser’s address in the <c>AdvA</c>
+		///   indicates whether the advertiser's address in the <c>AdvA</c>
 		///   parameter is public (TxAdd = False) or random (TxAdd = True). </remarks>
 		/// <seealso cref="wclBluetoothLeAdvertisingPduHeader" />
 		virtual void DoAdvNonConnIndReceived(const wclBluetoothLeAdvertisingPduHeader& PduHeader,
@@ -14189,7 +14092,7 @@ namespace wclBluetooth
 		///   handler. </param>
 		/// <param name="AdvDataLen"> The advertisement data length in bytes. </param>
 		/// <remarks> The <c>TxAdd</c> field of the <c>PduHeader</c> parameter
-		///   indicates whether the advertiser’s address in the <c>AdvA</c>
+		///   indicates whether the advertiser's address in the <c>AdvA</c>
 		///   parameter is public (TxAdd = False) or random (TxAdd = True). </remarks>
 		/// <seealso cref="wclBluetoothLeAdvertisingPduHeader" />
 		virtual void DoAdvScanIndReceived(const wclBluetoothLeAdvertisingPduHeader& PduHeader,
@@ -14197,14 +14100,14 @@ namespace wclBluetooth
 			const unsigned char AdvDataLen);
 		/// <summary> Fires the <c>OnConnectIndReceived</c> event. </summary>
 		/// <param name="PduHeader"> The PDU header. </param>
-		/// <param name="InitA"> The Initiator’s device address. </param>
-		/// <param name="AdvA"> The advertiser’s device address. </param>
+		/// <param name="InitA"> The Initiator's device address. </param>
+		/// <param name="AdvA"> The advertiser's device address. </param>
 		/// <param name="LlData"> The Link Layer data. </param>
 		/// <remarks> The <c>TxAdd</c> field of the <c>PduHeader</c> parameter
-		///   indicates whether the advertiser’s address in the <c>InitA</c>
+		///   indicates whether the advertiser's address in the <c>InitA</c>
 		///   parameter is public (TxAdd = False) or random (TxAdd = True). The
 		///   <c>RxAdd</c> field of the <c>PduHeader</c> parameter indicates whether
-		///   the advertiser’s device address in the <c>AdvA</c> parameter is public
+		///   the advertiser's device address in the <c>AdvA</c> parameter is public
 		///   (RxAdd = False) or random (RxAdd = True). The <c>ChSel</c> field in
 		///   the <c>PduHeader</c> parameter is <c>True</c> if the advertiser
 		///   supports the LE Channel Selection Algorithm #2 feature. </remarks>
@@ -14218,10 +14121,10 @@ namespace wclBluetooth
 		/// <param name="AdvA"> The address of the device to which this PDU
 		///   is addressed. </param>
 		/// <remarks> The <c>TxAdd</c> field of the <c>PduHeader</c> parameter
-		///   indicates whether the scanner’s address in the <c>ScanA</c>
+		///   indicates whether the scanner's address in the <c>ScanA</c>
 		///   parameter is public (TxAdd = False) or random (TxAdd = True).
 		///   The <c>RxAdd</c> field of the <c>PduHeader</c> parameter indicates
-		///   whether the target’s address in the <c>AdvA</c> parameter is
+		///   whether the target's address in the <c>AdvA</c> parameter is
 		///   public (RxAdd = False) or random (RxAdd = True). </remarks>
 		/// <seealso cref="wclBluetoothLeAdvertisingPduHeader" />
 		virtual void DoScanReqReceived(const wclBluetoothLeAdvertisingPduHeader& PduHeader,
@@ -14234,7 +14137,7 @@ namespace wclBluetooth
 		///   handler. </param>
 		/// <param name="ScanRspDataLen"> The advertisement data length in bytes. </param>
 		/// <remarks> The <c>TxAdd</c> field of the <c>PduHeader</c> parameter
-		///   indicates whether the advertiser’s address in the <c>AdvA</c>
+		///   indicates whether the advertiser's address in the <c>AdvA</c>
 		///   parameter is public (TxAdd = False) or random
 		///   (TxAdd = True). </remarks>
 		/// <seealso cref="wclBluetoothLeAdvertisingPduHeader" />
@@ -14257,7 +14160,7 @@ namespace wclBluetooth
 		virtual void DoStopped();
 		
 	public:
-		/// <summary> Creates new BLE sniffer component. </summary>
+		/// <summary> Creates a new BLE sniffer component. </summary>
 		CwclBleSniffer();
 		/// <summary> Frees the component. </summary>
 		virtual ~CwclBleSniffer();
@@ -14267,19 +14170,19 @@ namespace wclBluetooth
 		///   empty string first found device will be used. </param>
 		/// <param name="Channel"> The channel number. Only channels 37, 38 and 39
 		///   are supported. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Start(const tstring& DevicePath, const unsigned char Channel);
 		/// <summary> Starts capturing the BLE packets. </summary>
 		/// <param name="Channel"> The channel number. Only channels 37, 38 and 39
 		///   are supported. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Start(const unsigned char Channel);
 		/// <summary> Stops capturing the BLE packets. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Stop();
@@ -14327,24 +14230,24 @@ namespace wclBluetooth
 			wclMessageProcessingMethod MessageProcessing;
 
 		/// <summary> The event fires when the <c>ADV_DIRECT_IND</c> PDU
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="PduHeader"> The PDU header. </param>
 		/// <param name="AdvA"> The advertiser address. </param>
 		/// <param name="TargetA"> The address of the device to which this PDU
 		///   is addressed. </param>
 		/// <remarks> The <c>TxAdd</c> field of the <c>PduHeader</c> parameter
-		///   indicates whether the advertiser’s address in the <c>AdvA</c>
+		///   indicates whether the advertiser's address in the <c>AdvA</c>
 		///   parameter is public (TxAdd = False) or random (TxAdd = True).
 		///   The <c>RxAdd</c> field of the <c>PduHeader</c> parameter indicates
-		///   whether the target’s address in the <c>TargetA</c> parameter is
+		///   whether the target's address in the <c>TargetA</c> parameter is
 		///   public (RxAdd = False) or random (RxAdd = True). The <c>ChSel</c> field
 		///   in the <c>PduHeader</c> parameter is <c>True</c> if the advertiser
 		///   supports the LE Channel Selection Algorithm #2 feature. </remarks>
 		/// <seealso cref="wclBluetoothLeAdvertisingPduHeader" />
 		wclBleSnifferAdvDirectIndReceivedEvent(OnAdvDirectIndReceived);
 		/// <summary> The event fires when the <c>ADV_IND</c> PDU
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="PduHeader"> The PDU header. </param>
 		/// <param name="AdvA"> The advertiser address. </param>
@@ -14353,7 +14256,7 @@ namespace wclBluetooth
 		///   handler. </param>
 		/// <param name="AdvDataLen"> The advertisement data length in bytes. </param>
 		/// <remarks> The <c>TxAdd</c> field of the <c>PduHeader</c> parameter
-		///   indicates whether the advertiser’s address in the <c>AdvA</c>
+		///   indicates whether the advertiser's address in the <c>AdvA</c>
 		///   parameter is public (TxAdd = False) or random (TxAdd = True). The
 		///   <c>ChSel</c> field in the <c>PduHeader</c> parameter is <c>True</c>
 		///   if the advertiser supports the LE Channel Selection Algorithm #2
@@ -14361,7 +14264,7 @@ namespace wclBluetooth
 		/// <seealso cref="wclBluetoothLeAdvertisingPduHeader" />
 		wclBleSnifferAdvIndReceivedEvent(OnAdvIndReceived);
 		/// <summary> The event fires when the <c>ADV_NONCONN_IND</c> PDU
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="PduHeader"> The PDU header. </param>
 		/// <param name="AdvA"> The advertiser address. </param>
@@ -14370,12 +14273,12 @@ namespace wclBluetooth
 		///   handler. </param>
 		/// <param name="AdvDataLen"> The advertisement data length in bytes. </param>
 		/// <remarks> The <c>TxAdd</c> field of the <c>PduHeader</c> parameter
-		///   indicates whether the advertiser’s address in the <c>AdvA</c>
+		///   indicates whether the advertiser's address in the <c>AdvA</c>
 		///   parameter is public (TxAdd = False) or random (TxAdd = True). </remarks>
 		/// <seealso cref="wclBluetoothLeAdvertisingPduHeader" />
 		wclBleSnifferAdvNonConnIndReceivedEvent(OnAdvNonConnIndReceived);
 		/// <summary> The event fires when the <c>ADV_SCAN_IND</c> PDU
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="PduHeader"> The PDU header. </param>
 		/// <param name="AdvA"> The advertiser address. </param>
@@ -14384,22 +14287,22 @@ namespace wclBluetooth
 		///   handler. </param>
 		/// <param name="AdvDataLen"> The advertisement data length in bytes. </param>
 		/// <remarks> The <c>TxAdd</c> field of the <c>PduHeader</c> parameter
-		///   indicates whether the advertiser’s address in the <c>AdvA</c>
+		///   indicates whether the advertiser's address in the <c>AdvA</c>
 		///   parameter is public (TxAdd = False) or random (TxAdd = True). </remarks>
 		/// <seealso cref="wclBluetoothLeAdvertisingPduHeader" />
 		wclBleSnifferAdvScanIndReceivedEvent(OnAdvScanIndReceived);
 		/// <summary> The event fires when the <c>CONNECT_IND</c> PDU
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="PduHeader"> The PDU header. </param>
-		/// <param name="InitA"> The Initiator’s device address. </param>
-		/// <param name="AdvA"> The advertiser’s device address. </param>
+		/// <param name="InitA"> The Initiator's device address. </param>
+		/// <param name="AdvA"> The advertiser's device address. </param>
 		/// <param name="LlData"> The Link Layer data. </param>
 		/// <remarks> The <c>TxAdd</c> field of the <c>PduHeader</c> parameter
-		///   indicates whether the advertiser’s address in the <c>InitA</c>
+		///   indicates whether the advertiser's address in the <c>InitA</c>
 		///   parameter is public (TxAdd = False) or random (TxAdd = True). The
 		///   <c>RxAdd</c> field of the <c>PduHeader</c> parameter indicates whether
-		///   the advertiser’s device address in the <c>AdvA</c> parameter is public
+		///   the advertiser's device address in the <c>AdvA</c> parameter is public
 		///   (RxAdd = False) or random (RxAdd = True). The <c>ChSel</c> field in the
 		///   <c>PduHeader</c> parameter is <c>True</c> if the advertiser supports the
 		///   LE Channel Selection Algorithm #2 feature. </remarks>
@@ -14407,22 +14310,22 @@ namespace wclBluetooth
 		/// <seealso cref="wclBleSnifferLlData" />
 		wclBleSnifferConnectIndReceivedEvent(OnConnectIndReceived);
 		/// <summary> The event fires when the <c>SCAN_REQ</c> PDU
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="PduHeader"> The PDU header. </param>
 		/// <param name="ScanA"> The scanner's address. </param>
 		/// <param name="AdvA"> The address of the device to which this PDU
 		///   is addressed. </param>
 		/// <remarks> The <c>TxAdd</c> field of the <c>PduHeader</c> parameter
-		///   indicates whether the scanner’s address in the <c>ScanA</c>
+		///   indicates whether the scanner's address in the <c>ScanA</c>
 		///   parameter is public (TxAdd = False) or random (TxAdd = True).
 		///   The <c>RxAdd</c> field of the <c>PduHeader</c> parameter indicates
-		///   whether the target’s address in the <c>AdvA</c> parameter is
+		///   whether the target's address in the <c>AdvA</c> parameter is
 		///   public (RxAdd = False) or random (RxAdd = True). </remarks>
 		/// <seealso cref="wclBluetoothLeAdvertisingPduHeader" />
 		wclBleSnifferScanReqReceivedEvent(OnScanReqReceived);
 		/// <summary> The event fires when the <c>SCAN_RSP</c> PDU
-		///   received. </summary>
+		///   is received. </summary>
 		/// <param name="Sender"> The object initiates the event. </param>
 		/// <param name="PduHeader"> The PDU header. </param>
 		/// <param name="AdvA"> The advertiser address. </param>
@@ -14432,7 +14335,7 @@ namespace wclBluetooth
 		/// <param name="ScanRspDataLen"> The advertisement data length in
 		///   bytes. </param>
 		/// <remarks> The <c>TxAdd</c> field of the <c>PduHeader</c> parameter
-		///   indicates whether the advertiser’s address in the <c>AdvA</c>
+		///   indicates whether the advertiser's address in the <c>AdvA</c>
 		///   parameter is public (TxAdd = False) or random (TxAdd = True). </remarks>
 		/// <seealso cref="wclBluetoothLeAdvertisingPduHeader" />
 		wclBleSnifferScanRspReceivedEvent(OnScanRspReceived);
@@ -14457,18 +14360,18 @@ namespace wclBluetooth
 		wclNotifyEvent(OnStopped);
 	};
 
-	/// <summary> Creates new <see cref="wclGattUuid"/> structure that represents
+	/// <summary> Creates a new <see cref="wclGattUuid"/> structure that represents
 	///   GATT short (16-bit) UUID. </summary>
 	/// <param name="Uuid"> A GATT short UUID. </param>
-	/// <returns> Returns new <see cref="wclGattUuid"/> structure that represents
-	///   GATT short (16-bit) UUID. </summary>
+	/// <returns> Returns a new <see cref="wclGattUuid"/> structure that represents
+	///   GATT short (16-bit) UUID. </returns>
 	/// <seealso cref="wclGattUuid" />
 	wclGattUuid wclGattMakeUuid(const unsigned short Uuid);
-	/// <summary> Creates new <see cref="wclGattUuid"/> structure that represents
+	/// <summary> Creates a new <see cref="wclGattUuid"/> structure that represents
 	///   GATT long (128-bit) UUID. </summary>
 	/// <param name="Uuid"> A GATT long UUID. </param>
-	/// <returns> Returns new <see cref="wclGattUuid"/> structure that represents
-	///   GATT long (128-bit) UUID. </summary>
+	/// <returns> Returns a new <see cref="wclGattUuid"/> structure that represents
+	///   GATT long (128-bit) UUID. </returns>
 	/// <seealso cref="wclGattUuid" />
 	wclGattUuid wclGattMakeUuid(const GUID& Uuid);
 }

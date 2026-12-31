@@ -29,9 +29,9 @@ using wclCommon::CwclMessageReceiver;
 namespace wclCommunication
 {
 	/// <summary> The base class for all WCL connections. </summary>
-	/// <remarks> A connection implements a hardware-dependent methods
-	///  to communicate with a remote devices: Classic Bluetooth, BLE,
-	///  Serial etc. </remarks>
+	/// <remarks> A connection implements hardware-dependent methods
+	///   to communicate with remote devices: Classic Bluetooth, BLE,
+	///   Serial, etc. </remarks>
 	class CwclCustomConnection
 	{
 		DISABLE_COPY(CwclCustomConnection);
@@ -45,7 +45,7 @@ namespace wclCommunication
 		/// <summary> The message receiver calls this method when a new notification
 		///   message has been received. </summary>
 		/// <param name="Message"> A <see cref="CwclMessage" /> object
-		///   represents the notification message. </param>
+		///   representing the notification message. </param>
 		/// <remarks> <para> This method is for internal use only. </para>
 		///   <para> If a derived class overrides this method it must always call
 		///   the inherited implementation first. </para> </remarks>
@@ -114,7 +114,7 @@ namespace wclCommunication
 		csDisconnecting
 	} wclClientState;
 
-	/// <summary> The <c>OnConnect</c> event handler prototype.  </summary>
+	/// <summary> The <c>OnConnect</c> event handler prototype. </summary>
 	/// <param name="Sender"> The object that initiated the event. </param>
 	/// <param name="Error"> The connection operation result code. If the
 	///   parameter is <see cref="WCL_E_SUCCESS" /> the connection to a remote
@@ -130,7 +130,7 @@ namespace wclCommunication
 	/// <param name="Sender"> The object that initiated the event. </param>
 	/// <param name="Reason"> The disconnection code. If the
 	///   parameter is <see cref="WCL_E_SUCCESS" /> the connection was closed
-	///   by the <c>Disconnect</c> call. Otherwise indicates the disconnection
+	///   by the <c>Disconnect</c> call. Otherwise, it indicates the disconnection
 	///   reason. </param>
 	#define wclClientConnectionDisconnectEvent(_event_name_) \
 		__event void _event_name_(void*Sender, const int Reason)
@@ -165,20 +165,20 @@ namespace wclCommunication
 		///   connected remote device. </summary>
 		/// <param name="Reason"> The disconnection reason code. If the
 		///   method has been called by the <c>Disconnect</c> method the
-		///   reason is <see cref="WCL_E_SUCCESS" /> </param>
+		///   reason is <see cref="WCL_E_SUCCESS" />. </param>
 		void InternalDisconnect(const int Reason);
 
 		/// <summary> Send a Disconnect notification message. </summary>
 		/// <param name="Reason"> The disconnection code. If the
 		///   parameter is <see cref="WCL_E_SUCCESS" /> the connection was closed
-		///   by the <c>Disconnect</c> call. Otherwise indicates the disconnection
+		///   by the <c>Disconnect</c> call. Otherwise, it indicates the disconnection
 		///   reason. </param>
 		void NotifyClosed(const int Reason);
 		
 		/// <summary> The message receiver calls this method when a new notification
 		///   message has been received. </summary>
 		/// <param name="Message"> A <see cref="CwclMessage" /> object
-		///   represents the notification message. </param>
+		///   representing the notification message. </param>
 		/// <seealso cref="CwclMessage" />
 		virtual void MessageReceived(const CwclMessage* const Message) override;
 		
@@ -192,15 +192,15 @@ namespace wclCommunication
 		/// <summary> Fires the <c>OnDisconnect</c> event. </summary>
 		/// <param name="Reason"> The disconnection code. If the
 		///   parameter is <see cref="WCL_E_SUCCESS" /> the connection was closed
-		///   by the <c>Disconnect</c> call. Otherwise indicates the disconnection
+		///   by the <c>Disconnect</c> call. Otherwise, it indicates the disconnection
 		///   reason. </param>
 		virtual void DoDisconnect(const int Reason);
 		
-		/// <summary> Implements a hardware-dependent code that communicate with the
+		/// <summary> Implements a hardware-dependent code that communicates with the
 		///   connected remote device. </summary>
-		/// <param name="Event"> The system even object handle (disconnect
+		/// <param name="Event"> The system event object handle (disconnect
 		///   event). </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> Derived classes must override this method to implement
@@ -211,13 +211,13 @@ namespace wclCommunication
 		///   parameter. The <c>Event</c> parameter is set if the
 		///   <c>Disconnect</c> method was called and the method must terminate
 		///   communication and exit. </para>
-		///   <para> The default implementation simple waits for the <c>Event</c>
-		///   and exists when the events signaled. </para> </remarks>
+		///   <para> The default implementation simply waits for the <c>Event</c>
+		///   and exits when the event is signaled. </para> </remarks>
 		virtual int HalCommunicate(CwclEvent* const Event);
 		/// <summary> Implements a hardware-dependent code that connects to a
 		///   remote device. </summary>
-		/// <param name="Event"> The system even object handle. </param>
-		/// <returns> If the function succeed the return value is
+		/// <param name="Event"> The system event object handle. </param>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> Derived classes must override this method to implement
@@ -233,13 +233,13 @@ namespace wclCommunication
 		virtual int HalConnect(CwclEvent* const Event) = 0;
 		/// <summary> Implements a hardware-dependent code that disconnects from the
 		///   connected remote device. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> The method is called only if a connection to a remote
-		///   device was established with success (the <c>Connect</c> method was
-		///   success). </para>
-		///   <para> The method will not be called if the connection to the  remote
+		///   device was established successfully (the <c>Connect</c> method was
+		///   succeeded). </para>
+		///   <para> The method will not be called if the connection to the remote
 		///   device was terminated in the middle of the <c>HalConnect</c>
 		///   method. </para> </remarks>
 		virtual int HalDisconnect() = 0;
@@ -255,11 +255,11 @@ namespace wclCommunication
 		///   that should be used by the connection. </param>
 		/// <param name="Timeout"> The connect timeout in milliseconds. The
 		///   default value is 10000 milliseconds. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> The method starts a connection operation to a remote device.
-		///   If the method success that does not mean that the connection was
+		///   If the method succeeds, that does not mean that the connection was
 		///   established. That just means that the connection operation was
 		///   started. The real connection result will be passed to the
 		///   <c>OnConnect</c> event handler. </remarks>
@@ -267,7 +267,7 @@ namespace wclCommunication
 		int Connect(const wclMessageProcessingMethod MessageProcessing,
 			const unsigned long Timeout = 10000);
 		/// <summary> Disconnects from the connected remote device. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> The method disconnects from the connected remote device or
@@ -309,7 +309,7 @@ namespace wclCommunication
 		/// <param name="Sender"> The object that initiated the event. </param>
 		/// <param name="Reason"> The disconnection code. If the
 		///   parameter is <see cref="WCL_E_SUCCESS" /> the connection was closed
-		///   by the <c>Disconnect</c> call. Otherwise indicates the disconnection
+		///   by the <c>Disconnect</c> call. Otherwise, it indicates the disconnection
 		///   reason. </param>
 		wclClientConnectionDisconnectEvent(OnDisconnect);
 	};
@@ -319,8 +319,8 @@ namespace wclCommunication
 	/// <param name="Data"> The pointer to the received data buffer.
 	///   It is guaranteed that the parameter points to a valid data buffer.
 	///   The data buffer is valid only inside the event handler. If an
-	///   application needs to use the data outside the event handle it must
-	///   allocate own buffer and copy data into it. </param>
+	///   application needs to use the data outside the event handler it must
+	///   allocate its own buffer and copy data into it. </param>
 	/// <param name="Size"> The data buffer size. It is guaranteed that the size
 	///   is greater than 0. </param>
 	#define wclConnectionDataEvent(_event_name_) \
@@ -346,7 +346,7 @@ namespace wclCommunication
 		/// <summary> Allocates memory for incoming data buffer. </summary>
 		/// <param name="Buffer"> The read buffer. </param>
 		/// <param name="Size"> The read buffer size. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int AllocateReadBuffer(void*& Buffer, unsigned long& Size);
@@ -359,7 +359,7 @@ namespace wclCommunication
 		/// <summary> The message receiver calls this method when a new notification
 		///   message has been received. </summary>
 		/// <param name="Message"> A <see cref="CwclMessage" /> object
-		///   represents the notification message. </param>
+		///   representing the notification message. </param>
 		/// <seealso cref="CwclMessage" />
 		virtual void MessageReceived(const CwclMessage* const Message) override;
 		
@@ -367,44 +367,44 @@ namespace wclCommunication
 		/// <param name="Data"> The pointer to the received data buffer.
 		///   It is guaranteed that the parameter points to a valid data buffer.
 		///   The data buffer is valid only inside the event handler. If an
-		///   application needs to use the data outside the event handle it must
-		///   allocate own buffer and copy data into it. </param>
+		///   application needs to use the data outside the event handler it must
+		///   allocate its own buffer and copy data into it. </param>
 		/// <param name="Size"> The data buffer size. It is guaranteed that the size
 		///   is greater than 0. </param>
 		virtual void DoData(const void* const Data, const unsigned long Size);
 		
 		/// <summary> Reads the read buffer size. </summary>
-		/// <param name="Size"> On output he read buffer size in bytes. </param>
-		/// <returns> If the function succeed the return value is
+		/// <param name="Size"> On output the read buffer size in bytes. </param>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to implement the
-		///  buffer size reading code. </remarks>
+		///   buffer size reading code. </remarks>
 		virtual int HalGetReadBufferSize(unsigned long& Size) = 0;
 		/// <summary> Reads the write buffer size. </summary>
 		/// <param name="Size"> On output the write buffer size in bytes. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to implement the
-		///  buffer size reading code. </remarks>
+		///   buffer size reading code. </remarks>
 		virtual int HalGetWriteBufferSize(unsigned long& Size) = 0;
 		
 		/// <summary> Sets the read buffer size. </summary>
 		/// <param name="Size"> The new read buffer size in bytes. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to implement the
-		///  buffer size setting code. </remarks>
+		///   buffer size setting code. </remarks>
 		virtual int HalSetReadBufferSize(const unsigned long Size) = 0;
 		/// <summary> Sets the write buffer size. </summary>
 		/// <param name="Size"> The new write buffer size in bytes. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to implement the
-		///  buffer size setting code. </remarks>
+		///   buffer size setting code. </remarks>
 		virtual int HalSetWriteBufferSize(const unsigned long Size) = 0;
 		
 		/// <summary> Implements a hardware-dependent code that sends data to the
@@ -414,7 +414,7 @@ namespace wclCommunication
 		/// <param name="Size"> The data buffer size. </param>
 		/// <param name="Written"> The amount of bytes actually written to the
 		///   device. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to implement a
@@ -429,27 +429,27 @@ namespace wclCommunication
 		CwclClientDataConnection();
 		
 		/// <summary> Reads the read buffer size. </summary>
-		/// <param name="Size"> On output he read buffer size in bytes. </param>
-		/// <returns> If the function succeed the return value is
+		/// <param name="Size"> On output the read buffer size in bytes. </param>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetReadBufferSize(unsigned long& Size);
 		/// <summary> Reads the write buffer size. </summary>
 		/// <param name="Size"> On output the write buffer size in bytes. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetWriteBufferSize(unsigned long& Size);
 		
 		/// <summary> Sets the read buffer size. </summary>
 		/// <param name="Size"> The new read buffer size in bytes. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int SetReadBufferSize(const unsigned long Size);
 		/// <summary> Sets the write buffer size. </summary>
 		/// <param name="Size"> The new write buffer size in bytes. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int SetWriteBufferSize(const unsigned long Size);
@@ -460,10 +460,10 @@ namespace wclCommunication
 		/// <param name="Size"> The data buffer size. </param>
 		/// <param name="Written"> The amount of bytes actually written to the
 		///   device. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
-		/// <remarks> The write is synchronous operation. </remarks>
+		/// <remarks> The write is a synchronous operation. </remarks>
 		int Write(const void* const Data, const unsigned long Size, unsigned long& Written);
 
 		/// <summary> Gets the current Data Processor object assigned to the
@@ -480,8 +480,8 @@ namespace wclCommunication
 		/// <param name="Data"> The pointer to the received data buffer.
 		///   It is guaranteed that the parameter points to a valid data buffer.
 		///   The data buffer is valid only inside the event handler. If an
-		///   application needs to use the data outside the event handle it must
-		///   allocate own buffer and copy data into it. </param>
+		///   application needs to use the data outside the event handler it must
+		///   allocate its own buffer and copy data into it. </param>
 		/// <param name="Size"> The data buffer size. It is guaranteed that the size
 		///   is greater than 0. </param>
 		wclConnectionDataEvent(OnData);
@@ -490,7 +490,7 @@ namespace wclCommunication
 	// Forward declaration.
 	class CwclServerConnection;
 
-	/// <summary> The base class for all server client connection. </summary>
+	/// <summary> The base class for all server client connections. </summary>
 	/// <remarks> The class provides the basic methods for server
 	///   connections. </remarks>
 	/// <seealso cref="CwclCustomConnection" />
@@ -522,14 +522,14 @@ namespace wclCommunication
 		/// <summary> Send a Disconnect notification message. </summary>
 		/// <param name="Reason"> The disconnection code. If the
 		///   parameter is <see cref="WCL_E_SUCCESS" /> the connection was closed
-		///   by the <c>Disconnect</c> call. Otherwise indicates the disconnection
+		///   by the <c>Disconnect</c> call. Otherwise, it indicates the disconnection
 		///   reason. </param>
 		void NotifyClosed(const int Reason);
 		
 		/// <summary> The message receiver calls this method when a new notification
 		///   message has been received. </summary>
 		/// <param name="Message"> A <see cref="CwclMessage" /> object
-		///   represents the notification message. </param>
+		///   representing the notification message. </param>
 		/// <seealso cref="CwclMessage" />
 		virtual void MessageReceived(const CwclMessage* const Message) override;
 		
@@ -543,7 +543,7 @@ namespace wclCommunication
 		/// <summary> Fires the <c>OnDisconnect</c> event. </summary>
 		/// <param name="Reason"> The disconnection code. If the
 		///   parameter is <see cref="WCL_E_SUCCESS" /> the connection was closed
-		///   by the <c>Disconnect</c> call. Otherwise indicates the disconnection
+		///   by the <c>Disconnect</c> call. Otherwise, it indicates the disconnection
 		///   reason. </param>
 		virtual void DoDisconnect(const int Reason);
 		
@@ -551,18 +551,18 @@ namespace wclCommunication
 		/// <param name="Server"> A <see cref="CwclServerConnection" />
 		///   object owns the client connection. </param>
 		/// <param name="Params"> An optional pointer to the hardware-dependent
-		///   data contains information about client connection request. </param>
-		/// <param name="ParamsSize"> An optional parameters size. </param>
-		/// <returns> If the function succeed the return value is
+		///   data containing information about the client connection request. </param>
+		/// <param name="ParamsSize"> The optional parameters size. </param>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
-		/// <remarks> <para> The method called by the server when connection from a
+		/// <remarks> <para> The method is called by the server when a connection from a
 		///   remote client device has already been accepted. </para>
 		///   <para> The method is always called from the main (or from the same)
 		///   thread that runs the server. </para>
 		///   <para> The method prepares the class for communication with a remote
 		///   client. </para>
-		///   <para> If the method fails it disconnects already accepted client
+		///   <para> If the method fails, it disconnects the already accepted client
 		///   connection. </para> </remarks>
 		/// <seealso cref="CwclServerConnection" />
 		virtual int Accept(CwclServerConnection* const Server, const void* const Params,
@@ -570,18 +570,18 @@ namespace wclCommunication
 		
 		/// <summary> Hardware-dependent method that prepares to communicate
 		///   with a connected remote client device. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide a
 		///   hardware-dependent code that prepares the class to communicate
 		///   with a remote connected device. </remarks>
 		virtual int HalAccept() = 0;
-		/// <summary> Implements a hardware-dependent code that communicate with the
+		/// <summary> Implements a hardware-dependent code that communicates with the
 		///   connected remote device. </summary>
-		/// <param name="Event"> The system even object handle (disconnect
+		/// <param name="Event"> The system event object handle (disconnect
 		///   event). </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> Derived classes must override this method to implement
@@ -592,12 +592,12 @@ namespace wclCommunication
 		///   parameter. The <c>Event</c> parameter is set if the
 		///   <c>Disconnect</c> method was called and the method must terminate
 		///   communication and exit. </para>
-		///   <para> The default implementation simple waits for the <c>Event</c>
-		///   and exists when the events signaled. </para> </remarks>
+		///   <para> The default implementation simply waits for the <c>Event</c>
+		///   and exits when the event is signaled. </para> </remarks>
 		virtual int HalCommunicate(CwclEvent* const Event);
 		/// <summary> Implements a hardware-dependent code that disconnects from the
 		///   connected remote device. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to provide a
@@ -614,8 +614,8 @@ namespace wclCommunication
 
 		/// <summary> Custom connection parameters. </summary>
 		/// <returns> The pointer to the custom connection parameters. </returns>
-		/// <remarks> The parameters passed from the
-		///   <see cref="CwclServerConnection" /> object and contains
+		/// <remarks> The parameters are passed from the
+		///   <see cref="CwclServerConnection" /> object and contain
 		///   hardware-dependent data about accepted client connections. </remarks>
 		void* GetParams() const;
 		__declspec(property(get = GetParams)) void* Params;
@@ -627,7 +627,7 @@ namespace wclCommunication
 		virtual ~CwclServerClientConnection();
 
 		/// <summary> Disconnects from the connected remote device. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> The method disconnects from the connected remote
@@ -660,7 +660,7 @@ namespace wclCommunication
 		/// <param name="Sender"> The object that initiated the event. </param>
 		/// <param name="Reason"> The disconnection code. If the
 		///   parameter is <see cref="WCL_E_SUCCESS" /> the connection was closed
-		///   by the <c>Disconnect</c> call. Otherwise indicates the disconnection
+		///   by the <c>Disconnect</c> call. Otherwise, it indicates the disconnection
 		///   reason. </param>
 		wclClientConnectionDisconnectEvent(OnDisconnect);
 	};
@@ -701,7 +701,7 @@ namespace wclCommunication
 	///   connected client. </param>
 	/// <param name="Reason"> The disconnection code. If the
 	///   parameter is <see cref="WCL_E_SUCCESS" /> the connection was closed
-	///   by the <c>Disconnect</c> call. Otherwise indicates the disconnection
+	///   by the <c>Disconnect</c> call. Otherwise, it indicates the disconnection
 	///   reason. </param>
 	/// <seealso cref="CwclServerClientConnection" />
 	#define wclServerConnectionDisconnectEvent(_event_name_) \
@@ -752,17 +752,17 @@ namespace wclCommunication
 		virtual void UnhookDeletedClientEvents(CwclServerClientConnection* const Client);
 
 		/// <summary> Closes the server. </summary>
-		/// <param name="Reason"> The close reason code. If the server closed by
-		///   the <c>Close</c> method call the <c>Reason</c> is
-		///   <see cref="WCL_E_SUCCESS" /> </param>
+		/// <param name="Reason"> The close reason code. If the server is closed by
+		///   the <c>Close</c> method call, the <c>Reason</c> is
+		///   <see cref="WCL_E_SUCCESS" />. </param>
 		void InternalClose(const int Reason);
 
 		/// <summary> Sends a notification to the main thread to create and init
 		///   new client connection. </summary>
 		/// <param name="Params"> An optional pointer to the hardware-dependent
-		///   data contains information about client connection request. </param>
-		/// <param name="ParamsSize"> An optional parameters size. </param>
-		/// <returns> If the function succeed the return value is
+		///   data containing information about the client connection request. </param>
+		/// <param name="ParamsSize"> The optional parameters size. </param>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> The <c>HalListen</c> method should call this method to
@@ -772,14 +772,14 @@ namespace wclCommunication
 		/// <summary> The message receiver calls this method when a new notification
 		///   message has been received. </summary>
 		/// <param name="Message"> A <see cref="CwclMessage" /> object
-		///   represents the notification message. </param>
+		///   representing the notification message. </param>
 		/// <seealso cref="CwclMessage" />
 		virtual void MessageReceived(const CwclMessage* const Message) override;
 		
 		/// <summary> Fires the <c>OnClosed</c> event. </summary>
-		/// <param name="Reason"> The close reason code. If the server closed by
-		///   the <c>Close</c> method call the <c>Reason</c> is
-		///   <see cref="WCL_E_SUCCESS" /> </param>
+		/// <param name="Reason"> The close reason code. If the server is closed by
+		///   the <c>Close</c> method call, the <c>Reason</c> is
+		///   <see cref="WCL_E_SUCCESS" />. </param>
 		virtual void DoClosed(const int Reason);
 		/// <summary> Fires the <c>OnConnect</c> event. </summary>
 		/// <param name="Client"> The
@@ -798,7 +798,7 @@ namespace wclCommunication
 		///   connected client. </param>
 		/// <param name="Reason"> The disconnection code. If the
 		///   parameter is <see cref="WCL_E_SUCCESS" /> the connection was closed
-		///   by the <c>Disconnect</c> call. Otherwise indicates the disconnection
+		///   by the <c>Disconnect</c> call. Otherwise, it indicates the disconnection
 		///   reason. </param>
 		/// <seealso cref="CwclServerClientConnection" />
 		virtual void DoDisconnect(CwclServerClientConnection* const Client, const int Reason);
@@ -815,7 +815,7 @@ namespace wclCommunication
 		/// <summary> Implements a hardware-dependent method for listening the client
 		///   connections. </summary>
 		/// <param name="Event"> The termination event handle. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to implement
@@ -824,16 +824,16 @@ namespace wclCommunication
 		virtual int HalListen(CwclEvent* const Event) = 0;
 		/// <summary> Implements a hardware-dependent method to stop
 		///   listening. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
-		/// <remarks> The method is called only if the <c>HalListen</c> was
-		///   success. </remarks>
+		/// <remarks> The method is called only if <c>HalListen</c> was
+		///   successful. </remarks>
 		virtual int HalClose() = 0;
 		/// <summary> The method creates a hardware and transport-dependent
 		///   client connection. </summary>
-		/// <returns> If the method success the return value is the object
-		///   represents the client connection. Otherwise the method returns
+		/// <returns> If the method succeeds, the return value is the object
+		///   representing the client connection. Otherwise the method returns
 		///   <c>NULL</c>. </returns>
 		/// <remarks> A derived class must override this method to create a
 		///   custom HAL server client connection. </remarks>
@@ -841,7 +841,7 @@ namespace wclCommunication
 		virtual CwclServerClientConnection* HalCreateClient() = 0;
 		/// <summary> Implements a hardware-dependent code that prepares for
 		///   listening. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to implement a
@@ -856,7 +856,7 @@ namespace wclCommunication
 		
 		/// <summary> The method disconnects all connected clients and closes the
 		///   server. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> The method must be called from the same thread that called
@@ -865,7 +865,7 @@ namespace wclCommunication
 		/// <summary> The method starts listening for client connections. </summary>
 		/// <param name="MessageProcessing"> A message processing method that should
 		///   be used by the server. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclMessageProcessingMethod" />
@@ -882,10 +882,10 @@ namespace wclCommunication
 		__declspec(property(get = GetClients)) CwclServerClientConnection* Clients[];
 
 		/// <summary> Gets the number of connected clients. </summary>
-		/// <returns> The number of the connected clients. </returns>
+		/// <returns> The number of connected clients. </returns>
 		size_t GetClientsCount() const;
 		/// <summary> Gets the number of connected clients. </summary>
-		/// <value> The number of the connected clients. </value>
+		/// <value> The number of connected clients. </value>
 		__declspec(property(get = GetClientsCount)) size_t ClientsCount;
 		
 		/// <summary> Gets the connection state. </summary>
@@ -903,7 +903,7 @@ namespace wclCommunication
 		/// <param name="Sender"> The object that initiated the event. </param>
 		/// <param name="Reason"> The disconnection code. If the
 		///   parameter is <see cref="WCL_E_SUCCESS" /> the connection was closed
-		///   by the <c>Disconnect</c> call. Otherwise indicates the disconnection
+		///   by the <c>Disconnect</c> call. Otherwise, it indicates the disconnection
 		///   reason. </param>
 		wclClientConnectionDisconnectEvent(OnClosed);
 		/// <summary> The event fires when a remote client is connected to
@@ -929,12 +929,12 @@ namespace wclCommunication
 		///   connected client. </param>
 		/// <param name="Reason"> The disconnection code. If the
 		///   parameter is <see cref="WCL_E_SUCCESS" /> the connection was closed
-		///   by the <c>Disconnect</c> call. Otherwise indicates the disconnection
+		///   by the <c>Disconnect</c> call. Otherwise, it indicates the disconnection
 		///   reason. </param>
 		/// <seealso cref="CwclServerClientConnection" />
 		wclServerConnectionDisconnectEvent(OnDisconnect);
 		/// <summary> The event fires when the server is ready to accept incoming
-		///   connections (is in listening state). </summary>
+		///   connections (is in the listening state). </summary>
 		/// <param name="Sender"> The object that initiated the event. </param>
 		wclNotifyEvent(OnListen);
 	};
@@ -959,7 +959,7 @@ namespace wclCommunication
 		/// <summary> Allocates memory for incoming data buffer. </summary>
 		/// <param name="Buffer"> The read buffer. </param>
 		/// <param name="Size"> The read buffer size. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int AllocateReadBuffer(void*& Buffer, unsigned long& Size);
@@ -972,7 +972,7 @@ namespace wclCommunication
 		/// <summary> The message receiver calls this method when a new notification
 		///   message has been received. </summary>
 		/// <param name="Message"> A <see cref="CwclMessage" /> object
-		///   represents the notification message. </param>
+		///   representing the notification message. </param>
 		/// <seealso cref="CwclMessage" />
 		virtual void MessageReceived(const CwclMessage* const Message) override;
 		
@@ -980,22 +980,22 @@ namespace wclCommunication
 		/// <param name="Server"> A <see cref="CwclServerConnection" />
 		///   object owns the client connection. </param>
 		/// <param name="Params"> An optional pointer to the hardware-dependent
-		///   data contains information about client connection request. </param>
-		/// <param name="ParamsSize"> An optional parameters size. </param>
-		/// <returns> If the function succeed the return value is
+		///   data containing information about the client connection request. </param>
+		/// <param name="ParamsSize"> The optional parameters size. </param>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
-		/// <remarks> <para> The method called by the server when connection from a
+		/// <remarks> <para> The method is called by the server when a connection from a
 		///   remote client device has already been accepted. </para>
 		///   <para> The method is always called from the main (or from the same)
 		///   thread that runs the server. </para>
 		///   <para> The method prepares the class for communication with a remote
 		///   client. </para>
-		///   <para> If the method fails it disconnects already accepted client
+		///   <para> If the method fails, it disconnects the already accepted client
 		///   connection. </para>
 		///   <para> The <c>Server</c> parameter must be a
 		///   <see cref="CwclServerDataConnection" />
-		///    object. </para> </remarks>
+		///   object. </para> </remarks>
 		/// <seealso cref="CwclServerConnection" />
 		/// <seealso cref="CwclServerDataConnection" />
 		virtual int Accept(CwclServerConnection* const Server, const void* const Params,
@@ -1005,44 +1005,44 @@ namespace wclCommunication
 		/// <param name="Data"> The pointer to the received data buffer.
 		///   It is guaranteed that the parameter points to a valid data buffer.
 		///   The data buffer is valid only inside the event handler. If an
-		///   application needs to use the data outside the event handle it must
-		///   allocate own buffer and copy data into it. </param>
+		///   application needs to use the data outside the event handler it must
+		///   allocate its own buffer and copy data into it. </param>
 		/// <param name="Size"> The data buffer size. It is guaranteed that the size
 		///   is greater than 0. </param>
 		virtual void DoData(const void* const Data, const unsigned long Size);
 
 		/// <summary> Reads the read buffer size. </summary>
-		/// <param name="Size"> On output he read buffer size in bytes. </param>
-		/// <returns> If the function succeed the return value is
+		/// <param name="Size"> On output the read buffer size in bytes. </param>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to implement the
-		///  buffer size reading code. </remarks>
+		///   buffer size reading code. </remarks>
 		virtual int HalGetReadBufferSize(unsigned long& Size) = 0;
 		/// <summary> Reads the write buffer size. </summary>
 		/// <param name="Size"> On output the write buffer size in bytes. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to implement the
-		///  buffer size reading code. </remarks>
+		///   buffer size reading code. </remarks>
 		virtual int HalGetWriteBufferSize(unsigned long& Size) = 0;
 
 		/// <summary> Sets the read buffer size. </summary>
 		/// <param name="Size"> The new read buffer size in bytes. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to implement the
-		///  buffer size setting code. </remarks>
+		///   buffer size setting code. </remarks>
 		virtual int HalSetReadBufferSize(const unsigned long Size) = 0;
 		/// <summary> Sets the write buffer size. </summary>
 		/// <param name="Size"> The new write buffer size in bytes. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to implement the
-		///  buffer size setting code. </remarks>
+		///   buffer size setting code. </remarks>
 		virtual int HalSetWriteBufferSize(const unsigned long Size) = 0;
 
 		/// <summary> Implements a hardware-dependent code that sends data to the
@@ -1052,7 +1052,7 @@ namespace wclCommunication
 		/// <param name="Size"> The data buffer size. </param>
 		/// <param name="Written"> The amount of bytes actually written to the
 		///   device. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to implement a
@@ -1067,27 +1067,27 @@ namespace wclCommunication
 		CwclServerClientDataConnection();
 
 		/// <summary> Reads the read buffer size. </summary>
-		/// <param name="Size"> On output he read buffer size in bytes. </param>
-		/// <returns> If the function succeed the return value is
+		/// <param name="Size"> On output the read buffer size in bytes. </param>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetReadBufferSize(unsigned long& Size);
 		/// <summary> Reads the write buffer size. </summary>
 		/// <param name="Size"> On output the write buffer size in bytes. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int GetWriteBufferSize(unsigned long& Size);
 
 		/// <summary> Sets the read buffer size. </summary>
 		/// <param name="Size"> The new read buffer size in bytes. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int SetReadBufferSize(const unsigned long Size);
 		/// <summary> Sets the write buffer size. </summary>
 		/// <param name="Size"> The new write buffer size in bytes. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int SetWriteBufferSize(const unsigned long Size);
@@ -1098,10 +1098,10 @@ namespace wclCommunication
 		/// <param name="Size"> The data buffer size. </param>
 		/// <param name="Written"> The amount of bytes actually written to the
 		///   device. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
-		/// <remarks> The write is synchronous operation. </remarks>
+		/// <remarks> The write is a synchronous operation. </remarks>
 		int Write(const void* const Data, const unsigned long Size,
 			unsigned long& Written);
 
@@ -1124,8 +1124,8 @@ namespace wclCommunication
 		/// <param name="Data"> The pointer to the received data buffer.
 		///   It is guaranteed that the parameter points to a valid data buffer.
 		///   The data buffer is valid only inside the event handler. If an
-		///   application needs to use the data outside the event handle it must
-		///   allocate own buffer and copy data into it. </param>
+		///   application needs to use the data outside the event handler it must
+		///   allocate its own buffer and copy data into it. </param>
 		/// <param name="Size"> The data buffer size. It is guaranteed that the size
 		///   is greater than 0. </param>
 		wclConnectionDataEvent(OnData);
@@ -1135,12 +1135,12 @@ namespace wclCommunication
 	/// <param name="Sender"> The object that initiated the event. </param>
 	/// <param name="Client"> A
 	///   <see cref="CwclServerClientDataConnection" /> object
-	///   represents a remote client connection. </param>
+	///   representing a remote client connection. </param>
 	/// <param name="Data"> The pointer to the received data buffer.
 	///   It is guaranteed that the parameter points to a valid data buffer.
 	///   The data buffer is valid only inside the event handler. If an
-	///   application needs to use the data outside the event handle it must
-	///   allocate own buffer and copy data into it. </param>
+	///   application needs to use the data outside the event handler it must
+	///   allocate its own buffer and copy data into it. </param>
 	/// <param name="Size"> The data buffer size. It is guaranteed that the size
 	///   is greater than 0. </param>
 	/// <seealso cref="CwclServerClientDataConnection" />
@@ -1172,12 +1172,12 @@ namespace wclCommunication
 		/// <summary> Fires the <c>OnData</c> event. </summary>
 		/// <param name="Client"> A
 		///   <see cref="CwclServerClientDataConnection" /> object
-		///   represents a remote client connection. </param>
+		///   representing a remote client connection. </param>
 		/// <param name="Data"> The pointer to the received data buffer.
 		///   It is guaranteed that the parameter points to a valid data buffer.
 		///   The data buffer is valid only inside the event handler. If an
-		///   application needs to use the data outside the event handle it must
-		///   allocate own buffer and copy data into it. </param>
+		///   application needs to use the data outside the event handler it must
+		///   allocate its own buffer and copy data into it. </param>
 		/// <param name="Size"> The data buffer size. It is guaranteed that the size
 		///   is greater than 0. </param>
 		/// <seealso cref="CwclServerClientDataConnection" />
@@ -1193,12 +1193,12 @@ namespace wclCommunication
 		/// <param name="Sender"> The object that initiated the event. </param>
 		/// <param name="Client"> A
 		///   <see cref="CwclServerClientDataConnection" /> object
-		///   represents a remote client connection. </param>
+		///   representing a remote client connection. </param>
 		/// <param name="Data"> The pointer to the received data buffer.
 		///   It is guaranteed that the parameter points to a valid data buffer.
 		///   The data buffer is valid only inside the event handler. If an
-		///   application needs to use the data outside the event handle it must
-		///   allocate own buffer and copy data into it. </param>
+		///   application needs to use the data outside the event handler it must
+		///   allocate its own buffer and copy data into it. </param>
 		/// <param name="Size"> The data buffer size. It is guaranteed that the size
 		///   is greater than 0. </param>
 		/// <seealso cref="CwclServerClientDataConnection" />
@@ -1222,8 +1222,8 @@ namespace wclCommunication
 		const unsigned long Size, unsigned long& Written, int& WriteResult)
 
 	/// <summary> The base class for all WCL Data Processors. </summary>
-	/// <remarks> The Data Processor is a class the allows to add additional
-	///   data processing for Connections. </remarks>
+	/// <remarks> The Data Processor is a class that allows adding additional
+	///   data processing for connections. </remarks>
 	class CwclCustomDataProcessor
 	{
 		DISABLE_COPY(CwclCustomDataProcessor);
@@ -1246,7 +1246,7 @@ namespace wclCommunication
 		/// <param name="Size"> The data buffer size. </param>
 		/// <param name="Written"> The amount of bytes actually written to the
 		///   device. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> A derived class must override this method to implement a
@@ -1259,29 +1259,29 @@ namespace wclCommunication
 		/// <param name="Data"> The pointer to the data buffer that should be sent
 		///   to the connected device. </param>
 		/// <param name="Size"> The data buffer size. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Write(const void* const Data, const unsigned long Size);
 
 	public:
-		/// <summary> Creates new Data Processor object. </summary>
+		/// <summary> Creates a new Data Processor object. </summary>
 		CwclCustomDataProcessor();
 		/// <summary> Frees the Data Processor object. </summary>
 		virtual ~CwclCustomDataProcessor();
 
-		/// <summary> The method called by the Connection when data has been
+		/// <summary> The method is called by the Connection when data has been
 		///   received from a remote device. </summary>
 		/// <param name="Data"> The pointer to the received data buffer.
 		///   The data buffer is valid only inside the event handler. If an
 		///   application needs to use the data outside the method it must
-		///   allocate own buffer and copy data. </param>
+		///   allocate its own buffer and copy data. </param>
 		/// <param name="Size"> The data buffer size. </param>
-		/// <remarks> <para> A derived classes must override this method to process
+		/// <remarks> <para> A derived class must override this method to process
 		///   the received data. </para>
 		///   <para> The <c>Data</c> parameter is valid only inside the
 		///   procedure. If a derived class needs to use data outside the method it
-		///   must copy the data into internal buffer. </para> </remarks>
+		///   must copy the data into an internal buffer. </para> </remarks>
 		virtual void ProcessData(const void* const Data, const unsigned long Size) = 0;
 
 		/// <summary> The event fires when the Data Processor needs to write data
@@ -1297,8 +1297,8 @@ namespace wclCommunication
 	};
 
 	/// <summary> The base class for all WCL Client Data Processors. </summary>
-	/// <remarks> The Client Data Processor allows to add additional data
-	///   processing for the Client Data Connections. </remarks>
+	/// <remarks> The Client Data Processor allows adding additional data
+	///   processing for the client data connections. </remarks>
 	/// <seealso cref="CwclCustomDataProcessor" />
 	/// <seealso cref="CwclClientDataConnection" />
 	class CwclCustomClientDataProcessor : public CwclCustomDataProcessor
@@ -1318,14 +1318,14 @@ namespace wclCommunication
 		/// <param name="Size"> The data buffer size. </param>
 		/// <param name="Written"> The amount of bytes actually written to the
 		///   device. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		virtual int WriteData(const void* const Data, const unsigned long Size,
 			unsigned long& Written) override;
 		
 	public:
-		/// <summary> Creates new Client Data Processor. </summary>
+		/// <summary> Creates a new Server Client Data Processor. </summary>
 		/// <param name="Connection"> A <see cref="CwclClientDataConnection" />
 		///   object that is used to communicate with a remote device. </param>
 		/// <seealso cref="CwclClientDataConnection" />
@@ -1354,8 +1354,8 @@ namespace wclCommunication
 
 	/// <summary> The base class for all WCL Server Client Data
 	///   Processors. </summary>
-	/// <remarks> The Server Client Data Processor allows to add additional data
-	///   processing for the Server Client Data Connections. </remarks>
+	/// <remarks> The Server Client Data Processor allows adding additional data
+	///   processing for the server client data connections. </remarks>
 	/// <seealso cref="CwclCustomDataProcessor" />
 	/// <seealso cref="CwclServerClientDataConnection" />
 	class CwclCustomServerClientDataProcessor : public CwclCustomDataProcessor
@@ -1375,14 +1375,14 @@ namespace wclCommunication
 		/// <param name="Size"> The data buffer size. </param>
 		/// <param name="Written"> The amount of bytes actually written to the
 		///   device. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		virtual int WriteData(const void* const Data, const unsigned long Size,
 			unsigned long& Written) override;
 		
 	public:
-		/// <summary> Creates new Client Data Processor. </summary>
+		/// <summary> Creates a new Server Client Data Processor. </summary>
 		/// <param name="Connection"> A
 		///   <see cref="CwclServerClientDataConnection" /> object that is used to
 		///   communicate with a remote device. </param>

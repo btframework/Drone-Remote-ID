@@ -172,7 +172,7 @@ namespace wclWiFi
 			DataListRec	DataList[1];
 		} WLAN_RAW_DATA_LIST, *PWLAN_RAW_DATA_LIST;
 
-		// Use this structure for simple add PSD IE.
+		// Use this structure to simply add a PSD IE.
 		// It supports only one record (IE) but for now it is enough.
 		typedef struct _WCL_WLAN_RAW_DATA_LIST
 		{
@@ -180,9 +180,9 @@ namespace wclWiFi
 			DWORD	dwNumberOfItems;
 			DWORD	dwDataOffset;
 			DWORD	dwDataSize;
-			// The maximum IE length is DOT11_PSD_IE_MAX_DATA_SIZE. So simple
-			// Allocate memory for maximum possible length. However, the dwTotalSize and
-			// dwDataSize should be set with current real data length.
+			// The maximum IE length is DOT11_PSD_IE_MAX_DATA_SIZE. So simply
+			// allocate memory for the maximum possible length. However, the dwTotalSize and
+			// dwDataSize should be set to the current real data length.
 			BYTE	Data[DOT11_PSD_IE_MAX_DATA_SIZE];
 		} WCL_WLAN_RAW_DATA_LIST, *PWCL_WLAN_RAW_DATA_LIST;
 
@@ -2642,7 +2642,7 @@ namespace wclWiFi
 		/* WiFi subsystem control functions declarations. */
 
 		/// <summary> Loads the WLAN subsystem. </summary>
-		/// <returns> If the function completed with success the return value is
+		/// <returns> If the function completes successfully, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the function returns one of the
 		///   WCL error codes. </returns>
 		/// <remarks> An application must not call this function. Instead it must use
@@ -2650,7 +2650,7 @@ namespace wclWiFi
 		int wclLoadWlan();
 
 		/// <summary> Unloads the WLAN subsystem. </summary>
-		/// <returns> If the function completed with success the return value is
+		/// <returns> If the function completes successfully, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the function returns one of the
 		///   WCL error codes. </returns>
 		/// <remarks> An application must not call this function. Instead it must use

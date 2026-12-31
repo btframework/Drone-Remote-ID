@@ -22,25 +22,25 @@ using namespace wclCommon;
 namespace wclSync
 {
 	/// <summary> Specifies the infinite wait interval. If this value is specified
-	///   as a <c>Timeout</c> parameter value the Wait method will not returns
-	///   until object signals. </summary>
+	///   as the <c>Timeout</c> parameter value, the Wait method does not return
+	///   until the object is signaled. </summary>
 	#define WCL_WAIT_INFINITE		0xFFFFFFFF
 	
 	/// <summary> Indicates the success wait result. </summary>
 	#define WCL_WAIT_OBJECT_0		0x00000000
 	
-	/// <summary> Indicates the success wait result but one of the specified
+	/// <summary> Indicates a successful wait result, but one of the specified
 	///   objects is a mutex object that was not released by the thread that owned
-	///   the mutex object before the owning thread terminated. The returning
+	///   the mutex object before the owning thread terminated. The return
 	///   value is the abandoned object index. </summary>
 	#define WCL_WAIT_ABANDONED_0	0x00000080
-	/// <summary> Indicates the success wait result but the wait objects is a
+	/// <summary> Indicates the success wait result but the wait object is a
 	///   mutex object that was not released by the thread that owned the mutex
 	///   object before the owning thread terminated. </summary>
 	/// <seealso cref="WAIT_ABANDONED_0" />
 	#define WCL_WAIT_ABANDONED		WCL_WAIT_ABANDONED_0
 	
-	/// <summary> The time-out interval elapsed, and no one of the object is
+	/// <summary> The time-out interval elapsed and none of the objects is
 	///   signaled. </summary>
 	#define WCL_WAIT_TIMEOUT		0x00000102
 	/// <summary> The wait method has failed. </summary>
@@ -53,7 +53,7 @@ namespace wclSync
 		DISABLE_COPY(CwclSyncObject);
 
 	protected:
-		/// <summary> Creates new synchronization object. </summary>
+		/// <summary> Creates a new synchronization object. </summary>
 		CwclSyncObject();
 
 	public:
@@ -71,17 +71,17 @@ namespace wclSync
 		HANDLE	FHandle;
 
 	protected:
-		/// <summary> Creates new synchronization object. </summary>
+		/// <summary> Creates a new synchronization object. </summary>
 		/// <param name="Handle"> A system dependent synchronization object
 		///   handle. </param>
 		CwclWaitableSyncObject(const HANDLE Handle);
 
 		/// <summary> Waits until the object is in the signaled state. </summary>
-		/// <returns> If the wait completed with success the returning value is
-		///   <see cref="WCL_WAIT_OBJECT_0" />. If the wait operation completed
-		///   with success the waitable object is a mutex and the thread that owned
-		///   that mutex has exited without releasing the mutex the returning value
-		///   is <see cref="WCL_WAIT_ABANDONED" />. If the wait failed the returning
+		/// <returns> If the wait completes successfully, the return value is
+		///   <see cref="WCL_WAIT_OBJECT_0" />. If the wait operation completes
+		///   successfully but the waitable object is a mutex and the thread that owned
+		///   that mutex has exited without releasing it, the return value
+		///   is <see cref="WCL_WAIT_ABANDONED" />. If the wait fails, the return
 		///   value is <see cref="WCL_WAIT_FAILED" />. </returns>
 		/// <seealso cref="WCL_WAIT_OBJECT_0" />
 		/// <seealso cref="WCL_WAIT_ABANDONED" />
@@ -90,13 +90,13 @@ namespace wclSync
 		/// <summary> Waits until the object is in the signaled state or the
 		///   time-out interval elapses. </summary>
 		/// <param name="Timeout"> The wait timeout value. </param>
-		/// <returns> If the wait completed with success the returning value is
-		///   <see cref="WCL_WAIT_OBJECT_0" />. If the wait operation completed
-		///   with success the waitable object is a mutex and the thread that owned
-		///   that mutex has exited without releasing the mutex the returning value
-		///   is <see cref="WCL_WAIT_ABANDONED" />. If the time-out elapsed the
-		///   returning value is <see cref="WCL_WAIT_TIMEOUT" />. If the wait failed
-		///   the returning value is  <see cref="WCL_WAIT_FAILED" />. </returns>
+		/// <returns> If the wait completes successfully, the return value is
+		///   <see cref="WCL_WAIT_OBJECT_0" />. If the wait operation completes
+		///   successfully but the waitable object is a mutex and the thread that owned
+		///   that mutex has exited without releasing it, the return value
+		///   is <see cref="WCL_WAIT_ABANDONED" />. If the time-out elapsed, the
+		///   return value is <see cref="WCL_WAIT_TIMEOUT" />. If the wait failed
+		///   the return value is <see cref="WCL_WAIT_FAILED" />. </returns>
 		/// <seealso cref="WCL_WAIT_OBJECT_0" />
 		/// <seealso cref="WCL_WAIT_ABANDONED" />
 		/// <seealso cref="WCL_WAIT_TIMEOUT" />
@@ -109,15 +109,15 @@ namespace wclSync
 		
 		/// <summary> Waits until all of the specified objects are in the signaled
 		///   state. </summary>
-		/// <param name="Count"> A number of the waitable objects in the objects
+		/// <param name="Count"> The number of waitable objects in the objects
 		///   array. </param>
 		/// <param name="Objects"> An array of waitable objects. </param>
-		/// <returns> If the wait completed with success the returning value is
-		///   <see cref="WCL_WAIT_OBJECT_0" />. If the wait operation completed
-		///   with success but one of the waitable object is a mutex and the thread
-		///   that owned that mutex has exited without releasing the mutex the
-		///   returning value is <see cref="WCL_WAIT_ABANDONED" />. If the wait
-		///   failed the returning value is
+		/// <returns> If the wait completes successfully, the return value is
+		///   <see cref="WCL_WAIT_OBJECT_0" />. If the wait operation completes
+		///   successfully but one of the waitable objects is a mutex and the thread
+		///   that owned that mutex has exited without releasing it, the
+		///   return value is <see cref="WCL_WAIT_ABANDONED" />. If the wait
+		///   failed the return value is
 		///   <see cref="WCL_WAIT_FAILED" />. </returns>
 		/// <seealso cref="WCL_WAIT_OBJECT_0" />
 		/// <seealso cref="WCL_WAIT_ABANDONED" />
@@ -127,17 +127,17 @@ namespace wclSync
 			CwclWaitableSyncObject** const Objects);
 		/// <summary> Waits until all of the specified objects are in the signaled
 		///   state or the time-out interval elapses. </summary>
-		/// <param name="Count"> A number of the waitable objects in the objects
+		/// <param name="Count"> The number of waitable objects in the objects
 		///   array. </param>
 		/// <param name="Objects"> An array of waitable objects. </param>
 		/// <param name="Timeout"> The wait timeout value. </param>
-		/// <returns> If the wait completed with success the returning value is
-		///   <see cref="WCL_WAIT_OBJECT_0" />. If the wait operation completed
-		///   with success but one of the waitable object is a mutex and the thread
-		///   that owned that mutex has exited without releasing the mutex the
-		///   returning value is <see cref="WCL_WAIT_ABANDONED" />. If the time-out
-		///   elapsed the returning value is <see cref="WCL_WAIT_TIMEOUT" />. If the
-		///   wait failed the returning value is
+		/// <returns> If the wait completes successfully, the return value is
+		///   <see cref="WCL_WAIT_OBJECT_0" />. If the wait operation completes
+		///   successfully but one of the waitable objects is a mutex and the thread
+		///   that owned that mutex has exited without releasing it, the
+		///   return value is <see cref="WCL_WAIT_ABANDONED" />. If the time-out
+		///   elapsed the return value is <see cref="WCL_WAIT_TIMEOUT" />. If the
+		///   wait failed the return value is
 		///   <see cref="WCL_WAIT_FAILED" />. </returns>
 		/// <seealso cref="WCL_WAIT_OBJECT_0" />
 		/// <seealso cref="WCL_WAIT_ABANDONED" />
@@ -149,16 +149,16 @@ namespace wclSync
 
 		/// <summary> Waits until one or all of the specified objects are in the
 		///   signaled state. </summary>
-		/// <param name="Count"> A number of the waitable objects in the objects
+		/// <param name="Count"> The number of waitable objects in the objects
 		///   array. </param>
 		/// <param name="Objects"> An array of waitable objects. </param>
-		/// <returns> If the wait completed with success the returning value is a
+		/// <returns> If the wait completes successfully, the return value is a
 		///   signaled object index starting from <see cref="WCL_WAIT_OBJECT_0" />.
-		///   If the wait operation completed with success but one of the waitable
+		///   If the wait operation completes successfully, but one of the waitable
 		///   object is a mutex and the thread that owned that mutex has exited
-		///   without releasing the mutex the returning value is a mutex index
+		///   without releasing it, the return value is a mutex index
 		///   starting from <see cref="WCL_WAIT_ABANDONED_0" />. If the wait
-		///   failed the returning value is
+		///   failed the return value is
 		///   <see cref="WCL_WAIT_FAILED" />. </returns>
 		/// <seealso cref="WCL_WAIT_OBJECT_0" />
 		/// <seealso cref="WCL_WAIT_ABANDONED_0" />
@@ -166,20 +166,20 @@ namespace wclSync
 		/// <seealso cref="CwclWaitableSyncObject" />
 		static unsigned long WaitAny(const unsigned long Count,
 			CwclWaitableSyncObject** const Objects);
-		/// <summary> Waits until one of the specified objects are in the signaled
+		/// <summary> Waits until one of the specified objects is in the signaled
 		///   state or the time-out interval elapses. </summary>
-		/// <param name="Count"> A number of the waitable objects in the objects
+		/// <param name="Count"> The number of waitable objects in the objects
 		///   array. </param>
 		/// <param name="Objects"> An array of waitable objects. </param>
 		/// <param name="Timeout"> The wait timeout value. </param>
-		/// <returns> If the wait completed with success the returning value is a
+		/// <returns> If the wait completes successfully, the return value is a
 		///   signaled object index starting from <see cref="WCL_WAIT_OBJECT_0" />.
-		///   If the wait operation completed with success but one of the waitable
+		///   If the wait operation completes successfully, but one of the waitable
 		///   object is a mutex and the thread that owned that mutex has exited
-		///   without releasing the mutex the returning value is a mutex index
+		///   without releasing it, the return value is a mutex index
 		///   starting from <see cref="WCL_WAIT_ABANDONED_0" />. If the time-out
-		///   elapsed the returning value is <see cref="WCL_WAIT_TIMEOUT" />. If the
-		///   wait failed the returning value is
+		///   elapsed the return value is <see cref="WCL_WAIT_TIMEOUT" />. If the
+		///   wait failed the return value is
 		///   <see cref="WCL_WAIT_FAILED" />. </returns>
 		/// <seealso cref="WCL_WAIT_OBJECT_0" />
 		/// <seealso cref="WCL_WAIT_ABANDONED_0" />
@@ -207,12 +207,12 @@ namespace wclSync
 		DISABLE_COPY(CwclNamedSyncObject);
 	
 	protected:
-		/// <summary> Creates new synchronization object. </summary>
+		/// <summary> Creates a new synchronization object. </summary>
 		/// <param name="Handle"> A system dependent synchronization object
 		///   handle. </param>
 		CwclNamedSyncObject(const HANDLE Handle);
 
-		/// <summary> Makes unique synchronization object name. </summary>
+		/// <summary> Makes a unique synchronization object name. </summary>
 		/// <param name="Name"> The synchronization object name. </param>
 		/// <returns> The method returns the unique synchronization object name:
 		///   the original object name expanded with the process ID. </returns>
@@ -223,7 +223,7 @@ namespace wclSync
 		virtual ~CwclNamedSyncObject();
 	};
 
-	/// <summary> The class represents a creitical section synchronization
+	/// <summary> The class represents a critical section synchronization
 	///   primitive. </summary>
 	/// <remarks> A critical section object provides synchronization similar to
 	///   that provided by a mutex object, except that a critical section can be
@@ -264,50 +264,50 @@ namespace wclSync
 		DISABLE_COPY(CwclMutex);
 
 	protected:
-		/// <summary> Creates new mutex object. </summary>
+		/// <summary> Creates a new mutex object. </summary>
 		/// <param name="Handle"> A system dependent synchronization object
 		///   handle. </param>
 		CwclMutex(const HANDLE Handle);
 		
 	public:
 		/// <summary> Creates an unnamed mutex object. </summary>
-		/// <returns> If the method completed with success the returning value is
-		///   a new <c>CwclMutex</c> class object. If the method failed the
-		///   returning value is <c>NULL</c>. </returns>
+		/// <returns> If the method completes successfully, the return value is
+		///   a new <c>CwclMutex</c> class object. If the method fails, the
+		///   return value is <c>NULL</c>. </returns>
 		/// <seealso cref="CwclMutex" />
 		static CwclMutex* Create();
 		/// <summary> Creates or opens a named mutex object. </summary>
 		/// <param name="Name"> The mutex name. </param>
-		/// <returns> If the method completed with success the returning value is
-		///   a new <c>CwclMutex</c> class object. If the method failed the
-		///   returning value is <c>NULL</c>. </returns>
+		/// <returns> If the method completes successfully, the return value is
+		///   a new <c>CwclMutex</c> class object. If the method fails, the
+		///   return value is <c>NULL</c>. </returns>
 		/// <seealso cref="CwclMutex" />
 		static CwclMutex* Create(const tstring& Name);
 		/// <summary> Creates or opens a named mutex object. </summary>
 		/// <param name="Name"> The mutex name. </param>
-		/// <param name="Exist"> If the method completed with success the parameter
-		///   indicates whether a named mutex object was just created or existing
+		/// <param name="Exist"> If the method completes successfully, the parameter
+		///   indicates whether a named mutex object was just created or an existing one
 		///   was opened. <c>True</c> indicates that a mutex object was opened.
 		///   <c>False</c> indicates that a new mutex object was created. </param>
-		/// <returns> If the method completed with success the returning value is
-		///   a new <c>CwclMutex</c> class object. If the method failed the
-		///   returning value is <c>NULL</c>. </returns>
+		/// <returns> If the method completes successfully, the return value is
+		///   a new <c>CwclMutex</c> class object. If the method fails, the
+		///   return value is <c>NULL</c>. </returns>
 		/// <seealso cref="CwclMutex" />
 		static CwclMutex* Create(const tstring& Name, bool& Exist);
 
 		/// <summary> Opens an existing mutex with the specified name. </summary>
 		/// <param name="Name"> The mutex name. </param>
-		/// <returns> If the method completed with success the returning value is
-		///   a <c>CwclMutex</c> class object. If the method failed the
-		///   returning value is <c>NULL</c>. </returns>
+		/// <returns> If the method completes successfully, the return value is
+		///   a <c>CwclMutex</c> class object. If the method fails, the
+		///   return value is <c>NULL</c>. </returns>
 		/// <seealso cref="CwclMutex" />
 		static CwclMutex* Open(const tstring& Name);
 		
 		/// <summary> Acquires the mutex object. </summary>
-		/// <returns> If the mutex acquired with success the returning value is
+		/// <returns> If the mutex is acquired successfully, the return value is
 		///   <see cref="WCL_WAIT_OBJECT_0" />. If the thread that owned that mutex
-		///   has exited without releasing the mutex the returning value
-		///   is <see cref="WCL_WAIT_ABANDONED" />. If the wait failed the returning
+		///   has exited without releasing it, the return value
+		///   is <see cref="WCL_WAIT_ABANDONED" />. If the wait fails, the return
 		///   value is <see cref="WCL_WAIT_FAILED" />. </returns>
 		/// <seealso cref="WCL_WAIT_OBJECT_0" />
 		/// <seealso cref="WCL_WAIT_ABANDONED" />
@@ -316,12 +316,12 @@ namespace wclSync
 		/// <summary> Tries to acquire the mutex object during the given time-out
 		///   interval. </summary>
 		/// <param name="Timeout"> The wait timeout value. </param>
-		/// <returns> If the mutex acquired with success the returning value is
+		/// <returns> If the mutex is acquired successfully, the return value is
 		///   <see cref="WCL_WAIT_OBJECT_0" />. If the thread that owned that mutex
-		///   has exited without releasing the mutex the returning value
-		///   is <see cref="WCL_WAIT_ABANDONED" />. If the time-out elapsed the
-		///   returning value is <see cref="WCL_WAIT_TIMEOUT" />. If the wait failed
-		///   the returning value is  <see cref="WCL_WAIT_FAILED" />. </returns>
+		///   has exited without releasing it, the return value
+		///   is <see cref="WCL_WAIT_ABANDONED" />. If the time-out elapsed, the
+		///   return value is <see cref="WCL_WAIT_TIMEOUT" />. If the wait failed
+		///   the return value is <see cref="WCL_WAIT_FAILED" />. </returns>
 		/// <seealso cref="WCL_WAIT_OBJECT_0" />
 		/// <seealso cref="WCL_WAIT_ABANDONED" />
 		/// <seealso cref="WCL_WAIT_TIMEOUT" />
@@ -329,7 +329,7 @@ namespace wclSync
 		unsigned long Acquire(const unsigned long Timeout);
 
 		/// <summary> Releases the mutex object. </summary>
-		/// <returns> If the method completed with success the returning value is
+		/// <returns> If the method completes successfully, the return value is
 		///   <c>True</c>. </returns>
 		bool Release();
 	};
@@ -343,13 +343,13 @@ namespace wclSync
 		DISABLE_COPY(CwclEvent);
 
 	protected:
-		/// <summary> Creates new event object. </summary>
+		/// <summary> Creates a new event object. </summary>
 		CwclEvent(const HANDLE Handle);
 
 	public:
 		/// <summary> Waits until the object is in the signaled state. </summary>
-		/// <returns> If the wait completed with success the returning value is
-		///   <see cref="WCL_WAIT_OBJECT_0" />. If the wait failed the returning
+		/// <returns> If the wait completes successfully, the return value is
+		///   <see cref="WCL_WAIT_OBJECT_0" />. If the wait fails, the return
 		///   value is <see cref="WCL_WAIT_FAILED" />. </returns>
 		/// <seealso cref="WCL_WAIT_OBJECT_0" />
 		/// <seealso cref="WCL_WAIT_FAILED" />
@@ -357,10 +357,10 @@ namespace wclSync
 		/// <summary> Waits until the object is in the signaled state or the
 		///   time-out interval elapses. </summary>
 		/// <param name="Timeout"> The wait timeout value. </param>
-		/// <returns> If the wait completed with success the returning value is
-		///   <see cref="WCL_WAIT_OBJECT_0" />. If the time-out elapsed the
-		///   returning value is <see cref="WCL_WAIT_TIMEOUT" />. If the wait failed
-		///   the returning value is  <see cref="WCL_WAIT_FAILED" />. </returns>
+		/// <returns> If the wait completes successfully, the return value is
+		///   <see cref="WCL_WAIT_OBJECT_0" />. If the time-out elapsed, the
+		///   return value is <see cref="WCL_WAIT_TIMEOUT" />. If the wait failed
+		///   the return value is <see cref="WCL_WAIT_FAILED" />. </returns>
 		/// <seealso cref="WCL_WAIT_OBJECT_0" />
 		/// <seealso cref="WCL_WAIT_TIMEOUT" />
 		/// <seealso cref="WCL_WAIT_FAILED" />
@@ -373,9 +373,9 @@ namespace wclSync
 		///   If this parameter is <c>false</c>, the method creates an auto-reset
 		///   event object, and the system automatically resets the event state to
 		///   nonsignaled after a single waiting thread has been released. </param>
-		/// <returns> If the method completed with success the returning value is
-		///   a new <see cref="CwclEvent" /> object. If the method failed the
-		///   returning value is <c>NULL</c>. </returns>
+		/// <returns> If the method completes successfully, the return value is
+		///   a new <see cref="CwclEvent" /> object. If the method fails, the
+		///   return value is <c>NULL</c>. </returns>
 		/// <see cref="CwclEvent" />
 		static CwclEvent* Create(const bool ManualReset);
 		/// <summary> Creates or opens a named event object. </summary>
@@ -386,9 +386,9 @@ namespace wclSync
 		///   event object, and the system automatically resets the event state to
 		///   nonsignaled after a single waiting thread has been released. </param>
 		/// <param name="Name"> The event name. </param>
-		/// <returns> If the method completed with success the returning value is
-		///   a new <see cref="CwclEvent" /> object. If the method failed the
-		///   returning value is <c>NULL</c>. </returns>
+		/// <returns> If the method completes successfully, the return value is
+		///   a new <see cref="CwclEvent" /> object. If the method fails, the
+		///   return value is <c>NULL</c>. </returns>
 		/// <see cref="CwclEvent" />
 		static CwclEvent* Create(const bool ManualReset, const tstring& Name);
 		/// <summary> Creates or opens a named event object. </summary>
@@ -399,22 +399,22 @@ namespace wclSync
 		///   event object, and the system automatically resets the event state to
 		///   nonsignaled after a single waiting thread has been released. </param>
 		/// <param name="Name"> The event name. </param>
-		/// <param name="Exist"> If the method completed with success the parameter
-		///   indicates whether a named event object was just created or existing
+		/// <param name="Exist"> If the method completes successfully, the parameter
+		///   indicates whether a named event object was just created or an existing one
 		///   was opened. <c>true</c> indicates that an event object was opened.
 		///   <c>false</c> indicates that a new event object was created. </param>
-		/// <returns> If the method completed with success the returning value is
-		///   a new <see cref="CwclEvent" /> object. If the method failed the
-		///   returning value is <c>NULL</c>. </returns>
+		/// <returns> If the method completes successfully, the return value is
+		///   a new <see cref="CwclEvent" /> object. If the method fails, the
+		///   return value is <c>NULL</c>. </returns>
 		/// <see cref="CwclEvent" />
 		static CwclEvent* Create(const bool ManualReset, const tstring& Name,
 			bool& Exist);
 		
 		/// <summary> Opens an existing named event object. </summary>
 		/// <param name="Name"> The event name. </param>
-		/// <returns> If the method completed with success the returning value is
-		///   an opened <see cref="CwclEvent" /> object. If the method failed the
-		///   returning value is <c>NULL</c>. </returns>
+		/// <returns> If the method completes successfully, the return value is
+		///   an opened <see cref="CwclEvent" /> object. If the method fails, the
+		///   return value is <c>NULL</c>. </returns>
 		/// <see cref="CwclEvent" />
 		static CwclEvent* Open(const tstring& Name);
 		
@@ -429,7 +429,7 @@ namespace wclSync
 	};
 	
 	/// <summary> The class represents an auto-reset event synchronization
-	///    object. </summary>
+	///   object. </summary>
 	/// <remarks> An event object is a synchronization object whose state can be
 	///   explicitly set to signaled by use of the SetEvent function. </remarks>
 	/// <seealso cref="CwclEvent" />
@@ -444,33 +444,33 @@ namespace wclSync
 		
 	public:
 		/// <summary> Creates an unnamed auto-reset event object. </summary>
-		/// <returns> If the method completed with success the returning value is
-		///   a new <see cref="CwclEvent" /> object. If the method failed the
-		///   returning value is <c>NULL</c>. </returns>
+		/// <returns> If the method completes successfully, the return value is
+		///   a new <see cref="CwclEvent" /> object. If the method fails, the
+		///   return value is <c>NULL</c>. </returns>
 		/// <see cref="CwclAutoResetEvent" />
 		static CwclAutoResetEvent* Create();
 		/// <summary> Creates or opens an auto-reset named event object. </summary>
 		/// <param name="Name"> The event name. </param>
-		/// <returns> If the method completed with success the returning value is
-		///   a new <see cref="CwclEvent" /> object. If the method failed the
-		///   returning value is <c>NULL</c>. </returns>
+		/// <returns> If the method completes successfully, the return value is
+		///   a new <see cref="CwclEvent" /> object. If the method fails, the
+		///   return value is <c>NULL</c>. </returns>
 		/// <see cref="CwclAutoResetEvent" />
 		static CwclAutoResetEvent* Create(const tstring& Name);
 		/// <summary> Creates or opens an auto-reset named event object. </summary>
 		/// <param name="Name"> The event name. </param>
-		/// <param name="Exist"> If the method completed with success the parameter
-		///   indicates whether a named event object was just created or existing
+		/// <param name="Exist"> If the method completes successfully, the parameter
+		///   indicates whether a named event object was just created or an existing one
 		///   was opened. <c>true</c> indicates that an event object was opened.
 		///   <c>false</c> indicates that a new event object was created. </param>
-		/// <returns> If the method completed with success the returning value is
-		///   a new <see cref="CwclEvent" /> object. If the method failed the
-		///   returning value is <c>NULL</c>. </returns>
+		/// <returns> If the method completes successfully, the return value is
+		///   a new <see cref="CwclEvent" /> object. If the method fails, the
+		///   return value is <c>NULL</c>. </returns>
 		/// <see cref="CwclAutoResetEvent" />
 		static CwclAutoResetEvent* Create(const tstring& Name, bool& Exist);
 	};
 
 	/// <summary> The class represents a manual-reset event synchronization
-	///    object. </summary>
+	///   object. </summary>
 	/// <remarks> An event object is a synchronization object whose state can be
 	///   explicitly set to signaled by use of the SetEvent function. </remarks>
 	/// <seealso cref="CwclEvent" />
@@ -485,27 +485,27 @@ namespace wclSync
 		
 	public:
 		/// <summary> Creates an unnamed manual-reset event object. </summary>
-		/// <returns> If the method completed with success the returning value is
-		///   a new <see cref="CwclEvent" /> object. If the method failed the
-		///   returning value is <c>NULL</c>. </returns>
+		/// <returns> If the method completes successfully, the return value is
+		///   a new <see cref="CwclEvent" /> object. If the method fails, the
+		///   return value is <c>NULL</c>. </returns>
 		/// <see cref="CwclManualResetEvent" />
 		static CwclManualResetEvent* Create();
 		/// <summary> Creates or opens a manual-reset named event object. </summary>
 		/// <param name="Name"> The event name. </param>
-		/// <returns> If the method completed with success the returning value is
-		///   a new <see cref="CwclEvent" /> object. If the method failed the
-		///   returning value is <c>NULL</c>. </returns>
+		/// <returns> If the method completes successfully, the return value is
+		///   a new <see cref="CwclEvent" /> object. If the method fails, the
+		///   return value is <c>NULL</c>. </returns>
 		/// <see cref="CwclManualResetEvent" />
 		static CwclManualResetEvent* Create(const tstring& Name);
 		/// <summary> Creates or opens a manual-reset named event object. </summary>
 		/// <param name="Name"> The event name. </param>
-		/// <param name="Exist"> If the method completed with success the parameter
-		///   indicates whether a named event object was just created or existing
+		/// <param name="Exist"> If the method completes successfully, the parameter
+		///   indicates whether a named event object was just created or an existing one
 		///   was opened. <c>true</c> indicates that an event object was opened.
 		///   <c>false</c> indicates that a new event object was created. </param>
-		/// <returns> If the method completed with success the returning value is
-		///   a new <see cref="CwclEvent" /> object. If the method failed the
-		///   returning value is <c>NULL</c>. </returns>
+		/// <returns> If the method completes successfully, the return value is
+		///   a new <see cref="CwclEvent" /> object. If the method fails, the
+		///   return value is <c>NULL</c>. </returns>
 		/// <see cref="CwclManualResetEvent" />
 		static CwclManualResetEvent* Create(const tstring& Name, bool& Exist);
 	};

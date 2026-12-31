@@ -299,7 +299,7 @@ namespace wclAudio
 			AUDIO_STREAM_CATEGORY	eCategory;
 		} AudioClientProperties_Win8;
 
-		// Wn Ver >= 8.1 We use this one because Audio features are supported on
+		// Win Ver >= 8.1 We use this one because Audio features are supported on
 		// Win 10 and above. However, we can always control the structure by cbSize!
 		typedef struct
 		{

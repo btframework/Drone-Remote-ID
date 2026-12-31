@@ -21,8 +21,8 @@ namespace wclBluetooth
 {
 	/* BLED112 control functions declarations. */
 		
-	/// <summary> Enumerates BLEd112 devices. </summary>
-	/// <returns> The list of BLEd112 COM ports. </returns>
+	/// <summary> Enumerates BLED112 devices. </summary>
+	/// <returns> The list of BLED112 COM ports. </returns>
 	/// <remarks> An application must never call this function. Instead it must use
 	///   high-level Bluetooth functions and classes. This function is for
 	///   internal use only. </remarks>
@@ -30,8 +30,8 @@ namespace wclBluetooth
 
 	/// <summary> Gets the BLED112 device COM port name. </summary>
 	/// <param name="Instance"> The device instance string. </param>
-	/// <param name="Port"> If the function completed with success on output
-	///    contains the BLED112 device COM port name. </param>
+	/// <param name="Port"> If the function completes successfully, on output it
+	///   contains the BLED112 device COM port name. </param>
 	/// <returns> Returns <c>True</c> if the device represented with the
 	///   <c>Instance</c> parameter is a BLED112 device. </returns>
 	bool wclBled112GetPort(const tstring& Instance, tstring& Port);

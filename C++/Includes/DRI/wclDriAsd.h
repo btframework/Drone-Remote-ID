@@ -30,7 +30,7 @@ namespace wclDri
 	{
 		/// <summary> The Basic ID message. </summary>
 		mtBasicId = 0,
-		///<summary> The Location message. </summary>
+		/// <summary> The Location message. </summary>
 		mtLocation = 1,
 		/// <summary> The Authentication message. </summary>
 		mtAuth = 2,
@@ -119,7 +119,7 @@ namespace wclDri
 	/// <summary> UAV operator classification. </summary>
 	typedef enum
 	{
-		/// <summary> Classification not specififed. </summary>
+		/// <summary> Classification not specified. </summary>
 		ocUndeclared = 0,
 		/// <summary> European Union. </summary>
 		ocEu = 1
@@ -145,17 +145,17 @@ namespace wclDri
 		ucUnspecified = 0,
 		/// <summary> Class 0. </summary>
 		ucClass0 = 1,
-		/// <summary> Class 0. </summary>
+		/// <summary> Class 1. </summary>
 		ucClass1 = 2,
-		/// <summary> Class 0. </summary>
+		/// <summary> Class 2. </summary>
 		ucClass2 = 3,
-		/// <summary> Class 0. </summary>
+		/// <summary> Class 3. </summary>
 		ucClass3 = 4,
-		/// <summary> Class 0. </summary>
+		/// <summary> Class 4. </summary>
 		ucClass4 = 5,
-		/// <summary> Class 0. </summary>
+		/// <summary> Class 5. </summary>
 		ucClass5 = 6,
-		/// <summary> Class 0. </summary>
+		/// <summary> Class 6. </summary>
 		ucClass6 = 7
 	} wclDriAsdUavEuClass;
 
@@ -300,7 +300,7 @@ namespace wclDri
 		unsigned char			FVersion;
 		
 	public:
-		/// <summary> Creates new DRI message object. </summary>
+		/// <summary> Creates a new DRI message object. </summary>
 		/// <param name="Counter"> The message counter. </param>
 		/// <param name="Data"> The raw DRI message data. </param>
 		/// <seealso cref="wclDriRawData" />
@@ -341,7 +341,7 @@ namespace wclDri
 		wclDriAsdId	FId;
 		
 	public:
-		/// <summary> Creates new DRI message object. </summary>
+		/// <summary> Creates a new DRI message object. </summary>
 		/// <param name="Counter"> The message counter. </param>
 		/// <param name="Data"> The raw DRI message data. </param>
 		/// <seealso cref="wclDriRawData" />
@@ -369,7 +369,7 @@ namespace wclDri
 		wclDriAsdUavType	FUavType;
 		
 	public:
-		/// <summary> Creates new DRI message object. </summary>
+		/// <summary> Creates a new DRI message object. </summary>
 		/// <param name="Counter"> The message counter. </param>
 		/// <param name="Data"> The raw DRI message data. </param>
 		/// <seealso cref="wclDriRawData" />
@@ -391,7 +391,7 @@ namespace wclDri
 		wclDriAsdUavType GetUavType() const;
 		/// <summary> Gets the UAV type. </summary>
 		/// <value> The UAV type. </value>
-		/// <seealso cref="TwclDriAsdUavType" />
+		/// <seealso cref="wclDriAsdUavType" />
 		__declspec(property(get = GetUavType)) wclDriAsdUavType UavType;
 	};
 
@@ -406,7 +406,7 @@ namespace wclDri
 		wclDriAsdDescriptionType	FDescriptionType;
 		
 	public:
-		/// <summary> Creates new DRI message object. </summary>
+		/// <summary> Creates a new DRI message object. </summary>
 		/// <param name="Counter"> The message counter. </param>
 		/// <param name="Data"> The raw DRI message data. </param>
 		/// <seealso cref="wclDriRawData" />
@@ -437,19 +437,19 @@ namespace wclDri
 		DISABLE_COPY(CwclDriAsdCoordinateMessage);
 		
 	protected:
-		/// <summary> Converts unsigned integer encoded value to a floating point
-		///  altitude value. </summary>
+		/// <summary> Converts an unsigned integer encoded value to a floating-point
+		///   altitude value. </summary>
 		/// <param name="Value"> The encoded value. </param>
 		/// <returns> The decoded altitude. </returns>
 		float DecodeAltitude(const unsigned short Value) const;
-		/// <summary> Converts unsigned integer encoded values to a floating point
+		/// <summary> Converts unsigned integer encoded values to a floating-point
 		///   coordinate value. </summary>
 		/// <param name="Value"> The encoded value. </param>
 		/// <returns> The decoded coordinate. </returns>
 		double DecodeCoordinate(const int Value) const;
 		
 	public:
-		/// <summary> Creates new DRI message object. </summary>
+		/// <summary> Creates a new DRI message object. </summary>
 		/// <param name="Counter"> The message counter. </param>
 		/// <param name="Data"> The raw DRI message data. </param>
 		/// <seealso cref="wclDriRawData" />
@@ -478,7 +478,7 @@ namespace wclDri
 		wclDriAsdUavEuClass					FUavEuClass;
 		
 	public:
-		/// <summary> Creates new DRI message object. </summary>
+		/// <summary> Creates a new DRI message object. </summary>
 		/// <param name="Counter"> The message counter. </param>
 		/// <param name="Data"> The raw DRI message data. </param>
 		/// <seealso cref="wclDriRawData" />
@@ -502,11 +502,11 @@ namespace wclDri
 		__declspec(property(get = GetAreaCount)) unsigned short AreaCount;
 		
 		/// <summary> Gets the area floor. </summary>
-		/// <returns> The area floor in meters.  If floor is unknown or invalid the
+		/// <returns> The area floor in meters. If floor is unknown or invalid the
 		///   value is -1000m. </returns>
 		float GetAreaFloor() const;
 		/// <summary> Gets the area floor. </summary>
-		/// <value> The area floor in meters.  If floor is unknown or invalid the
+		/// <value> The area floor in meters. If floor is unknown or invalid the
 		///   value is -1000m. </value>
 		__declspec(property(get = GetAreaFloor)) float AreaFloor;
 		
@@ -594,7 +594,7 @@ namespace wclDri
 		unsigned char	FIdType;
 		
 	public:
-		/// <summary> Creates new DRI message object. </summary>
+		/// <summary> Creates a new DRI message object. </summary>
 		/// <param name="Counter"> The message counter. </param>
 		/// <param name="Data"> The raw DRI message data. </param>
 		/// <seealso cref="wclDriRawData" />
@@ -639,7 +639,7 @@ namespace wclDri
 		float DecodeTimestamp(const wclDriRawData& Data) const;
 		
 	public:
-		/// <summary> Creates new DRI message object. </summary>
+		/// <summary> Creates a new DRI message object. </summary>
 		/// <param name="Counter"> The message counter. </param>
 		/// <param name="Data"> The raw DRI message data. </param>
 		/// <seealso cref="wclDriRawData" />
@@ -683,11 +683,11 @@ namespace wclDri
 		///   value is -1000m. </value>
 		__declspec(property(get = GetGeoAltitude)) float GeoAltitude;
 		
-		/// <summary> Gets height. </summary>
+		/// <summary> Gets the height. </summary>
 		/// <returns> The height in meters. If height is unknown or invalid the
 		///   value is -1000m. </returns>
 		float GetHeight() const;
-		/// <summary> Gets height. </summary>
+		/// <summary> Gets the height. </summary>
 		/// <value> The height in meters. If height is unknown or invalid the
 		///   value is -1000m. </value>
 		__declspec(property(get = GetHeight)) float Height;
@@ -714,12 +714,12 @@ namespace wclDri
 		
 		/// <summary> Gets the horizontal speed. </summary>
 		/// <returns> The horizontal speed in m/s. The maximum speed value is
-		///   254.25 m/s. If the speed is unknown or invalid the value is
+		///   254.25 m/s. If the speed is unknown or invalid, the value is
 		///   255 m/s. </returns>
 		float GetHorizontalSpeed() const;
 		/// <summary> Gets the horizontal speed. </summary>
 		/// <value> The horizontal speed in m/s. The maximum speed value is
-		///   254.25 m/s. If the speed is unknown or invalid the value is
+		///   254.25 m/s. If the speed is unknown or invalid, the value is
 		///   255 m/s. </value>
 		__declspec(property(get = GetHorizontalSpeed)) float HorizontalSpeed;
 		
@@ -789,11 +789,11 @@ namespace wclDri
 		
 		/// <summary> Gets the vertical speed. </summary>
 		/// <returns> The vertical speed in m/s. The maximum value is 62 m/s. If the
-		///   speed is unknown or invalid the value is 63 m/s. </returns>
+		///   speed is unknown or invalid, the value is 63 m/s. </returns>
 		float GetVerticalSpeed() const;
 		/// <summary> Gets the vertical speed. </summary>
 		/// <value> The vertical speed in m/s. The maximum value is 62 m/s. If the
-		///   speed is unknown or invalid the value is 63 m/s. </value>
+		///   speed is unknown or invalid, the value is 63 m/s. </value>
 		__declspec(property(get = GetVerticalSpeed)) float VerticalSpeed;
 	};
 
@@ -819,18 +819,18 @@ namespace wclDri
 			wclDriMessages& Messages) const;
 		
 	public:
-		/// <summary> Creates new ASD message parser. </summary>
+		/// <summary> Creates a new ASD message parser. </summary>
 		CwclDriAsdParser();
-		/// <summary> Free the parser. </summary>
+		/// <summary> Frees the parser. </summary>
 		virtual ~CwclDriAsdParser();
 
 		/// <summary> Parse ASD DRI messages. </summary>
 		/// <param name="Raw"> The ASD DRI raw data. </param>
-		/// <param name="Messages"> If the method completed with success on output
-		///   contains the DRI messages list. An application is responsible to free
-		///   the returned list. If no one DRI message found the returning value
-		///   is the empty list. </param>
-		/// <returns> If the function succeed the return value is
+		/// <param name="Messages"> If the method completes successfully, on output it
+		///   contains the DRI messages list. An application is responsible for freeing
+		///   the returned list. If no DRI message is found, the return value
+		///   is an empty list. </param>
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Parse(const wclDriRawData& Raw, wclDriMessages& Messages);

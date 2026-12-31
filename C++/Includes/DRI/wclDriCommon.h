@@ -42,7 +42,7 @@ namespace wclDri
 		wclDriVendor	FVendor;
 		
 	public:
-		/// <summary> Creates new DRI message object. </summary>
+		/// <summary> Creates a new DRI message object. </summary>
 		/// <param name="Data"> The raw DRI message data. </param>
 		/// <param name="Vendor"> The DRI system vendor ID. </param>
 		/// <seealso cref="wclDriRawData" />

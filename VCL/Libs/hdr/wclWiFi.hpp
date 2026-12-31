@@ -39,7 +39,7 @@ struct TwclWiFiPhyRadioState;
 struct TwclWiFiIpSettings;
 struct TwclWiFiOneXStatus;
 struct TwclWiFiOneXConnectionProfile;
-struct TwclWiFiOnexXAuthParams;
+struct TwclWiFiOneXAuthParams;
 struct TwclWiFiEapType;
 struct TwclWiFiEapMethodType;
 struct TwclWiFiOneXEapError;
@@ -63,6 +63,7 @@ struct TwclWiFiHostedNetworkConnectionSettings;
 class DELPHICLASS TwclWiFiHostedNetwork;
 struct TwclWiFiProfileData;
 class DELPHICLASS TwclWiFiProfilesManager;
+class DELPHICLASS TwclWiFiProfileBuilder;
 struct TwclWiFiSnifferFrameMetaData;
 class DELPHICLASS TwclWiFiSniffer;
 class DELPHICLASS TwclWiFiDirectDevice;
@@ -223,13 +224,13 @@ enum DECLSPEC_DENUM TwclWiFiOneXEapMethodBackendSupport : unsigned int { oxEapMe
 
 enum DECLSPEC_DENUM TwclWiFiOneXSupplicantMode : unsigned int { oxSupplicantModeInhibitTransmission, oxSupplicantModeLearn, oxSupplicantModeCompliant, oxSupplicantModeInvalid };
 
-enum DECLSPEC_DENUM TwclWiFiOnexXAuthMode : unsigned int { oxAuthModeMachineOrUser, oxAuthModeMachineOnly, oxAuthModeUserOnly, oxAuthModeGuest, oxAuthModeUnspecified, oxAuthModeInvalid };
+enum DECLSPEC_DENUM TwclWiFiOneXAuthMode : unsigned int { oxAuthModeMachineOrUser, oxAuthModeMachineOnly, oxAuthModeUserOnly, oxAuthModeGuest, oxAuthModeUnspecified, oxAuthModeInvalid };
 
 struct DECLSPEC_DRECORD TwclWiFiOneXConnectionProfile
 {
 public:
 	TwclWiFiOneXSupplicantMode SupplicantMode;
-	TwclWiFiOnexXAuthMode AuthMode;
+	TwclWiFiOneXAuthMode AuthMode;
 	unsigned HeldPeriod;
 	unsigned AuthPeriod;
 	unsigned StartPeriod;
@@ -246,7 +247,7 @@ enum DECLSPEC_DENUM TwclWiFiOneXAuthIdentity : unsigned int { oxAuthIdentityNone
 
 enum DECLSPEC_DENUM TwclWiFiIsolationState : unsigned int { isUnknonw, isNotRestricted, isInProbation, isRestrictedAccess, isInvalid };
 
-struct DECLSPEC_DRECORD TwclWiFiOnexXAuthParams
+struct DECLSPEC_DRECORD TwclWiFiOneXAuthParams
 {
 public:
 	bool UpdatePending;
@@ -297,7 +298,7 @@ public:
 	TwclWiFiOneXStatus Status;
 	TwclWiFiOneXEapMethodBackendSupport BackendSupport;
 	bool BackendEngaged;
-	TwclWiFiOnexXAuthParams AuthParams;
+	TwclWiFiOneXAuthParams AuthParams;
 	TwclWiFiOneXEapError EapError;
 };
 
@@ -927,6 +928,132 @@ public:
 	
 };
 
+
+enum DECLSPEC_DENUM TwclWiFiProfileConnectionMode : unsigned int { pcmAuto, pcmManual };
+
+enum DECLSPEC_DENUM TwclWiFiProfileKeyType : unsigned int { pktPassPhrase, pktNetworkKey };
+
+enum DECLSPEC_DENUM TwclWiFiEapMethod : unsigned int { emNone, emPeap, emEapTls, emTtls, emTeap, emCustom };
+
+enum DECLSPEC_DENUM TwclWiFiEapInnerMethod : unsigned int { eimNone, eimMschapV2, eimEapMschapV2, eimEapTls, eimPap, eimChap, eimMschap };
+
+#pragma pack(push,4)
+class PASCALIMPLEMENTATION TwclWiFiProfileBuilder : public System::TObject
+{
+	typedef System::TObject inherited;
+	
+private:
+	bool FAutoSwitch;
+	TwclWiFiBssType FBssType;
+	TwclWiFiProfileConnectionMode FConnectionMode;
+	bool FNonBroadcast;
+	System::UnicodeString FSsid;
+	TwclWiFiAuthAlgorithm FAuthentication;
+	TwclWiFiCipherAlgorithm FEncryption;
+	bool FFipsMode;
+	System::Byte FKeyIndex;
+	System::UnicodeString FKeyMaterial;
+	bool FKeyProtected;
+	TwclWiFiProfileKeyType FKeyType;
+	bool FMacRandomization;
+	bool FTransitionMode;
+	TwclWiFiOneXAuthMode FOneXAuthMode;
+	System::UnicodeString FEapAnonymousIdentity;
+	System::UnicodeString FEapCustomConfig;
+	System::UnicodeString FEapCustomUserData;
+	System::UnicodeString FEapDomain;
+	System::UnicodeString FEapIdentity;
+	TwclWiFiEapInnerMethod FEapInnerMethod;
+	TwclWiFiEapMethod FEapMethod;
+	System::UnicodeString FEapPassword;
+	System::Classes::TStringList* FEapServerNames;
+	System::UnicodeString FEapTlsCertThumbprint;
+	bool FEapTlsSimpleCertSelection;
+	System::UnicodeString FEapTrustedRootCA;
+	bool FEapValidateServerCertificate;
+	System::UnicodeString __fastcall BoolStr(const bool Value);
+	System::UnicodeString __fastcall AuthToXml(void);
+	System::UnicodeString __fastcall BssToXml(const TwclWiFiBssType BssType);
+	System::UnicodeString __fastcall CipherToXml(void);
+	System::UnicodeString __fastcall ConnectionModeToXml(const TwclWiFiProfileConnectionMode Mode);
+	System::UnicodeString __fastcall KeyTypeToXml(void);
+	System::UnicodeString __fastcall OneXModeToXml(void);
+	bool __fastcall IsEnterpriseAuth(void);
+	bool __fastcall IsHexStr(System::UnicodeString Str);
+	bool __fastcall IsPskAuth(void);
+	System::UnicodeString __fastcall HexSpaced(const System::UnicodeString Value);
+	System::UnicodeString __fastcall NormalizeHex(System::UnicodeString Str);
+	System::UnicodeString __fastcall EscapeXml(const System::UnicodeString Value);
+	int __fastcall ValidateAuthentication(void);
+	int __fastcall ValidateBssType(void);
+	int __fastcall ValidateEapConfig(void);
+	int __fastcall ValidateFipsMode(void);
+	int __fastcall ValidateOneXAuthMode(void);
+	int __fastcall ValidateSsid(void);
+	int __fastcall ValidateTlsCertThumbprint(void);
+	int __fastcall ValidateTransitionMode(void);
+	System::UnicodeString __fastcall JoinServerNames(void);
+	System::UnicodeString __fastcall BuildAuthEncryption(void);
+	System::UnicodeString __fastcall BuildEapConfig(void);
+	System::UnicodeString __fastcall BuildEapTlsConfig(void);
+	System::UnicodeString __fastcall BuildOneX(void);
+	System::UnicodeString __fastcall BuildPeapConfig(void);
+	System::UnicodeString __fastcall BuildPeapInner(void);
+	System::UnicodeString __fastcall BuildPeapServerValidation(void);
+	System::UnicodeString __fastcall BuildPeapUserData(void);
+	System::UnicodeString __fastcall BuildSharedKey(void);
+	System::UnicodeString __fastcall BuildTeapConfig(void);
+	System::UnicodeString __fastcall BuildTeapPhase2(void);
+	System::UnicodeString __fastcall BuildTeapServerValidation(void);
+	System::UnicodeString __fastcall BuildTlsEapType(void);
+	System::UnicodeString __fastcall BuildTlsInner(const int EapType);
+	System::UnicodeString __fastcall BuildTlsServerValidation(void);
+	System::UnicodeString __fastcall BuildTlsUserData(void);
+	System::UnicodeString __fastcall BuildTtlsConfig(void);
+	System::UnicodeString __fastcall BuildTtlsPhase2(void);
+	System::UnicodeString __fastcall BuildTtlsServerValidation(void);
+	System::UnicodeString __fastcall BuildTtlsUserData(void);
+	System::UnicodeString __fastcall BuildUserData(void);
+	System::UnicodeString __fastcall GetProfileXml(void);
+	
+public:
+	__fastcall TwclWiFiProfileBuilder(void);
+	__fastcall virtual ~TwclWiFiProfileBuilder(void);
+	void __fastcall Clear(void);
+	int __fastcall Build(/* out */ System::UnicodeString &ProfileXml, /* out */ System::UnicodeString &EapUserData)/* overload */;
+	int __fastcall Build(/* out */ System::UnicodeString &ProfileXml)/* overload */;
+	int __fastcall Validate(void);
+	__property bool AutoSwitch = {read=FAutoSwitch, write=FAutoSwitch, nodefault};
+	__property TwclWiFiBssType BssType = {read=FBssType, write=FBssType, nodefault};
+	__property TwclWiFiProfileConnectionMode ConnectionMode = {read=FConnectionMode, write=FConnectionMode, nodefault};
+	__property bool NonBroadcast = {read=FNonBroadcast, write=FNonBroadcast, nodefault};
+	__property System::UnicodeString Ssid = {read=FSsid, write=FSsid};
+	__property TwclWiFiAuthAlgorithm Authentication = {read=FAuthentication, write=FAuthentication, nodefault};
+	__property TwclWiFiCipherAlgorithm Encryption = {read=FEncryption, write=FEncryption, nodefault};
+	__property bool FipsMode = {read=FFipsMode, write=FFipsMode, nodefault};
+	__property System::Byte KeyIndex = {read=FKeyIndex, write=FKeyIndex, nodefault};
+	__property System::UnicodeString KeyMaterial = {read=FKeyMaterial, write=FKeyMaterial};
+	__property bool KeyProtected = {read=FKeyProtected, write=FKeyProtected, nodefault};
+	__property TwclWiFiProfileKeyType KeyType = {read=FKeyType, write=FKeyType, nodefault};
+	__property bool MacRandomization = {read=FMacRandomization, write=FMacRandomization, nodefault};
+	__property bool TransitionMode = {read=FTransitionMode, write=FTransitionMode, nodefault};
+	__property TwclWiFiOneXAuthMode OneXAuthMode = {read=FOneXAuthMode, write=FOneXAuthMode, nodefault};
+	__property System::UnicodeString EapAnonymousIdentity = {read=FEapAnonymousIdentity, write=FEapAnonymousIdentity};
+	__property System::UnicodeString EapCustomConfig = {read=FEapCustomConfig, write=FEapCustomConfig};
+	__property System::UnicodeString EapCustomUserData = {read=FEapCustomUserData, write=FEapCustomUserData};
+	__property System::UnicodeString EapDomain = {read=FEapDomain, write=FEapDomain};
+	__property System::UnicodeString EapIdentity = {read=FEapIdentity, write=FEapIdentity};
+	__property TwclWiFiEapInnerMethod EapInnerMethod = {read=FEapInnerMethod, write=FEapInnerMethod, nodefault};
+	__property TwclWiFiEapMethod EapMethod = {read=FEapMethod, write=FEapMethod, nodefault};
+	__property System::UnicodeString EapPassword = {read=FEapPassword, write=FEapPassword};
+	__property System::Classes::TStringList* EapServerNames = {read=FEapServerNames};
+	__property System::UnicodeString EapTlsCertThumbprint = {read=FEapTlsCertThumbprint, write=FEapTlsCertThumbprint};
+	__property bool EapTlsSimpleCertSelection = {read=FEapTlsSimpleCertSelection, write=FEapTlsSimpleCertSelection, nodefault};
+	__property System::UnicodeString EapTrustedRootCA = {read=FEapTrustedRootCA, write=FEapTrustedRootCA};
+	__property bool EapValidateServerCertificate = {read=FEapValidateServerCertificate, write=FEapValidateServerCertificate, nodefault};
+};
+
+#pragma pack(pop)
 
 enum DECLSPEC_DENUM TwclWiFiSnifferPhy : unsigned int { ph802_11a, ph802_11b, ph802_11g, ph802_11n, phUndefined };
 

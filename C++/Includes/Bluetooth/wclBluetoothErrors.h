@@ -29,7 +29,7 @@ namespace wclBluetooth
 	const int WCL_E_BLUETOOTH_MANAGER_OPENED = WCL_E_BLUETOOTH_BASE + 0x0001;
 	/// <summary> Unable to open the Bluetooth Manager. </summary>
 	const int WCL_E_BLUETOOTH_MANAGER_OPEN_FAILED = WCL_E_BLUETOOTH_BASE + 0x0002;
-	/// <summary> An other instance of the Bluetooth Manager is already opened. </summary>
+	/// <summary> Another instance of the Bluetooth Manager is already opened. </summary>
 	const int WCL_E_BLUETOOTH_MANAGER_EXISTS = WCL_E_BLUETOOTH_BASE + 0x0003;
 	/// <summary> A Bluetooth driver is not available or not loaded. </summary>
 	const int WCL_E_BLUETOOTH_DRIVER_NOT_AVAILABLE = WCL_E_BLUETOOTH_BASE + 0x0004;
@@ -43,9 +43,9 @@ namespace wclBluetooth
 	const int WCL_E_BLUETOOTH_API_NOT_FOUND = WCL_E_BLUETOOTH_BASE + 0x0008;
 	/// <summary> A Bluetooth driver was not initialized. </summary>
 	const int WCL_E_BLUETOOTH_API_NOT_INITIALIZED = WCL_E_BLUETOOTH_BASE + 0x0009;
-	/// <summary> A Bluetooth driver has been found but it does not support
-	///   all the features that WCL requires for correct work. You should
-	///   update your Bluetooth driver for the latest available version. </summary>
+	/// <summary> A Bluetooth driver has been found but it does not support all the
+	///   features that WCL requires for correct operation. You should update
+	///   your Bluetooth driver to the latest available version. </summary>
 	const int WCL_E_BLUETOOTH_WRONG_DRIVER_VERSION = WCL_E_BLUETOOTH_BASE + 0x000A;
 	/// <summary> A Bluetooth Radio object is opened. </summary>
 	const int WCL_E_BLUETOOTH_RADIO_OPENED = WCL_E_BLUETOOTH_BASE + 0x000B;
@@ -57,7 +57,7 @@ namespace wclBluetooth
 	const int WCL_E_BLUETOOTH_RADIO_INSTANCE_INIT_FAILED = WCL_E_BLUETOOTH_BASE + 0x000E;
 	/// <summary> The same Bluetooth Radio instance has already been initialized. </summary>
 	const int WCL_E_BLUETOOTH_RADIO_INSTANCE_EXISTS = WCL_E_BLUETOOTH_BASE + 0x000F;
-	/// <summary> The Bluetooth Radio object become unavailable. </summary>
+	/// <summary> The Bluetooth Radio object has become unavailable. </summary>
 	const int WCL_E_BLUETOOTH_RADIO_UNAVAILABLE = WCL_E_BLUETOOTH_BASE + 0x0010;
 	/// <summary> Unable to change Radio connectable state. </summary>
 	const int WCL_E_BLUETOOTH_UNABLE_CHANGE_CONNECTABLE_STATE = WCL_E_BLUETOOTH_BASE + 0x0011;
@@ -69,21 +69,22 @@ namespace wclBluetooth
 	const int WCL_E_BLUETOOTH_FEATURE_NOT_SUPPORTED = WCL_E_BLUETOOTH_BASE + 0x0014;
 	/// <summary> Unexpected or unknown Bluetooth error. </summary>
 	const int WCL_E_BLUETOOTH_UNEXPECTED = WCL_E_BLUETOOTH_BASE + 0x0015;
-	/// <summary> <para> Error other than time-out at L2CAP or Bluetooth radio level. </para>
-	///   <para> Usually this error appears if you try to connect to device that is paired on PC side
-	///   but PC is not paired or has been unpaired on the device side. Unpairing device on PC side
-	///   usually solves the error. </para> </summary>
+	/// <summary> Error other than time-out at L2CAP or Bluetooth radio level.
+	///   Usually this error appears if you try to connect to a device that
+	///   is paired on PC side but PC is not paired or has been unpaired on
+	///   the device side. Unpairing device on PC side usually solves the
+	///   error. </summary>
 	const int WCL_E_BLUETOOTH_LINK_UNEXPECTED = WCL_E_BLUETOOTH_BASE + 0x0016;
-	/// <summary> The operation fails for an undefined reason. </summary>
+	/// <summary> The operation failed for an undefined reason. </summary>
 	const int WCL_E_BLUETOOTH_OPERATION_FAILED = WCL_E_BLUETOOTH_BASE + 0x0017;
-	/// <summary> The request can not be processed since a same request is being processed. </summary>
+	/// <summary> The request cannot be processed since the same request is being processed. </summary>
 	const int WCL_E_BLUETOOTH_OPERATION_CONFLICT = WCL_E_BLUETOOTH_BASE + 0x0018;
-	/// <summary> The limit of connection number is reached. </summary>
+	/// <summary> The connection limit has been reached. </summary>
 	const int WCL_E_BLUETOOTH_NO_MORE_CONNECTION_ALLOWED = WCL_E_BLUETOOTH_BASE + 0x0019;
 	/// <summary> An object with the specified attribute exists. </summary>
 	const int WCL_E_BLUETOOTH_OBJECT_EXISTS = WCL_E_BLUETOOTH_BASE + 0x001A;
-	/// <summary> The specified object is accessed by other process. It can not
-	///   be removed or modified. </summary>
+	/// <summary> The specified object is accessed by another process. It cannot be
+	///   removed or modified. </summary>
 	const int WCL_E_BLUETOOTH_OBJECT_IN_USE = WCL_E_BLUETOOTH_BASE + 0x001B;
 	/// <summary> Discovering is already running. </summary>
 	const int WCL_E_BLUETOOTH_DISCOVERING_RUNNING = WCL_E_BLUETOOTH_BASE + 0x001C;
@@ -91,9 +92,9 @@ namespace wclBluetooth
 	const int WCL_E_BLUETOOTH_DISCOVERING_NOT_RUNNING = WCL_E_BLUETOOTH_BASE + 0x001D;
 	/// <summary> Discovering has been terminated. </summary>
 	const int WCL_E_BLUETOOTH_DISCOVERING_TERMINATED = WCL_E_BLUETOOTH_BASE + 0x001E;
-	/// <summary> Operation has been canceled by user. </summary>
+	/// <summary> The operation has been canceled by the user. </summary>
 	const int WCL_E_BLUETOOTH_CANCELLED_BY_USER = WCL_E_BLUETOOTH_BASE + 0x001F;
-	/// <summary> Operation time out. </summary>
+	/// <summary> Operation timed out. </summary>
 	const int WCL_E_BLUETOOTH_TIMEOUT = WCL_E_BLUETOOTH_BASE + 0x0020;
 	/// <summary> Connection has been terminated by a user. </summary>
 	const int WCL_E_BLUETOOTH_CONNECTION_TERMINATED_BY_USER = WCL_E_BLUETOOTH_BASE + 0x0021;
@@ -103,7 +104,7 @@ namespace wclBluetooth
 	const int WCL_E_BLUETOOTH_CONNECTION_FAILED = WCL_E_BLUETOOTH_BASE + 0x0023;
 	/// <summary> A specified remote Bluetooth device was not found. </summary>
 	const int WCL_E_BLUETOOTH_DEVICE_NOT_FOUND = WCL_E_BLUETOOTH_BASE + 0x0024;
-	/// <summary> Pairing operation is executing. </summary>
+	/// <summary> Pairing operation is in progress. </summary>
 	const int WCL_E_BLUETOOTH_PAIRING = WCL_E_BLUETOOTH_BASE + 0x0025;
 	/// <summary> Unable to start pairing with a remote Bluetooth device. </summary>
 	const int WCL_E_BLUETOOTH_UNABLE_START_PAIRING = WCL_E_BLUETOOTH_BASE + 0x0026;
@@ -113,7 +114,7 @@ namespace wclBluetooth
 	const int WCL_E_BLUETOOTH_DEVICE_NOT_PAIRED = WCL_E_BLUETOOTH_BASE + 0x0028;
 	/// <summary> Access denied. </summary>
 	const int WCL_E_BLUETOOTH_ACCESS_DENIED = WCL_E_BLUETOOTH_BASE + 0x0029;
-	/// <summary> Authentication (paring) with a remote Bluetooth device is failed. </summary>
+	/// <summary> Authentication (pairing) with a remote Bluetooth device failed. </summary>
 	const int WCL_E_BLUETOOTH_AUTHENTICATION_FAILED = WCL_E_BLUETOOTH_BASE + 0x002A;
 	/// <summary> Operation has been rejected. </summary>
 	const int WCL_E_BLUETOOTH_REJECTED = WCL_E_BLUETOOTH_BASE + 0x002B;
@@ -129,13 +130,13 @@ namespace wclBluetooth
 	const int WCL_E_BLUETOOTH_CLIENT_CONNECTED = WCL_E_BLUETOOTH_BASE + 0x0030;
 	/// <summary> A client is not connected to a Bluetooth device. </summary>
 	const int WCL_E_BLUETOOTH_CLIENT_NOT_CONNECTED = WCL_E_BLUETOOTH_BASE + 0x0031;
-	/// <summary> The L2CAP channel disconnected by remote peer. </summary>
+	/// <summary> The L2CAP channel was disconnected by the remote peer. </summary>
 	const int WCL_E_BLUETOOTH_L2CAP_DISCONNECTED = WCL_E_BLUETOOTH_BASE + 0x0032;
 	/// <summary> Wrong device type used in connection. </summary>
 	const int WCL_E_BLUETOOTH_INVALID_DEVICE_TYPE = WCL_E_BLUETOOTH_BASE + 0x0033;
 	/// <summary> The port/channel number requested is in use. </summary>
 	const int WCL_E_BLUETOOTH_CHANNEL_IN_USE = WCL_E_BLUETOOTH_BASE + 0x0034;
-	/// <summary> The Bluetooth port/channel or device address not valid. </summary>
+	/// <summary> The Bluetooth port/channel or device address is not valid. </summary>
 	const int WCL_E_BLUETOOTH_SERVICE_NOT_VALID = WCL_E_BLUETOOTH_BASE + 0x0035;
 	/// <summary> No service record with the specified search pattern is found
 	///   on the remote device. </summary>
@@ -160,12 +161,12 @@ namespace wclBluetooth
 	const int WCL_E_BLUETOOTH_UNABLE_CREATE_CONNECT_EVENT = WCL_E_BLUETOOTH_BASE + 0x003E;
 	/// <summary> Unable to acquire the SDP mutex object. </summary>
 	const int WCL_E_BLUETOOTH_UNABLE_LOCK_SDP_MUTEX = WCL_E_BLUETOOTH_BASE + 0x003F;
-	/// <summary> The RFCOMM multiplexor (session) disconnected by remote
+	/// <summary> The RFCOMM multiplexor (session) was disconnected by the remote
 	///   peer. </summary>
 	const int WCL_E_BLUETOOTH_RFCOMM_SESSION_DISCONNECTED = WCL_E_BLUETOOTH_BASE + 0x0040;
 	/// <summary> The RFCOMM received DM response. </summary>
 	const int WCL_E_BLUETOOTH_RFCOMM_DOWN = WCL_E_BLUETOOTH_BASE + 0x0041;
-	/// <summary> The RFCOMM channel disconnected by remote peer. </summary>
+	/// <summary> The RFCOMM channel was disconnected by the remote peer. </summary>
 	const int WCL_E_BLUETOOTH_RFCOMM_DISCONNECTED = WCL_E_BLUETOOTH_BASE + 0x0042;
 	/// <summary> Unable to resolve connected remote device address. </summary>
 	const int WCL_E_BLUETOOTH_UNABLE_TO_RESOLVE_ADDRESS = WCL_E_BLUETOOTH_BASE + 0x0043;
@@ -192,7 +193,7 @@ namespace wclBluetooth
 	/// <summary> Unable to open the server COM port for the Bluetooth
 	///   connection. </summary>
 	const int WCL_E_BLUETOOTH_UNABLE_OPEN_SERVER_COM = WCL_E_BLUETOOTH_BASE + 0x004D;
-	/// <summary> Sending data to a remote device was failed. </summary>
+	/// <summary> Failed to send data to a remote device. </summary>
 	const int WCL_E_BLUETOOTH_WRITE_FAILED = WCL_E_BLUETOOTH_BASE + 0x004E;
 	/// <summary> Abnormal data received. </summary>
 	const int WCL_E_BLUETOOTH_READ_FAILED = WCL_E_BLUETOOTH_BASE + 0x004F;
@@ -204,7 +205,7 @@ namespace wclBluetooth
 	const int WCL_E_BLUETOOTH_UNABLE_CREATE_SYNC_EVENT = WCL_E_BLUETOOTH_BASE + 0x0052;
 	/// <summary> SDP transaction processing failure. </summary>
 	const int WCL_E_BLUETOOTH_SDP_TRANSACTION = WCL_E_BLUETOOTH_BASE + 0x0053;
-	/// <summary> Unable start SDP connection thread. </summary>
+	/// <summary> Unable to start SDP connection thread. </summary>
 	const int WCL_E_BLUETOOTH_UNABLE_START_SDP_THREAD = WCL_E_BLUETOOTH_BASE + 0x0054;
 	/// <summary> Unable to start connection thread. </summary>
 	const int WCL_E_BLUETOOTH_UNABLE_START_CONNECT_THREAD = WCL_E_BLUETOOTH_BASE + 0x0055;
@@ -222,7 +223,7 @@ namespace wclBluetooth
 	const int WCL_E_BLUETOOTH_DISCONNECT_COM_FAILED = WCL_E_BLUETOOTH_BASE + 0x005B;
 	/// <summary> Unable to turn Bluetooth ON or OFF. </summary>
 	const int WCL_E_BLUETOOTH_UNABLE_TO_SWITCH_ON_OR_OFF = WCL_E_BLUETOOTH_BASE + 0x005C;
-	/// <summary> Can not assign PSM. </summary>
+	/// <summary> Cannot assign PSM. </summary>
 	const int WCL_E_BLUETOOTH_CANNOT_ASSIGN_PSM = WCL_E_BLUETOOTH_BASE + 0x005D;
 	/// <summary> Unable to read local Radio information. </summary>
 	const int WCL_E_BLUETOOTH_GETLOCALINFO_FAILED = WCL_E_BLUETOOTH_BASE + 0x005E;
@@ -232,7 +233,7 @@ namespace wclBluetooth
 	const int WCL_E_BLUETOOTH_UNABLE_REGISTER_COM_NOTIFICATION = WCL_E_BLUETOOTH_BASE + 0x0060;
 	/// <summary> Unable to change local radio information. </summary>
 	const int WCL_E_BLUETOOTH_SETLOCALINFO_FAILED = WCL_E_BLUETOOTH_BASE + 0x0061;
-	/// <summary> Unable o get connected state of the device. </summary>
+	/// <summary> Unable to get connected state of the device. </summary>
 	const int WCL_E_BLUETOOTH_UNABLE_TO_GET_CONNECTED_DEVICES = WCL_E_BLUETOOTH_BASE + 0x0062;
 	/// <summary> Unable to connect to a remote device. </summary>
 	const int WCL_E_BLUETOOTH_UNABLE_CONNECT = WCL_E_BLUETOOTH_BASE + 0x0063;
@@ -259,15 +260,15 @@ namespace wclBluetooth
 	/// <summary> A virtual COM port was already created for this Bluetooth device
 	///   and service. </summary>
 	const int WCL_E_BLUETOOTH_VCOM_EXISTS = WCL_E_BLUETOOTH_BASE + 0x006D;
-	/// <summary> Unable create Bluetooth Device Statics interface. </summary>
+	/// <summary> Unable to create Bluetooth Device Statics interface. </summary>
 	const int WCL_E_BLUETOOTH_CREATE_DEVICE_STATICS_FAILED = WCL_E_BLUETOOTH_BASE + 0x006E;
-	/// <summary> Unable start Win RT asynchronous operation. </summary>
+	/// <summary> Unable to start Win RT asynchronous operation. </summary>
 	const int WCL_E_BLUETOOTH_START_ASYNC_OPERATION_FAILED = WCL_E_BLUETOOTH_BASE + 0x006F;
-	/// <summary> Unable set Win RT asynchronous operation event handler. </summary>
+	/// <summary> Unable to set Win RT asynchronous operation event handler. </summary>
 	const int WCL_E_BLUETOOTH_SET_ASYNC_OPERATION_EVENT_HANDLER_FAILED = WCL_E_BLUETOOTH_BASE + 0x0070;
-	/// <summary> Unable create Bluetooth Device interface. </summary>
+	/// <summary> Unable to create Bluetooth Device interface. </summary>
 	const int WCL_E_BLUETOOTH_CREATE_DEVICE_FAILED = WCL_E_BLUETOOTH_BASE + 0x0071;
-	/// <summary> Unable get Win RT async operation result. </summary>
+	/// <summary> Unable to get Win RT async operation result. </summary>
 	const int WCL_E_BLUETOOTH_GET_ASYNC_OPERATION_RESULT_FAILED = WCL_E_BLUETOOTH_BASE + 0x0072;
 	/// <summary> Failed to get Bluetooth Device ID. </summary>
 	const int WCL_E_BLUETOOTH_GET_DEVICE_ID_FAILED = WCL_E_BLUETOOTH_BASE + 0x0073;
@@ -275,24 +276,24 @@ namespace wclBluetooth
 	const int WCL_E_BLUETOOTH_GET_DEVICE_PROPERTIES_FAILED = WCL_E_BLUETOOTH_BASE + 0x0074;
 	/// <summary> Unable to start RSSI measurement thread. </summary>
 	const int WCL_E_BLUETOOTH_START_RSSI_THREAD_FAILED = WCL_E_BLUETOOTH_BASE + 0x0075;
-	/// <summary> This is Microsoft specific error indicates that the pairing with
-	///   remote classic Bluetooth enabled device was not started and need to be
-	///   re-initiated. </summary>
+	/// <summary> This is a Microsoft-specific error that indicates that the pairing
+	///   with a remote classic Bluetooth enabled device was not started and
+	///   needs to be re-initiated. </summary>
 	const int WCL_E_BLUETOOTH_AUTHENTICATION_DEVICE_IGNORED = WCL_E_BLUETOOTH_BASE + 0x0076;
-	/// <summary> Incompatible OS. This feature required to run x64 application
-	///   on x64 platform and/or x86 application on x86 platform. </summary>
+	/// <summary> Incompatible OS. This feature requires running an x64 application
+	///   on an x64 platform and/or an x86 application on an x86 platform. </summary>
 	const int WCL_E_BLUETOOTH_INCOMPATIBLE_OS_BITS = WCL_E_BLUETOOTH_BASE + 0x0077;
 	/// <summary> Unable to get Bluetooth radios list. </summary>
 	const int WCL_E_BLUETOOTH_GET_RADIOS_LIST_FAILED = WCL_E_BLUETOOTH_BASE + 0x0078;
 	/// <summary> Unable to get number of available Bluetooth radios. </summary>
 	const int WCL_E_BLUETOOTH_GET_RADIOS_COUNT_FAILED = WCL_E_BLUETOOTH_BASE + 0x0079;
-	/// <summary> Access to Bluetooth Radio driver instance has been failed. </summary>
+	/// <summary> Access to the Bluetooth Radio driver instance has failed. </summary>
 	const int WCL_E_BLUETOOTH_GET_BLUETOOTH_RADIO_FAILED = WCL_E_BLUETOOTH_BASE + 0x007A;
 	/// <summary> Unable to change Bluetooth Radio state. </summary>
 	const int WCL_E_BLUETOOTH_UNABLE_CHANGE_RADIO_STATE = WCL_E_BLUETOOTH_BASE + 0x007B;
 	/// <summary> Bluetooth features are unsupported by the hardware. </summary>
 	const int WCL_E_BLUETOOTH_UNSUPPORTED_BY_HARDWARE = WCL_E_BLUETOOTH_BASE + 0x007C;
-	/// <summary> A Bluetooth Radio object is closing. The operation can not be
+	/// <summary> A Bluetooth Radio object is closing. The operation cannot be
 	///   executed. </summary>
 	const int WCL_E_BLUETOOTH_RADIO_CLOSING = WCL_E_BLUETOOTH_BASE + 0x007D;
 	/// <summary> Unable to start asynchronous name reading of a remote Bluetooth
@@ -310,11 +311,11 @@ namespace wclBluetooth
 	const int WCL_E_BLUETOOTH_CREATE_REG_CHANGE_RESULT_EVENT_FAILED = WCL_E_BLUETOOTH_BASE + 0x0082;
 	/// <summary> Failed to start registry changes monitoring thread. </summary>
 	const int WCL_E_BLUETOOTH_START_REG_CHANGE_THREAD_FAILED = WCL_E_BLUETOOTH_BASE + 0x0083;
-	/// <summary> Unable to registry authentication callback. </summary>
+	/// <summary> Unable to register the authentication callback. </summary>
 	const int WCL_E_BLUETOOTH_REGISTER_AUTHENTICATION_CALLBACK_FAILED = WCL_E_BLUETOOTH_BASE + 0x0084;
 	/// <summary> Unable to open or create authentication agent registry key. </summary>
 	const int WCL_E_BLUETOOTH_FAILED_TO_OPEN_AUTH_AGENT_REG_KEY = WCL_E_BLUETOOTH_BASE + 0x0085;
-	/// <summary> Create registry changes notification event failed. </summary>
+	/// <summary> Failed to create the registry changes notification event. </summary>
 	const int WCL_E_BLUETOOTH_CREATE_REG_CHANGES_NOTIFICATION_EVENT_FAILED = WCL_E_BLUETOOTH_BASE + 0x0086;
 	/// <summary> Unable to set registry changes notification indication. </summary>
 	const int WCL_E_BLUETOOTH_UNABLE_SET_REGISTRY_CHANGES_NOTIFICATIONS = WCL_E_BLUETOOTH_BASE + 0x0087;
@@ -322,47 +323,50 @@ namespace wclBluetooth
 	const int WCL_E_BLUETOOTH_UNABLE_TO_DISABLE_AUTHENTICATION_AGENT = WCL_E_BLUETOOTH_BASE + 0x0088;
 	/// <summary> Device has been paired by other application. </summary>
 	const int WCL_E_BLUETOOTH_PAIRED_BY_OTHER = WCL_E_BLUETOOTH_BASE + 0x0089;
-	/// <summary> Drivers for the Bluetooth device has already been installed. </summary>
+	/// <summary> Drivers for the Bluetooth device have already been installed. </summary>
 	const int WCL_E_BLUETOOTH_DEVICE_ALREADY_INSTALLED = WCL_E_BLUETOOTH_BASE + 0x008A;
-	/// <summary> Disconnect operation failed because device is not connected. </summary>
+	/// <summary> The disconnect operation failed because the device is not
+	///   connected. </summary>
 	const int WCL_E_BLUETOOTH_DEVICE_NOT_CONNECTED = WCL_E_BLUETOOTH_BASE + 0x008B;
 	/// <summary> Device has not been installed. </summary>
 	const int WCL_E_BLUETOOTH_DEVICE_NOT_INSTALLED = WCL_E_BLUETOOTH_BASE + 0x008C;
 	/// <summary> Unable to enumerate connections. </summary>
 	const int WCL_E_BLUETOOTH_ENUM_CONNECTION_FAILED = WCL_E_BLUETOOTH_BASE + 0x008D;
-	/// <summary> Wait for Bluetooth communication events failed. </summary>
+	/// <summary> Failed to wait for Bluetooth communication events. </summary>
 	const int WCL_E_BLUETOOTH_WAIT_FAILED = WCL_E_BLUETOOTH_BASE + 0x008E;
 	/// <summary> The operation requires administrative rights. </summary>
 	const int WCL_E_BLUETOOTH_ADMIN_RIGHTS_REQUIRED = WCL_E_BLUETOOTH_BASE + 0x008F;
-	/// <summary> The discovering Timeout value is too high. You can not use
+	/// <summary> The discovering Timeout value is too high. You cannot use
 	///   Timeout greater than 61 seconds. </summary>
 	const int WCL_E_BLUETOOTH_DISCOVERING_TIMEOUT_TOO_HIGH = WCL_E_BLUETOOTH_BASE + 0x0090;
-	/// <summary> The discovering Timeout is too low. You can not use Timeout
+	/// <summary> The discovering Timeout is too low. You cannot use Timeout
 	///   less than 2 seconds. </summary>
 	const int WCL_E_BLUETOOTH_DISCOVERING_TIMEOUT_TOO_LOW = WCL_E_BLUETOOTH_BASE + 0x0091;
 	/// <summary> Unable to read remote device's address type. </summary>
 	const int WCL_E_BLUETOOTH_GET_REMOTE_ADDRESS_TYPE_FAILED = WCL_E_BLUETOOTH_BASE + 0x0092;
-	/// <summary> Unable read device's address type because device's type is unknown. </summary>
+	/// <summary> Unable to read the device's address type because the device's type
+	///   is unknown. </summary>
 	const int WCL_E_BLUETOOTH_UNKNOWN_DEVICE_TYPE = WCL_E_BLUETOOTH_BASE + 0x0093;
 	/// <summary> Unable to start Win RT classic working thread. </summary>
 	const int WCL_E_BLUETOOTH_START_WINRT_THREAD_FAILED = WCL_E_BLUETOOTH_BASE + 0x0094;
-	/// <summary> Create Device Watcher Factory failed. </summary>
+	/// <summary> Failed to create the Device Watcher Factory. </summary>
 	const int WCL_E_BLUETOOTH_CREATE_WATCHER_FACTORY_FAILED = WCL_E_BLUETOOTH_BASE + 0x0095;
-	/// <summary> Create device's filter for Device Watcher failed. </summary>
+	/// <summary> Failed to create the device's filter for the Device Watcher. </summary>
 	const int WCL_E_BLUETOOTH_CREATE_FILTER_FAILED = WCL_E_BLUETOOTH_BASE + 0x0096;
-	/// <summary> Create Bluetooth devices watcher failed. </summary>
+	/// <summary> Failed to create the Bluetooth devices watcher. </summary>
 	const int WCL_E_BLUETOOTH_CREATE_WATCHER_FAILED = WCL_E_BLUETOOTH_BASE + 0x0097;
-	/// <summary> Create discovering completion event failed. </summary>
+	/// <summary> Failed to create the discovering completion event. </summary>
 	const int WCL_E_BLUETOOTH_CREATE_COMPLETION_EVENT_FAILED = WCL_E_BLUETOOTH_BASE + 0x0098;
-	/// <summary> Set Bluetooth device watcher Added event handler failed. </summary>
+	/// <summary> Failed to set the Bluetooth device watcher Added event handler. </summary>
 	const int WCL_E_BLUETOOTH_SET_ADDED_HANDLER_FAILED = WCL_E_BLUETOOTH_BASE + 0x0099;
-	/// <summary> Set Bluetooth device watcher Updated event handler failed. </summary>
+	/// <summary> Failed to set the Bluetooth device watcher Updated event handler. </summary>
 	const int WCL_E_BLUETOOTH_SET_UPDATED_HANDLER_FAILED = WCL_E_BLUETOOTH_BASE + 0x009A;
-	/// <summary> Set Bluetooth device watcher Removed event handler failed. </summary>
+	/// <summary> Failed to set the Bluetooth device watcher Removed event handler. </summary>
 	const int WCL_E_BLUETOOTH_SET_REMOVED_HANDLER_FAILED = WCL_E_BLUETOOTH_BASE + 0x009B;
-	/// <summary> Set Bluetooth device watcher Discovering Completed event handler failed. </summary>
+	/// <summary> Failed to set the Bluetooth device watcher Discovering Completed
+	///   event handler. </summary>
 	const int WCL_E_BLUETOOTH_SET_COMPLETED_HANDLER_FAILED = WCL_E_BLUETOOTH_BASE + 0x009C;
-	/// <summary> Start discovering failed. </summary>
+	/// <summary> Failed to start discovering. </summary>
 	const int WCL_E_BLUETOOTH_WATCHER_START_FAILED = WCL_E_BLUETOOTH_BASE + 0x009D;
 	/// <summary> Unable to create write completion event object. </summary>
 	const int WCL_E_BLUETOOTH_UNABLE_TO_CREATE_WRITE_EVENT = WCL_E_BLUETOOTH_BASE + 0x009E;
@@ -386,7 +390,7 @@ namespace wclBluetooth
 	const int WCL_E_BLUETOOTH_UNABLE_CREATE_DATA_EVENT = WCL_E_BLUETOOTH_BASE + 0x00A5;
 	/// <summary> Unable to create pairing timeout event. </summary>
 	const int WCL_E_BLUETOOTH_UNABLE_CREATE_PAIRING_TIMEOUT_EVENT = WCL_E_BLUETOOTH_BASE + 0x00A6;
-	/// <summary> Bluetooth hardware failed. </summary>
+	/// <summary> The Bluetooth hardware failed. </summary>
 	const int WCL_E_BLUETOOTH_HARDWARE_FAILED = WCL_E_BLUETOOTH_BASE + 0x00A7;
 	/// <summary> A Classic Bluetooth Radio is not available. </summary>
 	const int WCL_E_BLUETOOTH_CLASSIC_RADIO_UNAVAILABLE = WCL_E_BLUETOOTH_BASE + 0x00A8;
@@ -415,12 +419,11 @@ namespace wclBluetooth
 	const int WCL_E_BLUETOOTH_OPEN_RADIO_INVALID_NAME = WCL_E_BLUETOOTH_BASE + 0x00B2;
 	/// <summary> Too many opened Bluetooth Radio driver instances. </summary>
 	const int WCL_E_BLUETOOTH_OPEN_RADIO_COUNT_LIMIT = WCL_E_BLUETOOTH_BASE + 0x00B3;
-	/// <summary> <para> A Bluetooth driver is busy. </para>
-	///   <para> This error usually returned when your application tries to change
-	///   Radio state (ON/OFF) right inside OnStatusChanged event handler when
-	///   Radio was turned ON/OFF from system control panel. </para>
-	///   <para> If you receive this error simple add small delay (about 200 ms)
-	///   and try to switch radio state again. </para>. </summary>
+	/// <summary> A Bluetooth driver is busy. This error is usually returned when
+	///   your application tries to change Radio state (ON/OFF) right inside
+	///   OnStatusChanged event handler when Radio was turned ON/OFF from
+	///   system control panel. If you receive this error, simply add a small
+	///   delay (about 200 ms) and try to switch the radio state again. </summary>
 	const int WCL_E_BLUETOOTH_DRIVER_BUSY = WCL_E_BLUETOOTH_BASE + 0x00B4;
 
 	/* Bluetooth LE error codes. */
@@ -465,9 +468,9 @@ namespace wclBluetooth
 	const int WCL_E_BLUETOOTH_LE_INSUFFICIENT_RESOURCES = WCL_E_BLUETOOTH_LE_BASE + 0x000F;
 	/// <summary> SMP failed. </summary>
 	const int WCL_E_BLUETOOTH_LE_SMP_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x0010;
-	/// <summary> Task cancel. </summary>
+	/// <summary> Task canceled. </summary>
 	const int WCL_E_BLUETOOTH_LE_TASK_CANCEL = WCL_E_BLUETOOTH_LE_BASE + 0x0011;
-	/// <summary> Connect failed. </summary>
+	/// <summary> Failed to connect. </summary>
 	const int WCL_E_BLUETOOTH_LE_CONNECT_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x0012;
 	/// <summary> Response timed out. </summary>
 	const int WCL_E_BLUETOOTH_LE_TIMEOUT = WCL_E_BLUETOOTH_LE_BASE + 0x0013;
@@ -477,15 +480,14 @@ namespace wclBluetooth
 	const int WCL_E_BLUETOOTH_LE_PROCEDURE_IN_PROGRESS = WCL_E_BLUETOOTH_LE_BASE + 0x0015;
 	/// <summary> Out of range. </summary>
 	const int WCL_E_BLUETOOTH_LE_OUT_OF_RANGE = WCL_E_BLUETOOTH_LE_BASE + 0x0016;
-	/// <summary> The access to the Bluetooth LE attribute failed. This is
-	///   Microsoft specific error code and usually indicates that the driver or
-	///   low-level API can not access to the internal GATT attribute
-	///   object. </summary>
+	/// <summary> The access to the Bluetooth LE attribute failed. This is a
+	///   Microsoft-specific error code and usually indicates that the driver
+	///   or low-level API cannot access the internal GATT attribute object. </summary>
 	const int WCL_E_BLUETOOTH_LE_ACCESS_DENIED = WCL_E_BLUETOOTH_LE_BASE + 0x0017;
-	/// <summary> At least one subscription active. The error appears if you try
-	///   to read services, characteristics or descriptors with
-	///   <c>goReadFromDevice</c> flag and there is at least one subscription
-	///   active. </summary>
+	/// <summary> At least one subscription is active. The error appears if you try
+	///   to read services, characteristics or descriptors with the
+	///   goReadFromDevice flag and there is at least one active
+	///   subscription. </summary>
 	const int WCL_E_BLUETOOTH_LE_SUBSCRIPTION_ACTIVE = WCL_E_BLUETOOTH_LE_BASE + 0x0018;
 	/// <summary> The GATT connection is already subscribed for this attribute
 	///   changes notifications. </summary>
@@ -497,7 +499,7 @@ namespace wclBluetooth
 	///   error that was unlikely, and therefore could not be completed as
 	///   requested. </summary>
 	const int WCL_E_BLUETOOTH_LE_UNLIKELY = WCL_E_BLUETOOTH_LE_BASE + 0x001B;
-	/// <summary> A remote device closes the connection. </summary>
+	/// <summary> The remote device closed the connection. </summary>
 	const int WCL_E_BLUETOOTH_LE_REMOTE_DEVICE_DISCONNECTS = WCL_E_BLUETOOTH_LE_BASE + 0x001C;
 	/// <summary> A buffer is specified, but the buffer count size is smaller than
 	///   what is required, in bytes. </summary>
@@ -516,24 +518,24 @@ namespace wclBluetooth
 	/// <summary> Unable to change Bluetooth LE Advertisement Watcher
 	///   scanning mode. </summary>
 	const int WCL_E_BLUETOOTH_LE_SET_SCANNING_MODE_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x0022;
-	/// <summary> Unable start Bluetooth LE Advertisement Watcher. </summary>
+	/// <summary> Unable to start Bluetooth LE Advertisement Watcher. </summary>
 	const int WCL_E_BLUETOOTH_LE_START_WATCHER_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x0023;
 	/// <summary> Unable to start Win RT LE working thread. </summary>
 	const int WCL_E_BLUETOOTH_LE_START_WINRT_THREAD_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x0024;
 	/// <summary> Unable to set Win RT object's event handler. </summary>
 	const int WCL_E_BLUETOOTH_LE_SET_EVENT_HANDLER_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x0025;
-	/// <summary> Unable create Bluetooth LE Device Statics interface. </summary>
+	/// <summary> Unable to create Bluetooth LE Device Statics interface. </summary>
 	const int WCL_E_BLUETOOTH_LE_CREATE_DEVICE_STATICS_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x0026;
-	/// <summary> Unable create Bluetooth LE Device interface. </summary>
+	/// <summary> Unable to create Bluetooth LE Device interface. </summary>
 	const int WCL_E_BLUETOOTH_LE_CREATE_DEVICE_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x0027;
-	/// <summary> Unable start Win RT asynchronous operation. </summary>
+	/// <summary> Unable to start Win RT asynchronous operation. </summary>
 	const int WCL_E_BLUETOOTH_LE_START_ASYNC_OPERATION_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x0028;
-	/// <summary> Unable set Win RT asynchronous operation event
+	/// <summary> Unable to set Win RT asynchronous operation event
 	///   handler. </summary>
 	const int WCL_E_BLUETOOTH_LE_SET_ASYNC_OPERATION_EVENT_HANDLER_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x0029;
-	/// <summary> Unable get Win RT async operation result. </summary>
+	/// <summary> Unable to get Win RT async operation result. </summary>
 	const int WCL_E_BLUETOOTH_LE_GET_ASYNC_OPERATION_RESULT_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x002A;
-	/// <summary> Unable create IBluetoothLEDevice2 interface. </summary>
+	/// <summary> Unable to create IBluetoothLEDevice2 interface. </summary>
 	const int WCL_E_BLUETOOTH_LE_CREATE_DEVICE2_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x002B;
 	/// <summary> Unable to get IDeviceInformation interface. </summary>
 	const int WCL_E_BLUETOOTH_LE_GET_DEVICE_INFORMATION_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x002C;
@@ -553,20 +555,20 @@ namespace wclBluetooth
 	const int WCL_E_BLUETOOTH_LE_ADVERTISING_RUNNING = WCL_E_BLUETOOTH_LE_BASE + 0x0033;
 	/// <summary> The Bluetooth LE advertising is not running. </summary>
 	const int WCL_E_BLUETOOTH_LE_ADVERTISING_NOT_RUNNING = WCL_E_BLUETOOTH_LE_BASE + 0x0034;
-	/// <summary> Unable create initialization event for the Bluetooth LE
+	/// <summary> Unable to create initialization event for the Bluetooth LE
 	///   advertising thread. </summary>
 	const int WCL_E_BLUETOOTH_LE_ADVERTISING_UNBALE_CREATE_INIT_EVENT = WCL_E_BLUETOOTH_LE_BASE + 0x0035;
-	/// <summary> Unable create termination event for the Bluetooth LE
+	/// <summary> Unable to create termination event for the Bluetooth LE
 	///   advertising thread. </summary>
 	const int WCL_E_BLUETOOTH_LE_ADVERTISING_UNBALE_CREATE_TERMINATE_EVENT = WCL_E_BLUETOOTH_LE_BASE + 0x0036;
-	/// <summary> Unable start Bluetooth LE Advertising thread. </summary>
+	/// <summary> Unable to start Bluetooth LE Advertising thread. </summary>
 	const int WCL_E_BLUETOOTH_LE_ADVERTISING_UNBALE_START_THREAD = WCL_E_BLUETOOTH_LE_BASE + 0x0037;
 	/// <summary> An application executes Write Without Response with value size
-	///   longer than maximum PDU size (MTU). An application must use Write With
-	///   Response instead. To do that an application must set
-	///   <c>IsWritableWithoutResponse</c> characteristic's property to
-	///   <c>false</c> and then call the <c>WriteCharacteristicValue</c>
-	///   method to force Write With Response. </summary>
+	///   longer than maximum PDU size (MTU). An application must use Write
+	///   With Response instead. To do that an application must set
+	///   IsWritableWithoutResponse characteristic's property to false and
+	///   then call the WriteCharacteristicValue method to force Write With
+	///   Response. </summary>
 	const int WCL_E_BLUETOOTH_LE_WRITE_VALUE_TOO_LONG = WCL_E_BLUETOOTH_LE_BASE + 0x0038;
 	/// <summary> Unable to get Bluetooth LE Advertiser object. </summary>
 	const int WCL_E_BLUETOOTH_LE_UNABLE_GET_ADVERTISER = WCL_E_BLUETOOTH_LE_BASE + 0x0039;
@@ -581,14 +583,15 @@ namespace wclBluetooth
 	/// <summary> The URL passed to the Eddystone URL Beacon is empty or too
 	///   short. The length of the URL must be at least 8 characters. </summary>
 	const int WCL_E_BLUETOOTH_LE_EDDYSTONE_URL_TOO_SHORT = WCL_E_BLUETOOTH_LE_BASE + 0x003E;
-	/// <summary> Invalid Eddystone URL Beacon URL scheme. An URL must start with
-	///   "http://" or "https://".  </summary>
+	/// <summary> Invalid Eddystone URL Beacon URL scheme. A URL must start with
+	///   "http://" or "https://". </summary>
 	const int WCL_E_BLUETOOTH_LE_EDDYSTONE_URL_SCHEME_INVALID = WCL_E_BLUETOOTH_LE_BASE + 0x003F;
 	/// <summary> The Eddystone URL Beacon URL is too long. </summary>
 	const int WCL_E_BLUETOOTH_LE_EDDYSTONE_URL_TOO_LONG = WCL_E_BLUETOOTH_LE_BASE + 0x0040;
 	/// <summary> Failed to start asynchronous pairing with Bluetooth LE device. </summary>
 	const int WCL_E_BLUETOOTH_LE_ASYNC_PAIR_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x0041;
-	/// <summary> Error during executing asynchronous pairing with Bluetooth LE device. </summary>
+	/// <summary> An error occurred while executing asynchronous pairing with a
+	///   Bluetooth LE device. </summary>
 	const int WCL_E_BLUETOOTH_LE_ASYNC_PAIR_ERROR = WCL_E_BLUETOOTH_LE_BASE + 0x0042;
 	/// <summary> The OS does not support automatic connection to BLE device
 	///   and manual pairing is required. </summary>
@@ -623,13 +626,13 @@ namespace wclBluetooth
 	/// <summary> The pairing action was canceled before completion. </summary>
 	const int WCL_E_BLUETOOTH_LE_AUTH_PAIRING_CANCELED = WCL_E_BLUETOOTH_LE_BASE + 0x0050;
 	/// <summary> The device object is already attempting to pair or unpair. </summary>
-	const int WCL_E_BLUETOOTH_LE_AUTH_OPERATION_ALREADY_IN_POROGRESS = WCL_E_BLUETOOTH_LE_BASE + 0x0051;
+	const int WCL_E_BLUETOOTH_LE_AUTH_OPERATION_ALREADY_IN_PROGRESS = WCL_E_BLUETOOTH_LE_BASE + 0x0051;
 	/// <summary> Either the event handler was not registered or a required
 	///   pairing method was not supported. </summary>
 	const int WCL_E_BLUETOOTH_LE_AUTH_REQUIRED_HANDLER_NOT_REGISTERED = WCL_E_BLUETOOTH_LE_BASE + 0x0052;
 	/// <summary> The application handler rejected the pairing. </summary>
 	const int WCL_E_BLUETOOTH_LE_AUTH_REJECTED_BY_HANDLER = WCL_E_BLUETOOTH_LE_BASE + 0x0053;
-	/// <summary> The remove device already has an association. </summary>
+	/// <summary> The remote device already has an association. </summary>
 	const int WCL_E_BLUETOOTH_LE_AUTH_REMOTE_DEVICE_HAS_ASSOCIATION = WCL_E_BLUETOOTH_LE_BASE + 0x0054;
 	/// <summary> An unknown failure occurred. </summary>
 	const int WCL_E_BLUETOOTH_LE_AUTH_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x0055;
@@ -638,13 +641,14 @@ namespace wclBluetooth
 	/// <summary> The characteristic value is not writable as dictated by the
 	///   characteristic properties. </summary>
 	const int WCL_E_BLUETOOTH_LE_CHARACTERISTIC_NOT_WRITABLE = WCL_E_BLUETOOTH_LE_BASE + 0x0057;
-	/// <summary> Attempt to connect to not previously discovered Bluetooth LE
-	///   GATT device. Device object was not found by the system. </summary>
+	/// <summary> An attempt to connect to a Bluetooth LE GATT device that was not
+	///   previously discovered. The device object was not found by the
+	///   system. </summary>
 	const int WCL_E_BLUETOOTH_LE_DEVICE_NOT_DISCOVERED = WCL_E_BLUETOOTH_LE_BASE + 0x0058;
 	/// <summary> A device has already been paired. </summary>
 	const int WCL_E_BLUETOOTH_LE_ALREADY_PAIRED = WCL_E_BLUETOOTH_LE_BASE + 0x0059;
 	/// <summary> Bluetooth LE features are unsupported by the hardware. Bluetooth
-	///   LE features requires Bluetooth 4.0 or newest Bluetooth hardware with
+	///   LE features require Bluetooth 4.0 or newer Bluetooth hardware with
 	///   HCI version 6 and above. </summary>
 	const int WCL_E_BLUETOOTH_LE_UNSUPPORTED_BY_HARDWARE = WCL_E_BLUETOOTH_LE_BASE + 0x005A;
 	/// <summary> Unable to create LE devices discovering thread termination
@@ -656,7 +660,7 @@ namespace wclBluetooth
 	const int WCL_E_BLUETOOTH_LE_GET_DEVICE_ID_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x005D;
 	/// <summary> Failed to read Bluetooth LE Device properties. </summary>
 	const int WCL_E_BLUETOOTH_LE_GET_DEVICE_PROPERTIES_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x005E;
-	/// <summary> The requested feature is not supported bu a Bluetooth LE
+	/// <summary> The requested feature is not supported by a Bluetooth LE
 	///   driver. </summary>
 	const int WCL_E_BLUETOOTH_LE_FEATURE_NOT_SUPPORTED = WCL_E_BLUETOOTH_LE_BASE + 0x005F;
 	/// <summary> Unable to read RSSI value. </summary>
@@ -763,7 +767,7 @@ namespace wclBluetooth
 	/// <summary> Unable to get Bluetooth LE device's paired status. </summary>
 	const int WCL_E_BLUETOOTH_LE_GET_DEVICE_PAIRED_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x0085;
 	/// <summary> GATT protocol error. Usually this error indicates that a client
-	///   sent wrong data to a server. Or sometime it may indicates that server
+	///   sent wrong data to a server. Or sometimes it may indicate that the server
 	///   requires subscribing to a characteristic before it can accept any
 	///   write requests. </summary>
 	const int WCL_E_BLUETOOTH_LE_PROTOCOL_ERROR = WCL_E_BLUETOOTH_LE_BASE + 0x0086;
@@ -799,7 +803,7 @@ namespace wclBluetooth
 	const int WCL_E_BLUETOOTH_LE_GATT_SERVER_SET_PROPERTIES_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x0094;
 	/// <summary> Unable to create local GATT characteristic. </summary>
 	const int WCL_E_BLUETOOTH_LE_GATT_SERVER_CREATE_CHARACTERISTIC_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x0095;
-	/// <summary> Local GATT characteristic was not created by unknown reason. </summary>
+	/// <summary> Local GATT characteristic was not created for an unknown reason. </summary>
 	const int WCL_E_BLUETOOTH_LE_GATT_SERVER_INVALID_CHARACTERISTIC = WCL_E_BLUETOOTH_LE_BASE + 0x0096;
 	/// <summary> Failed to set local GATT service advertisement parameters. </summary>
 	const int WCL_E_BLUETOOTH_LE_GATT_SERVER_SET_ADV_PARAMS_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x0097;
@@ -809,7 +813,7 @@ namespace wclBluetooth
 	const int WCL_E_BLUETOOTH_LE_GATT_SERVER_START_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x0099;
 	/// <summary> Unable to create local GATT service. </summary>
 	const int WCL_E_BLUETOOTH_LE_GATT_SERVER_CREATE_SERVICE_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x009A;
-	/// <summary> Local GATT service was not created by unknown reason. </summary>
+	/// <summary> Local GATT service was not created for an unknown reason. </summary>
 	const int WCL_E_BLUETOOTH_LE_GATT_SERVER_INVALID_SERVICE = WCL_E_BLUETOOTH_LE_BASE + 0x009B;
 	/// <summary> The GATT server is not initialized. </summary>
 	const int WCL_E_BLUETOOTH_LE_GATT_SERVER_NOT_INITIALIZED = WCL_E_BLUETOOTH_LE_BASE + 0x009C;
@@ -827,14 +831,14 @@ namespace wclBluetooth
 	const int WCL_E_BLUETOOTH_LE_UNSUBSCRIBE_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x00A1;
 	/// <summary> One or more connection parameter values are not valid. </summary>
 	const int WCL_E_BLUETOOTH_LE_INVALID_CONNECTION_PARAMETERS_VALUE = WCL_E_BLUETOOTH_LE_BASE + 0x00A2;
-	/// <summary> Characteristic is not notifiable or indicatable. </summary>
+	/// <summary> The characteristic is not notifiable or indicatable. </summary>
 	const int WCL_E_BLUETOOTH_LE_GATT_SERVER_CHARACTERISTIC_NOT_NOTIFIABLE = WCL_E_BLUETOOTH_LE_BASE + 0x00A3;
 	/// <summary> Directed advertising completed without a connection being
 	///   created. </summary>
 	const int WCL_E_BLUETOOTH_LE_DIRECT_ADVERTISING_TIMEOUT = WCL_E_BLUETOOTH_LE_BASE + 0x00A4;
 	/// <summary> Unable to create GATT Server protection mutex. </summary>
 	const int WCL_E_BLUETOOTH_LE_GATT_SERVER_CREATE_MUTEX_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x00A5;
-	/// <summary> Other instance of the GATT server is already running. Only
+	/// <summary> Another instance of the GATT server is already running. Only
 	///   one instance of the GATT server is allowed. </summary>
 	const int WCL_E_BLUETOOTH_LE_GATT_SERVER_OTHER_INSTANCE_RUNNING = WCL_E_BLUETOOTH_LE_BASE + 0x00A6;
 	/// <summary> A client is not connected to a Bluetooth device. </summary>
@@ -852,13 +856,13 @@ namespace wclBluetooth
 	/// <summary> The error code indicates that the remote device terminated the
 	///   connection because of an unacceptable connection interval. </summary>
 	const int WCL_E_BLUETOOTH_LE_WRONG_CONNECTION_INTERVAL = WCL_E_BLUETOOTH_LE_BASE + 0x00AD;
-	/// <summary> Get connection PHY value failed. </summary>
+	/// <summary> Failed to get the connection PHY value. </summary>
 	const int WCL_E_BLUETOOTH_LE_GET_CONNECTION_PHY_VALUE_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x00AE;
 	/// <summary> Unable to open process token. </summary>
 	const int WCL_E_BLUETOOTH_LE_OPEN_PROCESS_TOKEN_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x00AF;
-	/// <summary> Unable to find one or more required privilege. </summary> 
+	/// <summary> Unable to find one or more required privileges. </summary> 
 	const int WCL_E_BLUETOOTH_LE_LOOKUP_PRIVILEGE_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x00B0;
-	/// <summary> Unable to change one or more privilege. </summary>
+	/// <summary> Unable to change one or more privileges. </summary>
 	const int WCL_E_BLUETOOTH_LE_ADJUST_PRIVILEGE_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x00B1;
 	/// <summary> Unable to allocate and initialize SID. </summary>
 	const int WCL_E_BLUETOOTH_LE_ALLOCATE_SID_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x00B2;
@@ -868,10 +872,9 @@ namespace wclBluetooth
 	const int WCL_E_BLUETOOTH_LE_SET_ACL_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x00B4;
 	/// <summary> Unable to change registry access rights. </summary>
 	const int WCL_E_BLUETOOTH_LE_SET_REGISTRY_RIGHTS_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x00B5;
-	/// <summary> The characteristic has invalid configuration. This error means
-	///   that the characteristic has both <c>IsNotifiable</c> and
-	///   <c>IsIndicatable</c> properties are set to <c>True</c>. Set one of
-	///   the property to <c>False</c>. </summary>
+	/// <summary> The characteristic has an invalid configuration. This error means
+	///   that the characteristic has both IsNotifiable and IsIndicatable
+	///   properties set to True. Set one of the properties to False. </summary>
 	const int WCL_E_BLUETOOTH_LE_INVALID_CHARACTERISTIC_CONFIGURATION = WCL_E_BLUETOOTH_LE_BASE + 0x00B6;
 	/// <summary> Unable to create asynchronous operation termination indication
 	///   event. </summary>
@@ -901,7 +904,7 @@ namespace wclBluetooth
 	///   <c>wclBluetoothLeAdvertiser</c> class to <c>False</c> and
 	///   try to restart the advertisement. </summary>
 	const int WCL_E_BLUETOOTH_LE_EXT_ADV_NOT_SUPPORTED = WCL_E_BLUETOOTH_LE_BASE + 0x00C2;
-	/// <summary> Set extended advertisement properties failed. </summary>
+	/// <summary> Failed to set the extended advertisement properties. </summary>
 	const int WCL_E_BLUETOOTH_LE_SET_EXT_ADV_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x00C3;
 	/// <summary> Unable to set client disconnect event handler for the GATT
 	///   server. </summary>
@@ -926,16 +929,16 @@ namespace wclBluetooth
 	const int WCL_E_BLUETOOTH_LE_GATT_SERVER_CREATE_FORMAT_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x00CD;
 	/// <summary> Unable to add GATT local characteristic presentation format. </summary>
 	const int WCL_E_BLUETOOTH_LE_GATT_SERVER_ADD_FORMAT_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x00CE;
-	/// <summary> Read characteristic's user description descriptor failed. </summary>
+	/// <summary> Failed to read the characteristic's user description descriptor. </summary>
 	const int WCL_E_BLUETOOTH_LE_GET_USER_DESCRIPTION_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x00CF;
-	/// <summary> The descriptor with given UUID can not be used as custom
+	/// <summary> The descriptor with the given UUID cannot be used as custom
 	///   descriptor in GATT server. </summary>
 	const int WCL_E_BLUETOOTH_LE_INVALID_DESCRIPTOR_UUID = WCL_E_BLUETOOTH_LE_BASE + 0x00D0;
-	/// <summary> Create custom descriptor failed. </summary>
+	/// <summary> Failed to create the custom descriptor. </summary>
 	const int WCL_E_BLUETOOTH_LE_GATT_SERVER_CREATE_DESCRIPTOR_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x00D1;
 	/// <summary> Unable to add custom descriptor. </summary>
 	const int WCL_E_BLUETOOTH_LE_GATT_SERVER_ADD_DESCRIPTOR_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x00D2;
-	/// <summary> Set descriptor's value failed. </summary>
+	/// <summary> Failed to set the descriptor's value. </summary>
 	const int WCL_E_BLUETOOTH_LE_GATT_SERVER_SET_DESCRIPTOR_VALUE_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x00D3;
 	/// <summary> Failed to set local GATT descriptor read protection level. </summary>
 	const int WCL_E_BLUETOOTH_LE_GATT_SERVER_SET_DESCRIPTOR_READ_PROTECTION_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x00D4;
@@ -943,15 +946,15 @@ namespace wclBluetooth
 	const int WCL_E_BLUETOOTH_LE_GATT_SERVER_SET_DESCRIPTOR_WRITE_PROTECTION_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x00D5;
 	/// <summary> Unable to get result of descriptor creation operation. </summary>
 	const int WCL_E_BLUETOOTH_LE_GATT_SERVER_GET_CREATE_DESCRIPTOR_RESULT_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x00D6;
-	/// <summary> Unable to get result code of description creation operation. </summary>
+	/// <summary> Unable to get the result code of the descriptor creation operation. </summary>
 	const int WCL_E_BLUETOOTH_LE_GATT_SERVER_GET_CREATE_DESCRIPTOR_ERROR_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x00D7;
 	/// <summary> Unable to get Bluetooth LE connection PHY data. </summary>
 	const int WCL_E_BLUETOOTH_LE_GET_CONNECTION_PHY_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x00D8;
-	/// <summary> Get transmit PHY information failed. </summary>
+	/// <summary> Failed to get the transmit PHY information. </summary>
 	const int WCL_E_BLUETOOTH_LE_GET_CONNECTION_TX_PHY_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x00D9;
-	/// <summary> Get receive PHY information failed. </summary>
+	/// <summary> Failed to get the receive PHY information. </summary>
 	const int WCL_E_BLUETOOTH_LE_GET_CONNECTION_RX_PHY_FAILED = WCL_E_BLUETOOTH_LE_BASE + 0x00DA;
-	/// <summary> There is no advertisements that can be advertised. </summary>
+	/// <summary> There are no advertisements that can be advertised. </summary>
 	const int WCL_E_BLUETOOTH_LE_NOTHING_ADVERTISE = WCL_E_BLUETOOTH_LE_BASE + 0x00DB;
 	/// <summary> Too many advertisements. </summary>
 	const int WCL_E_BLUETOOTH_LE_TOO_MANY_ADVERTISEMENTS = WCL_E_BLUETOOTH_LE_BASE + 0x00DC;
@@ -970,27 +973,14 @@ namespace wclBluetooth
 	const int WCL_E_BLUETOOTH_LE_ADVERTISEMENT_PRIMARY_PHY_NOT_SUPPORTED = WCL_E_BLUETOOTH_LE_BASE + 0x00E2;
 	/// <summary> The specified secondary PHY is not supported by the BluetoothLeAdvertiser. </summary>
 	const int WCL_E_BLUETOOTH_LE_ADVERTISEMENT_SECONDARY_PHY_NOT_SUPPORTED = WCL_E_BLUETOOTH_LE_BASE + 0x00E3;
-	/// <summary> A reliable write operation is active. Complete the reliable write operation before
-	///   calling this method. </summary>
-	const int WCL_E_BLUETOOTH_LE_RELIABLE_WRITE_ACTIVE = WCL_E_BLUETOOTH_LE_BASE + 0x00E4;
-	/// <summary> Incorrect write operation selected during writing a characteristic value. </summary>
-	const int WCL_E_BLUETOOTH_LE_INVALID_WRITE_OPERATION = WCL_E_BLUETOOTH_LE_BASE + 0x00E5;
-	/// <summary> A reliable write operation was started for other characteristic. </summary>
-	const int WCL_E_BLUETOOTH_LE_RELIABLE_WRITE_WRONG_ATTRIBUTE = WCL_E_BLUETOOTH_LE_BASE + 0x00E6;
-	/// <summary> A reliable write operation was not started. </summary>
-	const int WCL_E_BLUETOOTH_LE_RELIABLE_WRITE_NOT_STARTED = WCL_E_BLUETOOTH_LE_BASE + 0x00E7;
-	/// <summary> A reliable write operation has already been started. </summary>
-	const int WCL_E_BLUETOOTH_LE_RELIABLE_WRITE_ALREADY_STARTED = WCL_E_BLUETOOTH_LE_BASE + 0x00E8;
-	/// <summary> The reliable write operation is not supported. </summary>
-	const int WCL_E_BLUETOOTH_LE_RELIABLE_WRITE_NOT_SUPPORTED = WCL_E_BLUETOOTH_LE_BASE + 0x00E9;
 	/// <summary> A device does not support the Long Write operation. </summary>
-	const int WCL_E_BLUETOOTH_LE_LONG_WRITE_NOT_SUPPORTED = WCL_E_BLUETOOTH_LE_BASE + 0x00EA;
+	const int WCL_E_BLUETOOTH_LE_LONG_WRITE_NOT_SUPPORTED = WCL_E_BLUETOOTH_LE_BASE + 0x00E4;
 	
 	/* Wii Remote error codes. */
 
 	/// <summary> The base error code for Wii Remote errors. </summary>
 	const int WCL_E_WII_REMOTE_BASE = WCL_E_BLUETOOTH_BASE + 0x2000;
-	/// <summary> Can not create HID devices list. </summary>
+	/// <summary> Cannot create the HID devices list. </summary>
 	const int WCL_E_WII_REMOTE_ENUM_HID_FAILED = WCL_E_WII_REMOTE_BASE + 0x0000;
 	/// <summary> A Wii Remote controller has not been installed.</summary>
 	const int WCL_E_WII_REMOTE_NOT_INSTALLED = WCL_E_WII_REMOTE_BASE + 0x0001;
@@ -1007,9 +997,9 @@ namespace wclBluetooth
 	/// <summary> Not all required HID features are supported by the
 	///   system. </summary>
 	const int WCL_E_WII_REMOTE_HID_NOT_SUPPORTED = WCL_E_WII_REMOTE_BASE + 0x0007;
-	/// <summary> Read data from the Wii Remote failed. </summary>
+	/// <summary> Failed to read data from the Wii Remote. </summary>
 	const int WCL_E_WII_REMOTE_READ_REPORT_FAILED = WCL_E_WII_REMOTE_BASE + 0x0008;
-	/// <summary> Write data to the Wii Remote failed. </summary>
+	/// <summary> Failed to write data to the Wii Remote. </summary>
 	const int WCL_E_WII_REMOTE_WRITE_REPORT_FAILED = WCL_E_WII_REMOTE_BASE + 0x0009;
 	/// <summary> Write data to the Wii Remote has timed out. </summary>
 	const int WCL_E_WII_REMOTE_WRITE_REPORT_TIMEOUT = WCL_E_WII_REMOTE_BASE + 0x000A;
@@ -1059,20 +1049,20 @@ namespace wclBluetooth
 	const int WCL_E_BLED112_INVALID_COMMAND = WCL_E_BLED112_BASE + 0x0004;
 	/// <summary> Command or Procedure failed due to timeout. </summary>
 	const int WCL_E_BLED112_TIMEOUT = WCL_E_BLED112_BASE + 0x0005;
-	/// <summary> Connection handle passed is to command is not a valid
+	/// <summary> The connection handle passed to the command is not a valid
 	///   handle. </summary>
 	const int WCL_E_BLED112_NOT_CONNECTED = WCL_E_BLED112_BASE + 0x0006;
 	/// <summary> Command would cause either underflow or overflow 
 	///   error. </summary>
 	const int WCL_E_BLED112_FLOW = WCL_E_BLED112_BASE + 0x0007;
-	/// <summary> User attribute was accessed through API which is not
+	/// <summary> The user attribute was accessed through an API that is not
 	///   supported. </summary>
 	const int WCL_E_BLED112_USER_ATTRIBUTE = WCL_E_BLED112_BASE + 0x0008;
 	/// <summary> No valid license key found. </summary>
 	const int WCL_E_BLED112_INVALID_LICENSE_KEY = WCL_E_BLED112_BASE + 0x0009;
 	/// <summary> Command maximum length exceeded. </summary>
 	const int WCL_E_BLED112_COMMAND_TOO_LONG = WCL_E_BLED112_BASE + 0x000A;
-	/// <summary> Bonding procedure can not be started because device has no space
+	/// <summary> Bonding procedure cannot be started because device has no space
 	///   left for bond. </summary>
 	const int WCL_E_BLED112_OUT_OF_BONDS = WCL_E_BLED112_BASE + 0x000B;
 	/// <summary> Module was reset due to script stack overflow. </summary>
@@ -1082,10 +1072,10 @@ namespace wclBluetooth
 	/// <summary> Operation was rejected because the controller is busy and unable
 	///   to process the request. </summary>
 	const int WCL_E_BLED112_BUSY = WCL_E_BLED112_BASE + 0x000E;
-	/// <summary> A command can not be executed because other command is still
+	/// <summary> A command cannot be executed because another command is still
 	///   running. </summary>
-	const int WCL_E_BLED112_COMMAND_IN_POROGRESS = WCL_E_BLED112_BASE + 0x000F;
-	/// <summary> Set handflow failed. </summary>
+	const int WCL_E_BLED112_COMMAND_IN_PROGRESS = WCL_E_BLED112_BASE + 0x000F;
+	/// <summary> Failed to set handflow. </summary>
 	const int WCL_E_BLED112_SET_HANDFLOW_FAILED = WCL_E_BLED112_BASE + 0x0010;
 	/// <summary> Invalid response data size. </summary>
 	const int WCL_E_BLED112_INVALID_RESPONSE_SIZE = WCL_E_BLED112_BASE + 0x0011;
@@ -1095,13 +1085,13 @@ namespace wclBluetooth
 	const int WCL_E_BLED112_SET_TIMEOUTS_FAILED = WCL_E_BLED112_BASE + 0x0013;
 	/// <summary> Unable to set required baud rate. </summary>
 	const int WCL_E_BLED112_SET_BAUD_RATE_FAILED = WCL_E_BLED112_BASE + 0x0014;
-	/// <summary> Set DTR control failed. </summary>
+	/// <summary> Failed to set the DTR control. </summary>
 	const int WCL_E_BLED112_SET_DTR_FAILED = WCL_E_BLED112_BASE + 0x0015;
-	/// <summary> Set line control failed. </summary>
+	/// <summary> Failed to set the line control. </summary>
 	const int WCL_E_BLED112_SET_LINE_CONTROL_FAILED = WCL_E_BLED112_BASE + 0x0016;
-	/// <summary> Set the special characters failed. </summary>
+	/// <summary> Failed to set the special characters. </summary>
 	const int WCL_E_BLED112_SET_CHARS_FAILED = WCL_E_BLED112_BASE + 0x0017;
-	/// <summary> BLED112 does not support pairing. The pairing done during
+	/// <summary> BLED112 does not support pairing. The pairing is done during the
 	///   connection procedure. </summary>
 	const int WCL_E_BLED112_PAIR_DURING_CONNECT = WCL_E_BLED112_BASE + 0x0018;
 
@@ -1121,13 +1111,13 @@ namespace wclBluetooth
 	const int WCL_E_BLE_SNIFFER_START_THREAD_FAILED = WCL_E_BLE_SNIFFER_BASE + 0x0004;
 	/// <summary> The CC2540 device was not found. </summary>
 	const int WCL_E_BLE_SNIFFER_CC2540_DEVICE_NOT_FOUND = WCL_E_BLE_SNIFFER_BASE + 0x0005;
-	/// <summary> Unable to read BLE sniffer device ident. </summary>
+	/// <summary> Unable to read the BLE sniffer device ID. </summary>
 	const int WCL_E_BLE_SNIFFER_GET_IDENT_FAILED = WCL_E_BLE_SNIFFER_BASE + 0x0006;
-	/// <summary> Set BLE sniffer device power failed. </summary>
+	/// <summary> Failed to set the BLE sniffer device power. </summary>
 	const int WCL_E_BLE_SNIFFER_SET_POWER_FAILED = WCL_E_BLE_SNIFFER_BASE + 0x0007;
-	/// <summary> Get BLE sniffer device power failed. </summary>
+	/// <summary> Failed to get the BLE sniffer device power. </summary>
 	const int WCL_E_BLE_SNIFFER_GET_POWER_FAILED = WCL_E_BLE_SNIFFER_BASE + 0x0008;
-	/// <summary> Set capturing channel failed. </summary>
+	/// <summary> Failed to set the capturing channel. </summary>
 	const int WCL_E_BLE_SNIFFER_SET_CHANNEL_FAILED = WCL_E_BLE_SNIFFER_BASE + 0x0009;
 	/// <summary> Unable to start packet capturing. </summary>
 	const int WCL_E_BLE_SNIFFER_START_CAPTURE_FAILED = WCL_E_BLE_SNIFFER_BASE + 0x000A;
@@ -1139,7 +1129,7 @@ namespace wclBluetooth
 	class wclEBluetooth : public wclException
 	{
 	public:
-		/// <summary> Creates new exception object. </summary>
+		/// <summary> Creates a new exception object. </summary>
 		/// <param name="msg"> The exception message. </param>
 		wclEBluetooth(const char* msg) : wclException(msg) { };
 	};
@@ -1149,7 +1139,7 @@ namespace wclBluetooth
 	class wclEBluetoothManager : public wclEBluetooth
 	{
 	public:
-		/// <summary> Creates new exception object. </summary>
+		/// <summary> Creates a new exception object. </summary>
 		/// <param name="msg"> The exception message. </param>
 		wclEBluetoothManager(const char* msg) : wclEBluetooth(msg) { };
 	};
@@ -1159,7 +1149,7 @@ namespace wclBluetooth
 	class wclEBluetoothClient : public wclEBluetooth
 	{
 	public:
-		/// <summary> Creates new exception object. </summary>
+		/// <summary> Creates a new exception object. </summary>
 		/// <param name="msg"> The exception message. </param>
 		wclEBluetoothClient(const char* msg) : wclEBluetooth(msg) { };
 	};
@@ -1169,7 +1159,7 @@ namespace wclBluetooth
 	class wclEBluetoothServer : public wclEBluetooth
 	{
 	public:
-		/// <summary> Creates new exception object. </summary>
+		/// <summary> Creates a new exception object. </summary>
 		/// <param name="msg"> The exception message. </param>
 		wclEBluetoothServer(const char* msg) : wclEBluetooth(msg) { };
 	};
@@ -1179,7 +1169,7 @@ namespace wclBluetooth
 	class wclEGattClient : public wclEBluetoothClient
 	{
 	public:
-		/// <summary> Creates new exception object. </summary>
+		/// <summary> Creates a new exception object. </summary>
 		/// <param name="msg"> The exception message. </param>
 		wclEGattClient(const char* msg) : wclEBluetoothClient(msg) { };
 	};
@@ -1189,7 +1179,7 @@ namespace wclBluetooth
 	class wclEGattServer : public wclEBluetoothServer
 	{
 	public:
-		/// <summary> Creates new exception object. </summary>
+		/// <summary> Creates a new exception object. </summary>
 		/// <param name="msg"> The exception message. </param>
 		wclEGattServer(const char* msg) : wclEBluetoothServer(msg) { };
 	};
@@ -1199,7 +1189,7 @@ namespace wclBluetooth
 	class wclEBluetoothLeBeacon : public wclEBluetooth
 	{
 	public:
-		/// <summary> Creates new exception object. </summary>
+		/// <summary> Creates a new exception object. </summary>
 		/// <param name="msg"> The exception message. </param>
 		wclEBluetoothLeBeacon(const char* msg) : wclEBluetooth(msg) { };
 	};
@@ -1209,7 +1199,7 @@ namespace wclBluetooth
 	class wclEBluetoothLeSniffer : public wclEBluetooth
 	{
 	public:
-		/// <summary> Creates new exception object. </summary>
+		/// <summary> Creates a new exception object. </summary>
 		/// <param name="msg"> The exception message. </param>
 		wclEBluetoothLeSniffer(const char* msg) : wclEBluetooth(msg) { };
 	};

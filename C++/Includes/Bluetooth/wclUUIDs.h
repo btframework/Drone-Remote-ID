@@ -32,7 +32,7 @@ namespace wclBluetooth
 	const GUID TCP_PROTOCOL_UUID = { 0x00000004, 0x0000, 0x1000, 0x80, 0x00, 0x00, 0x80, 0x5F, 0x9B, 0x34, 0xFB };
 	/// <summary> TCS-BIN protocol UUID. </summary>
 	const GUID TCSBIN_PROTOCOL_UUID = { 0x00000005, 0x0000, 0x1000, 0x80, 0x00, 0x00, 0x80, 0x5F, 0x9B, 0x34, 0xFB };
-	/// <summary> TCS–AT protocol UUID. </summary>
+	/// <summary> TCS-AT protocol UUID. </summary>
 	const GUID TCSAT_PROTOCOL_UUID = { 0x00000006, 0x0000, 0x1000, 0x80, 0x00, 0x00, 0x80, 0x5F, 0x9B, 0x34, 0xFB };
 	/// <summary> ATT protocol UUID. </summary>
 	const GUID ATT_PROTOCOL_UUID = { 0x00000007, 0x0000, 0x1000, 0x80, 0x00, 0x00, 0x80, 0x5F, 0x9B, 0x34, 0xFB };
@@ -83,9 +83,9 @@ namespace wclBluetooth
 	#define TCP_PROTOCOL_UUID16				0x0004
 	/// <summary> TCS-BIN protocol short UUID. </summary>
 	#define TCSBIN_PROTOCOL_UUID16			0x0005
-	/// <summary> TCS–AT protocol short UUID. </summary>
+	/// <summary> TCS-AT protocol short UUID. </summary>
 	#define TCSAT_PROTOCOL_UUID16			0x0006
-	/// <summary> ATT protocol UUID. </summary>
+	/// <summary> ATT protocol short UUID. </summary>
 	#define ATT_PROTOCOL_UUID16				0x0007
 	/// <summary> OBEX protocol short UUID. </summary>
 	#define OBEX_PROTOCOL_UUID16			0x0008
@@ -117,9 +117,9 @@ namespace wclBluetooth
 	#define CMPT_PROTOCOL_UUID16			0x001B
 	/// <summary> UDI C Plane protocol short UUID. </summary>
 	#define UDI_C_PLANE_PROTOCOL_UUID16		0x001D;
-	/// <summary> MCAP control channel protocol UUID. </summary>
+	/// <summary> MCAP control channel protocol short UUID. </summary>
 	#define MCAP_CONTROL_PROTOCOL_UUID16	0x001E
-	/// <summary> MCAP data channel protocol UUID. </summary>
+	/// <summary> MCAP data channel protocol short UUID. </summary>
 	#define MCAP_DATA_PROTOCOL_UUID16		0x001F
 	/// <summary> L2CAP short UUID. </summary>
 	#define L2CAP_PROTOCOL_UUID16			0x0100
@@ -1509,7 +1509,7 @@ namespace wclBluetooth
 	#define GATT_CHARACTERISTIC_PARTICULATE_MATTER_PM1_CONCENTRATION						0x2BD5
 	/// <summary> Particulate matter - PM2.5 concentration characteristic ID. </summary>
 	#define GATT_CHARACTERISTIC_PARTICULATE_MATTER_PM25_CONCENTRATION						0x2BD6
-	/// <summary> Particulate mMatter - PM10 concentration characteristic ID. </summary>
+	/// <summary> Particulate matter - PM10 concentration characteristic ID. </summary>
 	#define GATT_CHARACTERISTIC_PARTICULATE_MATTER_PM10_CONCENTRATION						0x2BD7
 	/// <summary> Sulfur dioxide concentration characteristic ID. </summary>
 	#define GATT_CHARACTERISTIC_SULFUR_DIOXIDE_CONCENTRATION								0x2BD8
@@ -1620,7 +1620,7 @@ namespace wclBluetooth
 
 	/// <summary> Unknown GAP appearance category. </summary>
 	#define LE_GAP_APPEARANCE_CATEGORY_UNKNOWN						0x0000
-	/// <summary> Phone GAT appearance category. </summary>
+	/// <summary> Phone GAP appearance category. </summary>
 	#define LE_GAP_APPEARANCE_CATEGORY_PHONE						0x0001
 	/// <summary> Computer GAP appearance category. </summary>
 	#define LE_GAP_APPEARANCE_CATEGORY_COMPUTER						0x0002
@@ -2253,7 +2253,7 @@ namespace wclBluetooth
 	#define LE_GAP_APPEARANCE_CD_PLAYER								0x09C6
 	/// <summary> DVD player GAP appearance. </summary>
 	#define LE_GAP_APPEARANCE_DVD_PLAYER							0x09C7
-	/// <summary> Bluray player GAP appearance. </summary>
+	/// <summary> Blu-ray player GAP appearance. </summary>
 	#define LE_GAP_APPEARANCE_BLURAY_PLAYER							0x09C8
 	/// <summary> Optical disc player GAP appearance. </summary>
 	#define LE_GAP_APPEARANCE_OPTICAL_DISC_PLAYER					0x09C9

@@ -24,7 +24,7 @@ namespace wclCommon
 	/// <summary> Defines the string type as UNICODE string. </summary>
 	typedef std::wstring tstring;
 
-	/// <summary> The macro disable the copy constructor of a class. </summary>
+	/// <summary> The macro disables the copy constructor of a class. </summary>
 	#define DISABLE_COPY(Class) \
 		private: Class(const Class&); Class& \
 		operator=(const Class&)
@@ -34,13 +34,13 @@ namespace wclCommon
 	#define wclNotifyEvent(_event_name_) \
 		__event void _event_name_(void* Sender)
 
-	/// <summary> Converts UTF8 string to WCL string. </summary>
+	/// <summary> Converts a UTF8 string to a WCL string. </summary>
 	/// <param name="lpszUTF8"> UTF8 encoded string. </param>
 	/// <param name="Len"> The UTF8 encoded string length. </param>
 	/// <returns> WCL (UNICODE) string. </returns>
 	tstring wclUTF8Decode(const PCHAR lpszUTF8, const DWORD Len);
-	/// <summary> Converts UTF8 string to WCL string. </summary>
-	/// <param name="lpszUTF8"> UTF8 encoding string. </param>
+	/// <summary> Converts a UTF8 string to a WCL string. </summary>
+	/// <param name="lpszUTF8"> The UTF8 encoded string. </param>
 	/// <returns> WCL (UNICODE) string. </returns>
 	tstring wclUTF8Decode(const PCHAR lpszUTF8);
 
@@ -78,12 +78,12 @@ namespace wclCommon
 		DISABLE_COPY(CwclStream);
 		
 	public:
-		/// <summary> Creates new stream object. </summary>
+		/// <summary> Creates a new stream object. </summary>
 		CwclStream();
 		/// <summary> Frees the stream object. </summary>
 		virtual ~CwclStream();
 
-		/// <summary> Reads from stream. </summary>
+		/// <summary> Reads from the stream. </summary>
 		/// <param name="Buffer"> The pointer to the memory buffer. </param>
 		/// <param name="Count"> Amount of bytes to read. </param>
 		/// <returns> Number of read bytes. </returns>
@@ -94,13 +94,13 @@ namespace wclCommon
 		/// <returns> Number of written bytes. </returns>
 		virtual unsigned long Write(const void* const Buffer,
 			const unsigned long Count) = 0;
-		/// <summary> Changes current position. </summary>
+		/// <summary> Changes the current position. </summary>
 		/// <param name="Offset"> The offset. </param>
 		/// <param name="Origin"> Seek origin. </param>
 		/// <returns> Current position. </returns>
 		/// <seealso cref="wclSeekOrigin" />
 		virtual unsigned long Seek(const long Offset, const wclSeekOrigin Origin) = 0;
-		/// <summary> Copies data from other stream. </summary>
+		/// <summary> Copies data from another stream. </summary>
 		/// <param name="Source"> The source stream. </param>
 		/// <param name="Count"> Amount of bytes to copy. </param>
 		/// <seealso cref="CwclStream" />
@@ -132,7 +132,7 @@ namespace wclCommon
 		HANDLE	FHandle;
 
 	public:	
-		/// <summary> Creates new stream. </summary>
+		/// <summary> Creates a new stream. </summary>
 		CwclHandleStream();
 		/// <summary> Frees the stream object. </summary>
 		virtual ~CwclHandleStream();
@@ -141,7 +141,7 @@ namespace wclCommon
 		/// <param name="NewSize"> The new stream size. </param>
 		virtual void SetSize(const unsigned long NewSize) override;
 		
-		/// <summary> Reads from stream. </summary>
+		/// <summary> Reads from the stream. </summary>
 		/// <param name="Buffer"> The pointer to the memory buffer. </param>
 		/// <param name="Count"> Amount of bytes to read. </param>
 		/// <returns> Number of read bytes. </returns>
@@ -152,7 +152,7 @@ namespace wclCommon
 		/// <returns> Number of written bytes. </returns>
 		virtual unsigned long Write(const void* const Buffer,
 			const unsigned long Count) override;
-		/// <summary> Changes current position. </summary>
+		/// <summary> Changes the current position. </summary>
 		/// <param name="Offset"> The offset. </param>
 		/// <param name="Origin"> Seek origin. </param>
 		/// <returns> Current position. </returns>
@@ -172,18 +172,18 @@ namespace wclCommon
 		DISABLE_COPY(CwclFileStream);
 		
 	public:
-		/// <summary> Creates new file stream object. </summary>
+		/// <summary> Creates a new file stream object. </summary>
 		/// <param name="FileName"> The file name. </param>
 		/// <param name="CreationDisposition"> An action to take on a file or device that exists
 		///   or does not exist. </param>
 		/// <param name="DesiredAccess"> The requested access to the file or device, which can be
-		///   summarized as read, write, both or neither zero). </param>
+		///   summarized as read, write, both or neither (zero). </param>
 		/// <param name="ShareMode"> The requested sharing mode of the file or device, which
 		///   can be read, write, both, delete, all of these, or none (refer to the following table).
 		///   Access requests to attributes or extended attributes are not affected by this
 		///   flag. </param>
-		/// <remarks> If the open or create file failed the <see cref="wclEFileOpenFailed" />
-		///   exception raises. </remarks>
+		/// <remarks> If the file open or create operation fails, the <see cref="wclEFileOpenFailed" />
+		///   exception is raised. </remarks>
 		/// <exception cref="wclEFileOpenFailed"></exception>
 		CwclFileStream(const tstring& FileName, const unsigned long CreationDisposition,
 			const unsigned long DesiredAccess, const unsigned long ShareMode);
@@ -208,24 +208,24 @@ namespace wclCommon
 		unsigned long	FPosition;
 
 	protected:
-		/// <summary> Sets new memory pointer and size. </summary>
+		/// <summary> Sets a new memory pointer and size. </summary>
 		/// <param name="Ptr"> The new pointer. </param>
 		/// <param name="Size"> The new size. </param>
 		void SetPointer(void* const Ptr, const unsigned long Size);
 
 	public:
-		/// <summary> Creates new memory stream. </summary>
+		/// <summary> Creates a new memory stream. </summary>
 		CwclCustomMemoryStream();
 		/// <summary> Frees the stream. </summary>
 		virtual ~CwclCustomMemoryStream();
 
-		/// <summary> Reads from stream. </summary>
+		/// <summary> Reads from the stream. </summary>
 		/// <param name="Buffer"> The pointer to the memory buffer. </param>
 		/// <param name="Count"> Amount of bytes to read. </param>
 		/// <returns> Number of read bytes. </returns>
 		virtual unsigned long Read(void* const Buffer,
 			const unsigned long Count) override;
-		/// <summary> Changes current position. </summary>
+		/// <summary> Changes the current position. </summary>
 		/// <param name="Offset"> The offset. </param>
 		/// <param name="Origin"> Seek origin. </param>
 		/// <returns> Current position. </returns>
@@ -264,7 +264,7 @@ namespace wclCommon
 		unsigned long GetCapacity() const;
 
 	public:
-		/// <summary> Creates new memory stream. </summary>
+		/// <summary> Creates a new memory stream. </summary>
 		CwclMemoryStream();
 		/// <summary> Frees the stream. </summary>
 		virtual ~CwclMemoryStream();
@@ -315,7 +315,7 @@ namespace wclCommon
 	public:
 		/* IUnknown */	
 		
-		/// <summary> Queries a COM object for a pointer to one of its interface; identifying
+		/// <summary> Queries a COM object for a pointer to one of its interfaces; identifying
 		///   the interface by a reference to its interface identifier (IID). If the COM object
 		///   implements the interface, then it returns a pointer to that interface after calling 
 		///   <c>AddRef</c> on it. </summary>
@@ -332,7 +332,7 @@ namespace wclCommon
 		///   then this method returns <c>E_POINTER</c>. </returns>
 		virtual HRESULT STDMETHODCALLTYPE QueryInterface(REFIID riid, void **ppvObject) override;
 		/// <summary> Increments the reference count for an interface pointer to a COM object.
-		///   You should call this method whenever you make a copy of an interface pointer </summary>
+		///   You should call this method whenever you make a copy of an interface pointer. </summary>
 		/// <returns> The method returns the new reference count. This value is intended to be used
 		///   only for test purposes. </returns>
 		virtual ULONG STDMETHODCALLTYPE AddRef() override;
@@ -350,7 +350,7 @@ namespace wclCommon
 		/// <param name="pcbRead"> A pointer to a <c>ULONG</c> variable that receives the actual
 		///   number of bytes read from the stream object. <c>Note:</c> The number of bytes read may
 		///   be zero. </param>
-		/// <returns> <c>S_OK</c> if operation completed with success. </returns>
+		/// <returns> <c>S_OK</c> if the operation completes successfully. </returns>
 		virtual HRESULT STDMETHODCALLTYPE Read(void *pv, ULONG cb, ULONG *pcbRead) override;
 		/// <summary> The method writes a specified number of bytes into the stream object
 		///   starting at the current seek pointer. </summary>
@@ -363,7 +363,7 @@ namespace wclCommon
 		///   the actual number of bytes written to the stream object. The caller can set this
 		///   pointer to <c>NULL</c>, in which case this method does not provide the actual number of
 		///   bytes written. </param>
-		/// <returns> <c>S_OK</c> if operation completed with success. </returns>
+		/// <returns> <c>S_OK</c> if the operation completes successfully. </returns>
 		virtual HRESULT STDMETHODCALLTYPE Write(const void *pv, ULONG cb, ULONG *pcbWritten) override;
 
 		/* IStream */
@@ -380,12 +380,12 @@ namespace wclCommon
 		/// <param name="plibNewPosition"> A pointer to the location where this method writes the value
 		///   of the new seek pointer from the beginning of the stream. You can set this pointer to
 		///   <c>NULL</c>. In this case, this method does not provide the new seek pointer. </param>
-		/// <returns> <c>S_OK</c> if operation completed with success. </returns>
+		/// <returns> <c>S_OK</c> if the operation completes successfully. </returns>
 		virtual HRESULT STDMETHODCALLTYPE Seek(LARGE_INTEGER dlibMove, DWORD dwOrigin,
 			ULARGE_INTEGER *plibNewPosition) override;
 		/// <summary> The method changes the size of the stream object. </summary>
 		/// <param name="libNewSize"> Specifies the new size, in bytes, of the stream. </param>
-		/// <returns> <c>S_OK</c> if operation completed with success. </returns>
+		/// <returns> <c>S_OK</c> if the operation completes successfully. </returns>
 		virtual HRESULT STDMETHODCALLTYPE SetSize(ULARGE_INTEGER libNewSize) override;
 		/// <summary> The method copies a specified number of bytes from the current seek
 		///   pointer in the stream to the current seek pointer in another stream. </summary>
@@ -398,7 +398,7 @@ namespace wclCommon
 		/// <param name="pcbWritten"> A pointer to the location where this method writes the actual
 		///   number of bytes written to the destination. You can set this pointer to <c>NULL</c>.
 		///   In this case, this method does not provide the actual number of bytes written. </param>
-		/// <returns> <c>S_OK</c> if operation completed with success. </returns>
+		/// <returns> <c>S_OK</c> if the operation completes successfully. </returns>
 		virtual HRESULT STDMETHODCALLTYPE CopyTo(IStream *pstm, ULARGE_INTEGER cb,
 			ULARGE_INTEGER *pcbRead, ULARGE_INTEGER *pcbWritten) override;
 		/// <summary> The method ensures that any changes made to a stream object open in transacted mode
@@ -407,12 +407,12 @@ namespace wclCommon
 		///   The COM compound file implementation of streams does not support opening streams in transacted
 		///   mode. </summary>
 		/// <param name="grfCommitFlags"> Controls how the changes for the stream object are committed. </param>
-		/// <returns> <c>S_OK</c> if operation completed with success. </returns>
+		/// <returns> <c>S_OK</c> if the operation completes successfully. </returns>
 		virtual HRESULT STDMETHODCALLTYPE Commit(DWORD grfCommitFlags) override;
 		/// <summary> The method discards all changes that have been made to a transacted stream since
 		///   the last <c>Commit</c> call. On streams open in direct mode and streams using the COM compound
 		///   file implementation of IStream::Revert, this method has no effect. </summary>
-		/// <returns> <c>S_OK</c> if operation completed with success. </returns>
+		/// <returns> <c>S_OK</c> if the operation completes successfully. </returns>
 		virtual HRESULT STDMETHODCALLTYPE Revert() override;
 		/// <summary> The method restricts access to a specified range of bytes in the stream. Supporting this
 		///   functionality is optional since some file systems do not provide it. </summary>
@@ -422,7 +422,7 @@ namespace wclCommon
 		///   restricted. </param>
 		/// <param name="dwLockType"> Specifies the restrictions being requested on accessing the
 		///   range. </param>
-		/// <returns> <c>S_OK</c> if operation completed with success. </returns>
+		/// <returns> <c>S_OK</c> if the operation completes successfully. </returns>
 		virtual HRESULT STDMETHODCALLTYPE LockRegion(ULARGE_INTEGER libOffset,
 			ULARGE_INTEGER cb, DWORD dwLockType) override;
 		/// <summary> The method removes the access restriction on a range of bytes previously
@@ -431,7 +431,7 @@ namespace wclCommon
 		/// <param name="cb"> Specifies, in bytes, the length of the range to be restricted. </param>
 		/// <param name="dwLockType"> Specifies the access restrictions previously placed on the
 		///   range. </param>
-		/// <returns> <c>S_OK</c> if operation completed with success. </returns>
+		/// <returns> <c>S_OK</c> if the operation completes successfully. </returns>
 		virtual HRESULT STDMETHODCALLTYPE UnlockRegion(ULARGE_INTEGER libOffset,
 			ULARGE_INTEGER cb, DWORD dwLockType) override;
 		/// <summary> The method retrieves the <c>STATSTG</c> structure for this
@@ -441,20 +441,20 @@ namespace wclCommon
 		/// <param name="grfStatFlag"> Specifies that this method does not return some of the members
 		///   in the <c>STATSTG</c> structure, thus saving a memory allocation operation. Values are
 		///   taken from the <c>STATFLAG</c> enumeration. </param>
-		/// <returns> <c>S_OK</c> if operation completed with success. </returns>
+		/// <returns> <c>S_OK</c> if the operation completes successfully. </returns>
 		virtual HRESULT STDMETHODCALLTYPE Stat(STATSTG *pstatstg, DWORD grfStatFlag) override;
 		/// <summary> The method creates a new stream object with its own seek pointer that
 		///   references the same bytes as the original stream. </summary>
 		/// <param name="ppstm"> When successful, pointer to the location of an <c>IStream</c> pointer
 		///   to the new stream object. If an error occurs, this parameter is <c>NULL</c>. </param>
-		/// <returns> <c>S_OK</c> if operation completed with success. </returns>
+		/// <returns> <c>S_OK</c> if the operation completes successfully. </returns>
 		virtual HRESULT STDMETHODCALLTYPE Clone(IStream **ppstm) override;
 
 	public:
-		/// <summary> Creates new Stream Adapter object. </summary>
+		/// <summary> Creates a new Stream Adapter object. </summary>
 		/// <param name="Stream"> The <see cref="CwclStream" /> object that needs to be "converted" to
 		///   the <c>IStream</c> interface. If this parameter is <c>NULL</c> the 
-		///   <see cref="wclEInvalidArgument" /> exception raises. </param>
+		///   <see cref="wclEInvalidArgument" /> exception is raised. </param>
 		/// <param name="Ownership"> Indicates how the Stream Adapter owns the <c>Stream</c> object. </param>
 		/// <seealso cref="CwclStream" />
 		/// <seealso cref="wclStreamOwnership" />

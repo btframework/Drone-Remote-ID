@@ -31,7 +31,7 @@ namespace wclCommunication
 	/// <summary> The common OBEX operation result event handler prototype. </summary>
 	/// <param name="Sender"> The object that initiated the event. </param>
 	/// <param name="Error"> The operation result code. If operation has been
-	///   completed with success the <c>Error</c> is
+	///   completed successfully, the <c>Error</c> is
 	///   <seealso cref="WCL_E_SUCCESS" />. </param>
 	/// <param name="Description"> Additional optional description of the
 	///   operation result. </param>
@@ -83,20 +83,20 @@ namespace wclCommunication
 		
 	protected:
 		/// <summary> Connects to an OBEX server. </summary>
-		/// <param name="Target">Specifies the UUID of the desired application.
+		/// <param name="Target"> Specifies the UUID of the desired application.
 		///   If the <c>Target</c> is not used it must be set to NULL GUID. </param>
-		/// <param name="Who">Can also be used when it is necessary to identify the
+		/// <param name="Who"> Can also be used when it is necessary to identify the
 		///   client initiating the exchange. If the <c>Who</c> is not used it must
 		///   be set to NULL GUID. </param>
-		/// <param name="Description">Provides an information about the device
+		/// <param name="Description"> Provides an information about the device
 		///   or service. If the <c>Description</c> is not used it must be set to
-		///   an empty string.</param>
+		///   an empty string. </param>
 		/// <param name="PacketSize"> The maximum OBEX packet size. The minimum
 		///   allowed value is 0x00FF. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
-		/// <remarks><para> <c>Target</c> and <c>Who</c> are used to hold a unique
+		/// <remarks> <para> <c>Target</c> and <c>Who</c> are used to hold a unique
 		///   identifier, which allows applications to tell whether they are
 		///   talking to a strict peer, or not. Typically, this is used to enable
 		///   additional capabilities supplied only by an exact peer. </para>
@@ -126,16 +126,16 @@ namespace wclCommunication
 		///   string the Name is ignored.  </param>
 		/// <param name="Mime"> The object's MIME type. If the parameter is an empty
 		///   string the Mime is ignored. </param>
-		/// <param name="Stream"> The object's data stream. This must be valid
+		/// <param name="Stream"> The object's data stream. This must be a valid
 		///   empty stream object. The stream must have write access
 		///   permission. </param>
 		/// <param name="AppParams"> The application parameters raw bytes. </param>
 		/// <param name="AppParamsLength"> The length of the application parameters. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> The method starts receiving an object from an OBEX
-		///   server. When sending is completed the <c>OnGetComplete</c> event fires
+		///   server. When receiving is completed the <c>OnGetComplete</c> event fires
 		///   with the operation result. </para>
 		///   <para> The Stream object passed to the method must be valid until
 		///   <c>OnGetComplete</c> event fires. An application can destroy the
@@ -163,11 +163,11 @@ namespace wclCommunication
 		///   MIME. </param>
 		/// <param name="AppParams"> The application parameters raw bytes. </param>
 		/// <param name="AppParamsLength"> The length of the application parameters. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> The method starts sending an object (or other operation
-		///   described above) to a OBEX server. When sending is completed the
+		///   described above) to an OBEX server. When sending is completed the
 		///   <c>OnPutComplete</c> event fires with the operation result. </para>
 		///   <para> If an application passes a valid Stream object to the method
 		///   the object must be valid until <c>OnPutComplete</c> event fires.
@@ -183,14 +183,14 @@ namespace wclCommunication
 			const unsigned short AppParamsLength);
 		/// <summary> Changes the current directory on the server's side. </summary>
 		/// <param name="Dir"> The directory name. If the <c>Dir</c> value is
-		///   <c>".."</c> it tells to the server to backup a level (go one level
+		///   <c>".."</c> it tells the server to back up a level (go one level
 		///   up). If the <c>Dir</c> is an empty string it tells to the server to
-		///   go to the default (root) directory). </param>
+		///   go to the default (root) directory. </param>
 		/// <param name="Create"> If this parameter is set to <c>True</c> it tells
 		///   server to create new directory with the given name. If this parameter
 		///   is set to <c>False</c> and the directory specified in the <c>Dir</c>
-		///   parameter does not exists the <c>WCL_E_OBEX_BAD_REQUEST</c> or
-		///   the <c>WCL_E_OBEX_FORBIDDEN</c> error returned as the operation
+		///   parameter does not exist, the <c>WCL_E_OBEX_BAD_REQUEST</c> or
+		///   the <c>WCL_E_OBEX_FORBIDDEN</c> error is returned as the operation
 		///   complete result. </param>
 		/// <remarks> The method sets the current directory on the receiving side in
 		///   order to enable transfers that need additional path information. For
@@ -201,22 +201,22 @@ namespace wclCommunication
 		
 		/// <summary> Fires the <c>OnConnect</c> event. </summary>
 		/// <param name="Error"> The operation result code. If operation has been
-		///   completed with success the <c>Error</c> is
+		///   completed successfully, the <c>Error</c> is
 		///   <seealso cref="WCL_E_SUCCESS" />. </param>
 		/// <param name="Description"> Additional optional description of the
 		///   operation result. </param>
 		virtual void DoConnect(const int Error, const tstring& Description);
 		/// <summary> Fires the <c>OnDisconnect</c> event. </summary>
 		/// <param name="Error"> The operation result code. If operation has been
-		///   completed with success the <c>Error</c> is
+		///   completed successfully, the <c>Error</c> is
 		///   <seealso cref="WCL_E_SUCCESS" />. </param>
 		/// <param name="Description"> Additional optional description of the
 		///   operation result. </param>
 		virtual void DoDisconnect(const int Error, const tstring& Description);
-		/// <summary> The method called when the OBEX GET operation has been
+		/// <summary> The method is called when the OBEX GET operation has been
 		///   completed. </summary>
 		/// <param name="Error"> The operation result code. If operation has been
-		///   completed with success the <c>Error</c> is
+		///   completed successfully, the <c>Error</c> is
 		///   <seealso cref="WCL_E_SUCCESS" />. </param>
 		/// <param name="Description"> Additional optional description of the
 		///   operation result. </param>
@@ -229,10 +229,10 @@ namespace wclCommunication
 		///   bytes. </param>
 		/// <param name="Position"> The current transferring byte index. </param>
 		virtual void DoProgress(const unsigned long Length, const unsigned long Position);
-		/// <summary> The method called when the OBEX PUT operation has been
+		/// <summary> The method is called when the OBEX PUT operation has been
 		///   completed. </summary>
 		/// <param name="Error"> The operation result code. If operation has been
-		///   completed with success the <c>Error</c> is
+		///   completed successfully, the <c>Error</c> is
 		///   <seealso cref="WCL_E_SUCCESS" />. </param>
 		/// <param name="Description"> Additional optional description of the
 		///   operation result. </param>
@@ -240,17 +240,17 @@ namespace wclCommunication
 		/// <seealso cref="CwclStream" />
 		virtual void DoPutComplete(const int Error, const tstring& Description,
 			CwclStream* const Stream);
-		/// <summary> The method called when the OBEX SET_PATH operation has
+		/// <summary> The method is called when the OBEX SET_PATH operation has
 		///   been completed. </summary>
 		/// <param name="Error"> The operation result code. If operation has been
-		///   completed with success the <c>Error</c> is
+		///   completed successfully, the <c>Error</c> is
 		///   <seealso cref="WCL_E_SUCCESS" />. </param>
 		/// <param name="Description"> Additional optional description of the
 		///   operation result. </param>
 		virtual void DoSetPathComplete(const int Error, const tstring& Description);
 		
 	public:
-		/// <summary> Creates new OBEX Client Data Processor. </summary>
+		/// <summary> Creates a new OBEX Client Data Processor. </summary>
 		/// <param name="Connection"> A <see cref="CwclClientDataConnection" />
 		///   object that is used to communicate with a remote device. </param>
 		/// <seealso cref="CwclClientDataConnection" />
@@ -258,32 +258,32 @@ namespace wclCommunication
 		/// <summary> Frees the Data Processor. </summary>
 		virtual ~CwclCustomObexClient();
 
-		/// <summary> The method called by the Connection when data has been
+		/// <summary> The method is called by the Connection when data has been
 		///   received from a remote device. </summary>
 		/// <param name="Data"> The pointer to the received data buffer.
 		///   The data buffer is valid only inside the event handler. If an
 		///   application needs to use the data outside the method it must
-		///   allocate own buffer and copy data. </param>
+		///   allocate its own buffer and copy data. </param>
 		/// <param name="Size"> The data buffer size. </param>
 		virtual void ProcessData(const void* const Data, const unsigned long Size) override;
 		
-		/// <summary> Aborts current operation executing. </summary>
+		/// <summary> Aborts the current operation. </summary>
 		/// <param name="Description"> An optional text value that describes
 		///   the abort reason or provides any other information for
-		///   a user on the server size. If this parameter is an empty string
+		///   a user on the server side. If this parameter is an empty string
 		///   the description will not be sent to a server. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
-		/// <remarks> Only <c>Pun</c> and <c>Get</c> operations can be
+		/// <remarks> Only <c>Put</c> and <c>Get</c> operations can be
 		///   aborted. </remarks>
 		int Abort(const tstring& Description);
 		/// <summary> Disconnects from an OBEX server. </summary>
 		/// <param name="Description"> An optional text value that describes
 		///   the disconnect reason or provides any other information for
-		///   a user on the server size. If this parameter is an empty string
+		///   a user on the server side. If this parameter is an empty string
 		///   the description will not be sent to a server. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Disconnect(const tstring& Description);
@@ -301,16 +301,16 @@ namespace wclCommunication
 		///   completed. </summary>
 		/// <param name="Sender"> The object that initiated the event. </param>
 		/// <param name="Error"> The operation result code. If operation has been
-		///   completed with success the <c>Error</c> is
+		///   completed successfully, the <c>Error</c> is
 		///   <seealso cref="WCL_E_SUCCESS" />. </param>
 		/// <param name="Description"> Additional optional description of the
 		///   operation result. </param>
 		wclObexOperationResultEvent(OnConnect);
-		/// <summary> The event fires when the Disconnect operation
+		/// <summary> The event fires when the Disconnect operation has been
 		///   completed. </summary>
 		/// <param name="Sender"> The object that initiated the event. </param>
 		/// <param name="Error"> The operation result code. If operation has been
-		///   completed with success the <c>Error</c> is
+		///   completed successfully, the <c>Error</c> is
 		///   <seealso cref="WCL_E_SUCCESS" />. </param>
 		/// <param name="Description"> Additional optional description of the
 		///   operation result. </param>
@@ -327,7 +327,7 @@ namespace wclCommunication
 	/// <summary> The Put and Get OBEX operations result event handler prototype. </summary>
 	/// <param name="Sender"> The object that initiated the event. </param>
 	/// <param name="Error"> The operation result code. If operation has been
-	///   completed with success the <c>Error</c> is
+	///   completed successfully, the <c>Error</c> is
 	///   <seealso cref="WCL_E_SUCCESS" />. </param>
 	/// <param name="Description"> Additional optional description of the
 	///   operation result. </param>
@@ -349,7 +349,7 @@ namespace wclCommunication
 	protected:
 		/// <summary> Fires the <c>OnGetComplete</c> event. </summary>
 		/// <param name="Error"> The operation result code. If operation has been
-		///   completed with success the <c>Error</c> is <seealso cref="WCL_E_SUCCESS" />. </param>
+		///   completed successfully, the <c>Error</c> is <seealso cref="WCL_E_SUCCESS" />. </param>
 		/// <param name="Description"> Additional optional description of the
 		///   operation result. </param>
 		/// <param name="Stream"> The stream object used in operation. </param>
@@ -358,7 +358,7 @@ namespace wclCommunication
 			CwclStream* const Stream) override;
 		/// <summary> Fires the <c>OnPutComplete</c> event. </summary>
 		/// <param name="Error"> The operation result code. If operation has been
-		///   completed with success the <c>Error</c> is <seealso cref="WCL_E_SUCCESS" />. </param>
+		///   completed successfully, the <c>Error</c> is <seealso cref="WCL_E_SUCCESS" />. </param>
 		/// <param name="Description"> Additional optional description of the
 		///   operation result. </param>
 		/// <param name="Stream"> The stream object used in operation. </param>
@@ -367,7 +367,7 @@ namespace wclCommunication
 			CwclStream* const Stream) override;
 		
 	public:
-		/// <summary> Creates new OBEX File Client Data Processor. </summary>
+		/// <summary> Creates a new OBEX File Client Data Processor. </summary>
 		/// <param name="Connection"> A <see cref="CwclClientDataConnection" />
 		///   object that is used to communicate with a remote device. </param>
 		/// <seealso cref="CwclClientDataConnection" />
@@ -381,7 +381,7 @@ namespace wclCommunication
 		/// <param name="Description"> The object's description. If the parameter is
 		///   an empty string the Description is ignored. </param>
 		/// <param name="Stream"> The object's data stream. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> The method starts sending an object to an OBEX server.
@@ -402,15 +402,15 @@ namespace wclCommunication
 		///   completed. </summary>
 		/// <param name="Sender"> The object that initiated the event. </param>
 		/// <param name="Error"> The operation result code. If operation has been
-		///   completed with success the <c>Error</c> is
+		///   completed successfully, the <c>Error</c> is
 		///   <seealso cref="WCL_E_SUCCESS" />. </param>
 		/// <param name="Description"> Additional optional description of the
 		///   operation result. </param>
 		/// <param name="Stream"> The stream object used in operation. </param>
-		/// <remarks> If the operation completed with success the Stream object
-		///   contains the object's data. If the operation completed with error
-		///   the Stream contains a partial data and is invalid. An application can
-		///   not use the object from the Stream if the operation completed with
+		/// <remarks> If the operation completes successfully, the Stream object
+		///   contains the object's data. If the operation completed with an error
+		///   the Stream contains partial data and is invalid. An application can
+		///   not use the object from the Stream if the operation completed with an
 		///   error. </remarks>
 		/// <seealso cref="CwclStream" />
 		wclObexObjectOperationResultEvent(OnGetComplete);
@@ -418,7 +418,7 @@ namespace wclCommunication
 		///   completed. </summary>
 		/// <param name="Sender"> The object that initiated the event. </param>
 		/// <param name="Error"> The operation result code. If operation has been
-		///   completed with success the <c>Error</c> is
+		///   completed successfully, the <c>Error</c> is
 		///   <seealso cref="WCL_E_SUCCESS" />. </param>
 		/// <param name="Description"> Additional optional description of the
 		///   operation result. </param>
@@ -437,7 +437,7 @@ namespace wclCommunication
 		DISABLE_COPY(CwclObexOppClient);
 		
 	public:
-		/// <summary> Creates new ObjectPush Profile client. </summary>
+		/// <summary> Creates a new ObjectPush Profile client. </summary>
 		/// <param name="Connection"> A <see cref="CwclClientDataConnection" />
 		///   object that is used to communicate with a remote device. </param>
 		/// <seealso cref="CwclClientDataConnection" />
@@ -448,16 +448,16 @@ namespace wclCommunication
 		/// <summary> Connects to an OBEX server. </summary>
 		/// <param name="PacketSize"> The maximum OBEX packet size. The minimum
 		///   allowed value is 0x00FF. The default value is 0xFFFF. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Connect(const unsigned short PacketSize = 0xFFFF);
 		
-		/// <summary> The function reads the default object with given type from an
+		/// <summary> The function reads the default object with the given type from an
 		///   OBEX Push server. </summary>
 		/// <param name="aType"> The object's type. </param>
 		/// <param name="Stream"> The object's data stream. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> This function can be used to pull (request) the default
@@ -486,7 +486,7 @@ namespace wclCommunication
 		/// <summary> Write permission. </summary>
 		/// <remarks> The <c>WRITE</c> permission applies to all object types. It
 		///   indicates that an attempt to modify the contents of the file by
-		///   <c>PUT</c>’ing to the file should succeed. For folder objects it
+		///   <c>PUT</c>'ing to the file should succeed. For folder objects it
 		///   indicates that attempts to create a folder or other object within that
 		///   folder should succeed. </remarks>
 		opWrite,
@@ -506,18 +506,18 @@ namespace wclCommunication
 	{
 		/// <summary> If this member is <c>True</c> the file system object is
 		///   directory. If this member is <c>False</c> the file system object
-		///   if file. </summary>
+		///   is a file. </summary>
 		bool IsDirectory;
 		/// <summary> The file system object name. </summary>
 		tstring Name;
 		/// <summary> The object's description. </summary>
 		tstring Description;
 		/// <summary> The file system object size in bytes. If the file system
-		///   object is directory this member is always 0. </summary>
+		///   object is a directory this member is always 0. </summary>
 		unsigned long Size;
 		/// <summary> The user level permissions. </summary>
 		/// <remarks> A permission indicator does not imply that the appropriate
-		///   command is guaranteed to work – just that it might. Other system
+		///   command is guaranteed to work - just that it might. Other system
 		///   specific limitations, such as limitations on available space for
 		///   storing objects, may cause an operation to fail, where the permission
 		///   flags may have indicated that it was likely to succeed. The
@@ -541,12 +541,12 @@ namespace wclCommunication
 	/// <summary> The <c>OnDirComplete</c> event handler prototype. </summary>
 	/// <param name="Sender"> The object that initiated the event. </param>
 	/// <param name="Error"> The operation result code. If operation has been
-	///   completed with success the <c>Error</c> is
+	///   completed successfully, the <c>Error</c> is
 	///   <seealso cref="WCL_E_SUCCESS" />. </param>
 	/// <param name="Description"> Additional optional description of the
 	///   operation result. </param>
 	/// <param name="Dirs"> The array of file system objects. This parameter can
-	///   be <c>nil</c> if no file system objects found in current directory or
+	///   be <c>nil</c> if no file system objects are found in the current directory or
 	///   if <c>Error</c> parameter is not <see cref="WCL_E_SUCCESS" />. </param>
 	/// <seealso cref="wclObexFileObjects" />
 	#define wclObexFtpDirCompleteEvent(_event_name_) \
@@ -568,10 +568,10 @@ namespace wclCommunication
 		void ParseDirs(CwclStream* const Stream, const tstring& ResDesc);
 		
 	protected:
-		/// <summary> The method called when the OBEX GET operation has been
+		/// <summary> The method is called when the OBEX GET operation has been
 		///   completed. </summary>
 		/// <param name="Error"> The operation result code. If operation has been
-		///   completed with success the <c>Error</c> is
+		///   completed successfully, the <c>Error</c> is
 		///   <seealso cref="WCL_E_SUCCESS" />. </param>
 		/// <param name="Description"> Additional optional description of the
 		///   operation result. </param>
@@ -579,10 +579,10 @@ namespace wclCommunication
 		/// <seealso cref="CwclStream" />
 		virtual void DoGetComplete(const int Error, const tstring& Description,
 			CwclStream* const Stream) override;
-		/// <summary> The method called when the OBEX PUT operation has been
+		/// <summary> The method is called when the OBEX PUT operation has been
 		///   completed. </summary>
 		/// <param name="Error"> The operation result code. If operation has been
-		///   completed with success the <c>Error</c> is
+		///   completed successfully, the <c>Error</c> is
 		///   <seealso cref="WCL_E_SUCCESS" />. </param>
 		/// <param name="Description"> Additional optional description of the
 		///   operation result. </param>
@@ -590,10 +590,10 @@ namespace wclCommunication
 		/// <seealso cref="CwclStream" />
 		virtual void DoPutComplete(const int Error, const tstring& Description,
 			CwclStream* const Stream) override;
-		/// <summary> The method called when the OBEX SET_PATH operation has
+		/// <summary> The method is called when the OBEX SET_PATH operation has
 		///   been completed. </summary>
 		/// <param name="Error"> The operation result code. If operation has been
-		///   completed with success the <c>Error</c> is
+		///   completed successfully, the <c>Error</c> is
 		///   <seealso cref="WCL_E_SUCCESS" />. </param>
 		/// <param name="Description"> Additional optional description of the
 		///   operation result. </param>
@@ -601,7 +601,7 @@ namespace wclCommunication
 			const tstring& Description) override;
 		
 	public:
-		/// <summary> Creates new OBEX File Transfer Profile Client Data
+		/// <summary> Creates a new OBEX File Transfer Profile Client Data
 		///   Processor. </summary>
 		/// <param name="Connection"> A <see cref="CwclClientDataConnection" />
 		///   object that is used to communicate with a remote device. </param>
@@ -613,49 +613,49 @@ namespace wclCommunication
 		/// <summary> Connects to an OBEX server. </summary>
 		/// <param name="PacketSize"> The maximum OBEX packet size. The minimum
 		///   allowed value is 0x00FF. The default value is 0xFFFF. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Connect(const unsigned short PacketSize = 0xFFFF);
 		
-		/// <summary> Changes current directory to the child directory. </summary>
+		/// <summary> Changes the current directory to the child directory. </summary>
 		/// <param name="Name"> The child directory name. Use ".." to go one level
 		///   up. Use empty name to go to the root directory. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
-		/// <remarks> When operation completed the <c>OnChangeDirComplete</c>
+		/// <remarks> When the operation is completed the <c>OnChangeDirComplete</c>
 		///   event fires. </remarks>
 		int ChangeDir(const tstring& Name);
 		/// <summary> Deletes the object with given name. </summary>
 		/// <param name="Name"> The object's name. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> The object can be any object: file, directory, virtual
 		///   object. </para>
-		///   <para> When the operation completed the <c>OnDeleteComplete</c> event
+		///   <para> When the operation is completed the <c>OnDeleteComplete</c> event
 		///   fires. </para> </remarks>
 		int Delete(const tstring& Name);
 		/// <summary> Requests the files listing for the current
 		///   directory. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
-		/// <remarks> When operation completed the <c>OnDirComplete</c> event
+		/// <remarks> When the operation is completed the <c>OnDirComplete</c> event
 		///   fires. </remarks>
 		int Dir();
 		/// <summary> Requests an object from a server. </summary>
 		/// <param name="Name"> The object's name. If the parameter is an empty
 		///   string the Name is ignored.  </param>
-		/// <param name="Stream"> The object's data stream. This must be valid
+		/// <param name="Stream"> The object's data stream. This must be a valid
 		///   empty stream object. The stream must have write access
 		///   permission. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> The method starts receiving an object from an OBEX
-		///   server. When sending is completed the <c>OnGetComplete</c> event fires
+		///   server. When receiving is completed the <c>OnGetComplete</c> event fires
 		///   with the operation result. </para>
 		///   <para> The Stream object passed to the method must be valid until
 		///   <c>OnGetComplete</c> event fires. An application can destroy the
@@ -666,14 +666,14 @@ namespace wclCommunication
 		///   progress. </para> </remarks>
 		/// <seealso cref="CwclStream" />
 		int Get(const tstring& Name, CwclStream* const Stream);
-		/// <summary> Creates new directory. </summary>
+		/// <summary> Creates a new directory. </summary>
 		/// <param name="Name"> The directory name. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
-		/// <remarks> <para> When operation completed the <c>OnMakeDirComplete</c>
+		/// <remarks> <para> When the operation is completed the <c>OnMakeDirComplete</c>
 		///   event fires. </para>
-		///   <para> If the operation completed with success the current directory
+		///   <para> If the operation completes successfully, the current directory
 		///   is changed to the just created directory. </para> </remarks>
 		int MkDir(const tstring& Name);
 		/// <summary> Sends one object from the client to the server. </summary>
@@ -681,7 +681,7 @@ namespace wclCommunication
 		/// <param name="Description"> The object's description. If the parameter is
 		///   an empty string the Description is ignored. </param>
 		/// <param name="Stream"> The object's data stream. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> The method starts sending an object to an OBEX server.
@@ -703,7 +703,7 @@ namespace wclCommunication
 		///   completed. </summary>
 		/// <param name="Sender"> The object that initiated the event. </param>
 		/// <param name="Error"> The operation result code. If operation has been
-		///   completed with success the <c>Error</c> is
+		///   completed successfully, the <c>Error</c> is
 		///   <seealso cref="WCL_E_SUCCESS" />. </param>
 		/// <param name="Description"> Additional optional description of the
 		///   operation result. </param>
@@ -712,7 +712,7 @@ namespace wclCommunication
 		///   completed. </summary>
 		/// <param name="Sender"> The object that initiated the event. </param>
 		/// <param name="Error"> The operation result code. If operation has been
-		///   completed with success the <c>Error</c> is
+		///   completed successfully, the <c>Error</c> is
 		///   <seealso cref="WCL_E_SUCCESS" />. </param>
 		/// <param name="Description"> Additional optional description of the
 		///   operation result. </param>
@@ -721,12 +721,12 @@ namespace wclCommunication
 		///   completed. </summary>
 		/// <param name="Sender"> The object that initiated the event. </param>
 		/// <param name="Error"> The operation result code. If operation has been
-		///   completed with success the <c>Error</c> is
+		///   completed successfully, the <c>Error</c> is
 		///   <seealso cref="WCL_E_SUCCESS" />. </param>
 		/// <param name="Description"> Additional optional description of the
 		///   operation result. </param>
 		/// <param name="Dirs"> The array of file system objects. This parameter can
-		///   be <c>nil</c> if no file system objects found in current directory or
+		///   be <c>nil</c> if no file system objects are found in the current directory or
 		///   if <c>Error</c> parameter is not <see cref="WCL_E_SUCCESS" />. </param>
 		/// <seealso cref="wclObexFileObjects" />
 		wclObexFtpDirCompleteEvent(OnDirComplete);
@@ -734,7 +734,7 @@ namespace wclCommunication
 		///   completed. </summary>
 		/// <param name="Sender"> The object that initiated the event. </param>
 		/// <param name="Error"> The operation result code. If operation has been
-		///   completed with success the <c>Error</c> is
+		///   completed successfully, the <c>Error</c> is
 		///   <seealso cref="WCL_E_SUCCESS" />. </param>
 		/// <param name="Description"> Additional optional description of the
 		///   operation result. </param>
@@ -745,7 +745,7 @@ namespace wclCommunication
 	///   to the client. </summary>
 	typedef enum
 	{
-		/// <summary> The success result. Operation completed or started with
+		/// <summary> The success result. Operation completed or started
 		///   success. </summary>
 		orSuccess,
 		/// <summary> The request was valid, but the server is refusing action. The
@@ -779,7 +779,7 @@ namespace wclCommunication
 	///   handler prototype. </summary>
 	/// <param name="Sender"> The object that initiated the event. </param>
 	/// <param name="Error"> The operation completion reason code. If operation
-	///   completed with success the <c>Error</c> is WCL_E_SUCCESS. </param>
+	///   completed successfully, the <c>Error</c> is WCL_E_SUCCESS. </param>
 	/// <param name="Stream"> The requested OBEX object's data stream. This is the
 	///   same stream object that was passed to the <c>OnGetRequest</c> event
 	///   handler. An application can dispose the stream in this event
@@ -796,8 +796,8 @@ namespace wclCommunication
 	/// <param name="Length"> The current object's length (size) in
 	///   bytes. </param>
 	/// <param name="Continue"> An application must set this flag to <c>True</c>
-	///   if still want continue process the object. If application wants to
-	///   terminate the operation set this flags to <c>False</c>. </param>
+	///   if it still wants to continue processing the object. If the application wants to
+	///   terminate the operation set this flag to <c>False</c>. </param>
 	#define wclObexServerClientOperationProgressEvent(_event_name_) \
 		__event void _event_name_(void* Sender, const unsigned long Position, \
 		const unsigned long Length, bool& Continue)
@@ -820,18 +820,18 @@ namespace wclCommunication
 	///   handler prototype. </summary>
 	/// <param name="Sender"> The object that initiated the event. </param>
 	/// <param name="Error"> The operation completion reason code. If operation
-	///   completed with success the <c>Reason</c> is WCL_E_SUCCESS. An
-	///   application may accept or reject all the object by setting the
+	///   completes successfully, the <c>Error</c> is WCL_E_SUCCESS. An
+	///   application may accept or reject the whole object by setting the
 	///   <c>Accept</c> parameter. </param>
 	/// <param name="Stream"> The received object's data stream. </param>
 	/// <param name="Accept"> Set this parameter to <c>True</c> to accept the
 	///   object. Set this parameter to <c>False</c> to reject the object. In case
-	///   if object rejected the OBEX Forbidden error will be send. </param>
+	///   the object is rejected, the OBEX Forbidden error will be sent. </param>
 	/// <remarks> The <c>Stream</c> parameter contains the received object's data.
 	///   This parameter is valid only inside the event handler and must be saved
 	///   or copied by an application if an application needs to use it later.
-	///   The <c>Stream</c> parameter can be <c>NULL</c> or empty if received
-	///   object does not have body (data). </remarks>
+	///   The <c>Stream</c> parameter can be <c>NULL</c> or empty if the received
+	///   object does not have a body (data). </remarks>
 	/// <seealso cref="CwclStream" />
 	#define wclObexServerClientPutCompletedEvent(_event_name_) \
 		__event void _event_name_(void* Sender, const int Error, CwclStream* const Stream, \
@@ -918,7 +918,7 @@ namespace wclCommunication
 		void CallDoPutCompleted(const int Error, bool& Accept);
 		
 	protected:
-		/// <summary> The method called when a remote client opens OBEX session
+		/// <summary> The method is called when a remote client opens an OBEX session
 		///   (connects). </summary>
 		/// <param name="Target"> The requested target service/server ID. </param>
 		/// <param name="Who"> The client's ID. </param>
@@ -943,25 +943,25 @@ namespace wclCommunication
 		virtual void DoDisconnected(const int Reason, const tstring& Description);
 		/// <summary> Fires the <c>OnGetCompleted</c> event. </summary>
 		/// <param name="Error"> The operation completion reason code. If operation
-		///   completed with success the <c>Error</c> is WCL_E_SUCCESS. </param>
+		///   completed successfully, the <c>Error</c> is WCL_E_SUCCESS. </param>
 		/// <param name="Stream"> The requested OBEX object's data stream. This is
 		///   the same stream object that was passed to the <c>OnGetRequest</c>
 		///   event handler. An application can dispose the stream in this event
 		///   handler.</param>
 		virtual void DoGetCompleted(const int Error, CwclStream* const Stream);
-		/// <summary> The method called when the GET request received from a
+		/// <summary> The method is called when the GET request is received from an
 		///   OBEX OPP Client. </summary>
 		/// <param name="Name"> The requested OBEX object's name. </param>
 		/// <param name="Mime"> The requested OBEX object's MIME type. </param>
 		/// <param name="Result"> An application must set this parameter to the
-		///   operation result code. If an application can send the requested object
+		///   operation result code. If an application can send the requested object,
 		///   the <c>Result</c> must be set to <c>orSuccess</c>. </param>
 		/// <param name="Stream"> The requested OBEX object's data stream. An
-		///   application must provide the object's stream only in case if the
-		///   <c>Result</c> set to <c>orSuccess</c>. In any other case the
+		///   application must provide the object's stream only in case the
+		///   <c>Result</c> is set to <c>orSuccess</c>. In any other case the
 		///   <c>Stream</c> must be set to <c>NULL</c>. The stream object passed to
-		///   the event must be valid during all Get operation and can be released
-		///   when the <c>OnGetCompleted</c> event received. </param>
+		///   the event must be valid during the whole Get operation and can be released
+		///   when the <c>OnGetCompleted</c> event is received. </param>
 		/// <seealso cref="wclObexServerOperationResult" />
 		/// <seealso cref="CwclStream" />
 		virtual void DoGetRequest(const tstring& Name, const tstring& Mime,
@@ -986,8 +986,8 @@ namespace wclCommunication
 			const tstring& Mime, const unsigned long Length, bool& Accept);
 		/// <summary> Fires the <c>OnPutCompleted</c> event. </summary>
 		/// <param name="Error"> The operation completion reason code. If operation
-		///   completed with success the <c>Reason</c> is WCL_E_SUCCESS. An
-		///   application may accept or reject all the object by setting the
+		///   completes successfully, the <c>Error</c> is WCL_E_SUCCESS. An
+		///   application may accept or reject the whole object by setting the
 		///   <c>Accept</c> parameter. </param>
 		/// <param name="Stream"> The received object's data stream. </param>
 		/// <param name="Accept"> Set this parameter to <c>True</c> to accept the
@@ -998,7 +998,7 @@ namespace wclCommunication
 		///   data. This parameter is valid only inside the event handler and must
 		///   be saved or copied by an application if an application needs to use it
 		///   later. The <c>Stream</c> parameter can be <c>NULL</c> or empty if
-		///   received object does not have body (data). </remarks>
+		///   the received object does not have a body (data). </remarks>
 		/// <seealso cref="CwclStream" />
 		virtual void DoPutCompleted(const int Error, CwclStream* const Stream,
 			bool& Accept);
@@ -1020,7 +1020,7 @@ namespace wclCommunication
 		__declspec(property(get = GetWho)) GUID Who;
 
 	public:
-		/// <summary> Creates new OBEX Server Client Data Processor. </summary>
+		/// <summary> Creates a new OBEX Server Client Data Processor. </summary>
 		/// <param name="Connection"> A
 		///   <see cref="CwclServerClientDataConnection" /> object that is used to
 		///   communicate with a remote device. </param>
@@ -1029,12 +1029,12 @@ namespace wclCommunication
 		/// <summary> Frees the Data Processor. </summary>
 		virtual ~CwclCustomObexServer();
 
-		/// <summary> The method called by the Connection when data has been
+		/// <summary> The method is called by the Connection when data has been
 		///   received from a remote device. </summary>
 		/// <param name="Data"> The pointer to the received data buffer.
 		///   The data buffer is valid only inside the event handler. If an
 		///   application needs to use the data outside the method it must
-		///   allocate own buffer and copy data. </param>
+		///   allocate its own buffer and copy data. </param>
 		/// <param name="Size"> The data buffer size. </param>
 		virtual void ProcessData(const void* const Data, const unsigned long Size) override;
 		
@@ -1042,22 +1042,22 @@ namespace wclCommunication
 		/// <param name="Description"> The service's description. </param>
 		/// <param name="PacketSize"> The maximum OBEX packet size. The minimum
 		///   allowed value is 0x00FF. The default value is 0xFFFF. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> An application calls this method from <c>DoConnect</c>
 		///   method or from <c>OnConnect</c> event handler to accept the connection
 		///   request. </para>
-		///   <para> If the method completed with success the <c>ConnectionId</c>
-		///   property has valid connection ID that can be used to unique identify
+		///   <para> If the method completes successfully, the <c>ConnectionId</c>
+		///   property has valid connection ID that can be used to uniquely identify
 		///   the connected client. </para>
-		///   <para> If method failed the connection request has been rejected by
+		///   <para> If the method fails, the connection request is rejected by
 		///   the implementation. </para> </remarks>
 		int Accept(const tstring& Description, const unsigned short PacketSize = 0xFFFF);
 		/// <summary> Rejects the connection request. </summary>
 		/// <param name="Description"> The string description of the rejection
 		///   reason. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <remarks> <para> An application calls this method from <c>DoConnect</c>
@@ -1078,9 +1078,9 @@ namespace wclCommunication
 		/// <returns> The unique connection ID of the current OBEX session. Zero if
 		///   client is not connected yet. </returns>
 		/// <remarks> <para> The Connection ID is assigned internally when a remote
-		///   client opens OBEX session. An application may use this value to unique
+		///   client opens an OBEX session. An application may use this value to unique
 		///   identify the connected client and/or session. </para>
-		///   <para> The Connect ID value is unique per application. If the
+		///   <para> The Connection ID value is unique per application. If the
 		///   Connection ID is zero the OBEX session has not been established
 		///   yet. </para> </remarks>
 		unsigned long GetConnectionId() const;
@@ -1088,9 +1088,9 @@ namespace wclCommunication
 		/// <value> The unique connection ID of the current OBEX session. Zero if
 		///   client is not connected yet. </value>
 		/// <remarks> <para> The Connection ID is assigned internally when a remote
-		///   client opens OBEX session. An application may use this value to unique
+		///   client opens an OBEX session. An application may use this value to unique
 		///   identify the connected client and/or session. </para>
-		///   <para> The Connect ID value is unique per application. If the
+		///   <para> The Connection ID value is unique per application. If the
 		///   Connection ID is zero the OBEX session has not been established
 		///   yet. </para> </remarks>
 		__declspec(property(get = GetConnectionId)) unsigned long ConnectionId;
@@ -1105,12 +1105,12 @@ namespace wclCommunication
 		/// <summary> The current connected client's ID. </summary>
 		/// <returns> The UUID of the current connected client. </returns>
 		/// <remarks> If the connected client did not provide its ID the value
-		///  of this property is <c>GUID_NULL</c>. </remarks>
+		///   of this property is <c>GUID_NULL</c>. </remarks>
 		GUID GetTarget() const;
 		/// <summary> The current connected client's ID. </summary>
 		/// <value> The UUID of the current connected client. </value>
 		/// <remarks> If the connected client did not provide its ID the value
-		///  of this property is <c>GUID_NULL</c>. </remarks>
+		///   of this property is <c>GUID_NULL</c>. </remarks>
 		__declspec(property(get = GetTarget)) GUID Target;
 		
 		/// <summary> The event fires when a remote client closes the OBEX session
@@ -1119,10 +1119,10 @@ namespace wclCommunication
 		/// <param name="Reason"> The disconnection reason code. </param>
 		/// <param name="Description"> The disconnect reason description. </param>
 		wclObexServerClientDisconnectedEvent(OnDisconnected);
-		/// <summary> The event fires when the get request completed. </summary>
+		/// <summary> The event fires when the get request is completed. </summary>
 		/// <param name="Sender"> The object that initiated the event. </param>
 		/// <param name="Error"> The operation completion reason code. If operation
-		///   completed with success the <c>Error</c> is WCL_E_SUCCESS. </param>
+		///   completed successfully, the <c>Error</c> is WCL_E_SUCCESS. </param>
 		/// <param name="Stream"> The requested OBEX object's data stream. This is the
 		///   same stream object that was passed to the <c>OnGetRequest</c> event
 		///   handler. An application can dispose the stream in this event
@@ -1135,7 +1135,7 @@ namespace wclCommunication
 		///   bytes. </param>
 		/// <param name="Position"> The current transferring byte index. </param> 
 		wclObexOperationProgressEvent(OnProgress);
-		/// <summary> The event fires when client started object sending (OBEX PUT)
+		/// <summary> The event fires when the client starts the object sending (OBEX PUT)
 		///   operation. An application must accept or reject the object. </summary>
 		/// <param name="Sender"> The object that initiated the event. </param>
 		/// <param name="Name"> The object's name. Can be empty. </param>
@@ -1147,21 +1147,21 @@ namespace wclCommunication
 		/// <param name="Accept"> Must be set to <c>True</c> to accept object.
 		///   If set to <c>False</c> the object will be rejected. </param>
 		wclObexServerClientPutBeginEvent(OnPutBegin);
-		/// <summary> The event fires when all object has been received. </summary>
+		/// <summary> The event fires when the whole object has been received. </summary>
 		/// <param name="Sender"> The object that initiated the event. </param>
 		/// <param name="Error"> The operation completion reason code. If operation
-		///   completed with success the <c>Reason</c> is WCL_E_SUCCESS. An
-		///   application may accept or reject all the object by setting the
+		///   completes successfully, the <c>Error</c> is WCL_E_SUCCESS. An
+		///   application may accept or reject the whole object by setting the
 		///   <c>Accept</c> parameter. </param>
 		/// <param name="Stream"> The received object's data stream. </param>
 		/// <param name="Accept"> Set this parameter to <c>True</c> to accept the
 		///   object. Set this parameter to <c>False</c> to reject the object. In case
-		///   if object rejected the OBEX Forbidden error will be send. </param>
+		///   the object is rejected, the OBEX Forbidden error will be sent. </param>
 		/// <remarks> The <c>Stream</c> parameter contains the received object's data.
 		///   This parameter is valid only inside the event handler and must be saved
 		///   or copied by an application if an application needs to use it later.
-		///   The <c>Stream</c> parameter can be <c>NULL</c> or empty if received
-		///   object does not have body (data). </remarks>
+		///   The <c>Stream</c> parameter can be <c>NULL</c> or empty if the received
+		///   object does not have a body (data). </remarks>
 		wclObexServerClientPutCompletedEvent(OnPutCompleted);
 		/// <summary> The event fires during receiving the object. </summary>
 		/// <param name="Sender"> The object that initiated the event. </param>
@@ -1170,13 +1170,13 @@ namespace wclCommunication
 		/// <param name="Length"> The current object's length (size) in
 		///   bytes. </param>
 		/// <param name="Continue"> An application must set this flag to <c>True</c>
-		///   if still want continue process the object. If application wants to
-		///   terminate the operation set this flags to <c>False</c>. </param>
+		///   if it still wants to continue processing the object. If the application wants to
+		///   terminate the operation set this flag to <c>False</c>. </param>
 		/// <remarks> The event may fire one or more times per object. </remarks>
 		wclObexServerClientOperationProgressEvent(OnPutProgress);
 	};
 
-	/// <summary> The <c>OnConnect</c> even handler prototype for the
+	/// <summary> The <c>OnConnect</c> event handler prototype for the
 	///   OBEX Object Push Profile Server data processor. </summary>
 	/// <param name="Sender"> The object that initiated the event. </param>
 	/// <param name="Description"> The client's description. </param>
@@ -1187,14 +1187,14 @@ namespace wclCommunication
 	/// <param name="Sender"> The object that initiated the event. </param>
 	/// <param name="aType"> The requested OBEX object type. </param>
 	/// <param name="Result"> An application must set this parameter to the
-	///   operation result code. If an application can send the requested object
+	///   operation result code. If an application can send the requested object,
 	///   the <c>Result</c> must be set to <c>orSuccess</c>. </param>
 	/// <param name="Stream"> The requested OBEX object's data stream. An
-	///   application must provide the object's stream only in case if the
-	///   <c>Result</c> set to <c>orSuccess</c>. In any other case the
+	///   application must provide the object's stream only in case the
+	///   <c>Result</c> is set to <c>orSuccess</c>. In any other case the
 	///   <c>Stream</c> must be set to <c>NULL</c>. The stream object passed to
-	///   the event must be valid during all Get operation and can be released
-	///   when the <c>OnGetCompleted</c> event received. </param>
+	///   the event must be valid during the whole Get operation and can be released
+	///   when the <c>OnGetCompleted</c> event is received. </param>
 	/// <seealso cref="wclObexServerOperationResult" />
 	/// <seealso cref="CwclStream" />
 	#define wclObexOppServerGetRequestEvent(_event_name_) \
@@ -1209,7 +1209,7 @@ namespace wclCommunication
 		DISABLE_COPY(CwclObexOppServer);
 
 	protected:
-		/// <summary> The method called when a remote client opens OBEX session
+		/// <summary> The method is called when a remote client opens an OBEX session
 		///   (connects). </summary>
 		/// <param name="Target"> The requested target service/server ID. </param>
 		/// <param name="Who"> The client's ID. </param>
@@ -1221,20 +1221,20 @@ namespace wclCommunication
 		/// <param name="Name"> The requested OBEX object's name. </param>
 		/// <param name="Mime"> The requested OBEX object's MIME type. </param>
 		/// <param name="Result"> An application must set this parameter to the
-		///   operation result code. If an application can send the requested object
+		///   operation result code. If an application can send the requested object,
 		///   the <c>Result</c> must be set to <c>orSuccess</c>. </param>
 		/// <param name="Stream"> The requested OBEX object's data stream. An
-		///   application must provide the object's stream only in case if the
-		///   <c>Result</c> set to <c>orSuccess</c>. In any other case the
+		///   application must provide the object's stream only in case the
+		///   <c>Result</c> is set to <c>orSuccess</c>. In any other case the
 		///   <c>Stream</c> must be set to <c>NULL</c>. The stream object passed to
-		///   the event must be valid during all Get operation and can be released
-		///   when the <c>OnGetCompleted</c> event received. </param>
+		///   the event must be valid during the whole Get operation and can be released
+		///   when the <c>OnGetCompleted</c> event is received. </param>
 		/// <seealso cref="wclObexServerOperationResult" />
 		virtual void DoGetRequest(const tstring& Name, const tstring& Mime,
 			wclObexServerOperationResult& Result, CwclStream*& Stream) override;
 		
 	public:
-		/// <summary> Creates new OBEX Server Client Data Processor. </summary>
+		/// <summary> Creates a new OBEX Server Client Data Processor. </summary>
 		/// <param name="Connection"> A
 		///   <see cref="CwclServerClientDataConnection" /> object that is used to
 		///   communicate with a remote device. </param>
@@ -1246,8 +1246,8 @@ namespace wclCommunication
 		///   server. </summary>
 		/// <param name="Sender"> The object that initiated the event. </param>
 		/// <param name="Description"> The client's description. </param>
-		/// <remarks> The server should accept connection by calling <c>Accept</c>
-		///   method or reject connection by calling <c>Reject</c>
+		/// <remarks> The server should accept the connection by calling <c>Accept</c>
+		///   method or reject the connection by calling <c>Reject</c>
 		///   method. </remarks>
 		wclObexOppServerConnectEvent(OnConnect);
 		/// <summary> The event fires when a remote connected client requests the
@@ -1255,14 +1255,14 @@ namespace wclCommunication
 		/// <param name="Sender"> The object that initiated the event. </param>
 		/// <param name="aType"> The requested OBEX object's MIME type. </param>
 		/// <param name="Result"> An application must set this parameter to the
-		///   operation result code. If an application can send the requested object
+		///   operation result code. If an application can send the requested object,
 		///   the <c>Result</c> must be set to <c>orSuccess</c>. </param>
 		/// <param name="Stream"> The requested OBEX object's data stream. An
-		///   application must provide the object's stream only in case if the
-		///   <c>Result</c> set to <c>orSuccess</c>. In any other case the
+		///   application must provide the object's stream only in case the
+		///   <c>Result</c> is set to <c>orSuccess</c>. In any other case the
 		///   <c>Stream</c> must be set to <c>NULL</c>. The stream object passed to
-		///   the event must be valid during all Get operation and can be released
-		///   when the <c>OnGetCompleted</c> event received. </param>
+		///   the event must be valid during the whole Get operation and can be released
+		///   when the <c>OnGetCompleted</c> event is received. </param>
 		/// <seealso cref="wclObexServerOperationResult" />
 		/// <seealso cref="CwclStream" />
 		wclObexOppServerGetRequestEvent(OnGetRequest);

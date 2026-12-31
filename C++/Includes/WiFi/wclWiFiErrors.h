@@ -29,7 +29,7 @@ namespace wclWiFi
 	const int WCL_E_WLAN_UNABLE_LOAD = WCL_E_WLAN_BASE + 0x0000;
 	/// <summary> The WiFi subsystem was not loaded. </summary>
 	const int WCL_E_WLAN_NOT_LOADED = WCL_E_WLAN_BASE + 0x0001;
-	/// <summary> The WiFi subsystem can not create synchronization mutex
+	/// <summary> The WiFi subsystem cannot create synchronization mutex
 	///   object. </summary>
 	const int WCL_E_WLAN_UNABLE_CREATE_MUTEX = WCL_E_WLAN_BASE + 0x0002;
 
@@ -37,11 +37,11 @@ namespace wclWiFi
 
 	/// <summary> The base error code for the WiFi framework. </summary>
 	const int WCL_E_WIFI_BASE = WCL_E_WLAN_BASE + 0x1000;
-	/// <summary> A WiFi is already opened. </summary>
+	/// <summary> The WiFi is already opened. </summary>
 	const int WCL_E_WIFI_OPENED = WCL_E_WIFI_BASE + 0x0000;
-	/// <summary> A WiFi is already closed. </summary>
+	/// <summary> The WiFi is already closed. </summary>
 	const int WCL_E_WIFI_CLOSED = WCL_E_WIFI_BASE + 0x0001;
-	/// <summary> A WiFi was not opened (is not active;. </summary>
+	/// <summary> The WiFi was not opened (is not active). </summary>
 	const int WCL_E_WIFI_NOT_ACTIVE = WCL_E_WIFI_BASE + 0x0002;
 	/// <summary> A calling function was not found in WLAN API. </summary>
 	const int WCL_E_WIFI_FUNCTION_NOT_FOUND = WCL_E_WIFI_BASE + 0x0003;
@@ -49,8 +49,7 @@ namespace wclWiFi
 	const int WCL_E_WIFI_ACCESS_DENIED = WCL_E_WIFI_BASE + 0x0004;
 	/// <summary> An invalid WLAN client handle used. </summary>
 	const int WCL_E_WIFI_INVALID_CLIENT_HANDLE = WCL_E_WIFI_BASE + 0x0005;
-	/// <summary> WLAN API can not allocate memory to execute an
-	///   requested operation. </summary>
+	/// <summary> WLAN API cannot allocate memory to execute a requested operation. </summary>
 	const int WCL_E_WIFI_NOT_ENOUGH_MEMORY = WCL_E_WIFI_BASE + 0x0006;
 	/// <summary> The required operation is not supported by the WiFi
 	///   subsystem. </summary>
@@ -63,7 +62,7 @@ namespace wclWiFi
 	const int WCL_E_WIFI_INVALID_ARGUMENT = WCL_E_WIFI_BASE + 0x0009;
 	/// <summary> The WiFi hardware or driver was not found. </summary>
 	const int WCL_E_WIFI_NOT_AVAILABLE = WCL_E_WIFI_BASE + 0x000A;
-	/// <summary> Too many sessions to WLAN subsystem are opened. </summary>
+	/// <summary> Too many sessions to the WLAN subsystem are open. </summary>
 	const int WCL_E_WIFI_TOO_MANY_SESSIONS = WCL_E_WIFI_BASE + 0x000B;
 	/// <summary> The resource is not in the correct state to perform the
 	///   requested operation. This error is returned if the wireless Hosted
@@ -74,22 +73,21 @@ namespace wclWiFi
 	const int WCL_E_WIFI_RADIO_OFF = WCL_E_WIFI_BASE + 0x000D;
 	/// <summary> Internal WLAN driver error. </summary>
 	const int WCL_E_WIFI_RPC_SUBSYSTEM = WCL_E_WIFI_BASE + 0x000E;
-	/// <summary> The PHY with given index was not found. </summary>
+	/// <summary> The PHY with the given index was not found. </summary>
 	const int WCL_E_WIFI_PHY_NOT_FOUND = WCL_E_WIFI_BASE + 0x000F;
 	/// <summary> The configuration data for the wireless Hosted Network is
-	///   not configured. This error is returned if the application queries
-	///   the Hosted Network Profile or Hosted Network Connection Settings
-	///   before a SSID is configured in the wireless Hosted Network. </summary>
+	///   unconfigured. This error is returned if the application queries the
+	///   Hosted Network Profile or Hosted Network Connection Settings before
+	///   an SSID is configured in the wireless Hosted Network. </summary>
 	const int WCL_E_WIFI_BAD_CONFIGURATION = WCL_E_WIFI_BASE + 0x0010;
-	/// <summary> The wireless profile specified by was not found in the profile
+	/// <summary> The wireless profile specified was not found in the profile
 	///   store. </summary>
 	const int WCL_E_WIFI_NOT_FOUND = WCL_E_WIFI_BASE + 0x0011;
-	/// <summary> The WLAN profile already exists. Typically, this return value
-	///   is used when <c>Overwrite</c> is <c>False</c>, however, if
-	///   <c>Overwrite</c> is <c>True</c> and <c>Flags</c> specifies a different
-	///   profile type than the one used by the existing profile, then the
-	///   existing profile will not be overwritten and
-	///   <c>WCL_E_WIFI_ALREADY_EXISTS</c> will be returned. </summary>
+	/// <summary> The WLAN profile already exists. Typically, this return value is
+	///   used when Overwrite is False; however, if Overwrite is True and
+	///   Flags specifies a different profile type than the one used by the
+	///   existing profile, then the existing profile will not be overwritten
+	///   and WCL_E_WIFI_ALREADY_EXISTS will be returned. </summary>
 	const int WCL_E_WIFI_ALREADY_EXISTS = WCL_E_WIFI_BASE + 0x0012;
 	/// <summary> The profile is not valid. </summary>
 	const int WCL_E_WIFI_BAD_PROFILE = WCL_E_WIFI_BASE + 0x0013;
@@ -120,8 +118,8 @@ namespace wclWiFi
 	const int WCL_E_WIFI_CHANGE_STATE_FAILED = WCL_E_WIFI_BASE + 0x001C;
 	/// <summary> The feature is not supported on this platform. </summary>
 	const int WCL_E_WIFI_FEATURE_NOT_SUPPORTED = WCL_E_WIFI_BASE + 0x001D;
-	/// <summary> One or more BSS ID in the BSS list used in Connect operation
-	///   is invalid. </summary>
+	/// <summary> One or more BSS IDs in the BSS list used in the Connect operation
+	///   are invalid. </summary>
 	const int WCL_E_WIFI_ONE_OF_MORE_BSS_IS_INVALID = WCL_E_WIFI_BASE + 0x001E;
 	/// <summary> The system cannot find the path specified. </summary>
 	const int WCL_E_WIFI_PATH_NOT_FOUND = WCL_E_WIFI_BASE + 0x001F;
@@ -133,13 +131,131 @@ namespace wclWiFi
 	const int WCL_E_WIFI_CANTOPEN = WCL_E_WIFI_BASE + 0x0022;
 	/// <summary> The data supplied is of the wrong type. </summary>
 	const int WCL_E_WIFI_DATATYPE_MISMATCH = WCL_E_WIFI_BASE + 0x0023;
-	/// <summary> The error indicates that the WiFi access disabled in the system
+	/// <summary> The error indicates that the WiFi access is disabled in the system
 	///   settings. </summary>
 	const int WCL_E_WIFI_ACCESS_DENIED_BY_SYSTEM = WCL_E_WIFI_BASE + 0x0024;
-	/// <summary> The error indicates that the WiFi access disabled for the classic
-	///   applications in system settings and used did not grant access during
-	///   access request. </summary>
+	/// <summary> The error indicates that the WiFi access is disabled for the
+	///   classic applications in system settings and the user did not grant
+	///   access during the access request. </summary>
 	const int WCL_E_WIFI_ACCESS_DENIED_BY_USER = WCL_E_WIFI_BASE + 0x0025;
+	/// <summary> The SSID cannot be empty. </summary>
+	const int WCL_E_WIFI_PROFILE_SSID_EMPTY = WCL_E_WIFI_BASE + 0x0026;
+	/// <summary> The SSID is too long. </summary>
+	const int WCL_E_WIFI_PROFILE_SSID_TOO_LONG = WCL_E_WIFI_BASE + 0x0027;
+	/// <summary> The <c>bssAny</c> BSS type is not valid for a profile. </summary>
+	const int WCL_E_WIFI_PROFILE_BSS_ANY_NOT_SUPPORTED = WCL_E_WIFI_BASE + 0x0028;
+	/// <summary> Invalid authentication method specified for the
+	///   <c>bssIndependent</c> BSS type. Only <c>auOpen</c> and
+	///   <c>auSharedKey</c> are supported. </summary>
+	const int WCL_E_WIFI_PROFILE_INDEPENDENT_BSS_INVALID_AUTH = WCL_E_WIFI_BASE + 0x0029;
+	/// <summary> Invalid connection mode specified for the
+	///   <c>bssIndependent</c> BSS type. Only <c>pcmManual</c> is
+	///   supported. </summary>
+	const int WCL_E_WIFI_PROFILE_INDEPENDENT_BSS_INVALID_CONNECTION_MODE = WCL_E_WIFI_BASE + 0x002A;
+	/// <summary> Unknown BSS type. </summary>
+	const int WCL_E_WIFI_PROFILE_UNKNOWN_BSS_TYPE = WCL_E_WIFI_BASE + 0x002B;
+	/// <summary> The FIPS mode is supported only for the
+	///   <c>bssInfrastructure</c> BSS type. </summary>
+	const int WCL_E_WIFI_PROFILE_FIPS_MODE_INVALID_BSS_TYPE = WCL_E_WIFI_BASE + 0x002C;
+	/// <summary> Only <c>auRsna</c> and <c>auRsnaPsk</c> authentications are
+	///   supported when the FIPS mode is enabled. </summary>
+	const int WCL_E_WIFI_PROFILE_FIPS_MODE_INVALID_AUTH = WCL_E_WIFI_BASE + 0x002D;
+	/// <summary> Only <c>caCcmp</c> encryption is supported when the FIPS mode
+	///   is enabled. </summary>
+	const int WCL_E_WIFI_PROFILE_FIPS_MODE_INVALID_ENCRYPTION = WCL_E_WIFI_BASE + 0x002E;
+	/// <summary> The transition mode is valid only for WPA3-SAE. </summary>
+	const int WCL_E_WIFI_PROFILE_TRANSITION_INVALID_AUTH = WCL_E_WIFI_BASE + 0x002F;
+	/// <summary> The TLS certificate thumbprint (if defined) must be a valid
+	///   SHA-1 hash. </summary>
+	const int WCL_E_WIFI_PROFILE_WRONG_TLS_CERTIFICATE_THUMBPRINT = WCL_E_WIFI_BASE + 0x0030;
+	/// <summary> Only <c>caNone</c> encryption can be used with open
+	///   authentication. </summary>
+	const int WCL_E_WIFI_PROFILE_OPEN_AUTH_WRONG_ENCRYPTION = WCL_E_WIFI_BASE + 0x0031;
+	/// <summary> The key must be empty for open authentication. </summary>
+	const int WCL_E_WIFI_PROFILE_OPEN_AUTH_WRONG_KEY = WCL_E_WIFI_BASE + 0x0032;
+	/// <summary> OWE authentication supports only CCMP encryption. </summary>
+	const int WCL_E_WIFI_PROFILE_OWE_AUTH_WRONG_ENCRYPTION = WCL_E_WIFI_BASE + 0x0033;
+	/// <summary> The key must be empty for OWE authentication. </summary>
+	const int WCL_E_WIFI_PROFILE_OWE_AUTH_WRONG_KEY = WCL_E_WIFI_BASE + 0x0034;
+	/// <summary> Only WEP encryption can be used with shared key
+	///   authentication. </summary>
+	const int WCL_E_WIFI_PROFILE_SHARED_KEY_AUTH_WRONG_ENCRYPTION = WCL_E_WIFI_BASE + 0x0035;
+	/// <summary> Only <c>pktNetworkKey</c> can be used with shared key
+	///   authentication. </summary>
+	const int WCL_E_WIFI_PROFILE_SHARED_KEY_WRONG_KEY_TYPE = WCL_E_WIFI_BASE + 0x0036;
+	/// <summary> Wrong key format used for shared key authentication. </summary>
+	const int WCL_E_WIFI_PROFILE_SHARED_KEY_WRONG_KEY = WCL_E_WIFI_BASE + 0x0037;
+	/// <summary> The key index must be in the range from 1 to 4 for shared key
+	///   authentication. </summary>
+	const int WCL_E_WIFI_PROFILE_SHARED_KEY_WRONG_KEY_INDEX = WCL_E_WIFI_BASE + 0x0038;
+	/// <summary> Only CCMP encryption can be used with WPA3-SAE
+	///   authentication. </summary>
+	const int WCL_E_WIFI_PROFILE_WPA3SAE_WRONG_ENCRYPTION = WCL_E_WIFI_BASE + 0x0039;
+	/// <summary> Only TKIP or CCMP can be used with PSK authentication. </summary>
+	const int WCL_E_WIFI_PROFILE_PSK_WRONG_ENCRYPTION = WCL_E_WIFI_BASE + 0x003A;
+	/// <summary> Invalid passphrase length for PSK authentication. </summary>
+	const int WCL_E_WIFI_PROFILE_PSK_WRONG_PASSPHRASE_LENGTH = WCL_E_WIFI_BASE + 0x003B;
+	/// <summary> Wrong passphrase format used for PSK authentication. </summary>
+	const int WCL_E_WIFI_PROFILE_PSK_WRONG_PASSPHRASE_FORMAT = WCL_E_WIFI_BASE + 0x003C;
+	/// <summary> Wrong key format used for PSK authentication. </summary>
+	const int WCL_E_WIFI_PROFILE_PSK_WRONG_KEY_FORMAT = WCL_E_WIFI_BASE + 0x003D;
+	/// <summary> Invalid key length for PSK authentication. </summary>
+	const int WCL_E_WIFI_PROFILE_PSK_WRONG_KEY_LENGTH = WCL_E_WIFI_BASE + 0x003E;
+	/// <summary> An unsupported authentication method is used for the
+	///   profile. </summary>
+	const int WCL_E_WIFI_PROFILE_WRONG_AUTHENTICATION = WCL_E_WIFI_BASE + 0x003F;
+	/// <summary> An empty key is required for the specified authentication
+	///   method. </summary>
+	const int WCL_E_WIFI_PROFILE_EMPTY_KEY_REQUIRED = WCL_E_WIFI_BASE + 0x0040;
+	/// <summary> The EAP method is not specified for the enterprise
+	///   profile. </summary>
+	const int WCL_E_WIFI_PROFILE_EAP_METHOD_REQUIRED = WCL_E_WIFI_BASE + 0x0041;
+	/// <summary> The WPA3-Enterprise 192-bit authentication can be used only
+	///   with GCMP256 encryption. </summary>
+	const int WCL_E_WIFI_PROFILE_WPA3_WRONG_ENCRYPTION = WCL_E_WIFI_BASE + 0x0042;
+	/// <summary> The WPA3-Enterprise authentication can be used only with CCMP
+	///   encryption. </summary>
+	const int WCL_E_WIFI_PROFILE_WPA3_ENT_WRONG_ENCRYPTION = WCL_E_WIFI_BASE + 0x0043;
+	/// <summary> Wrong encryption is used for the enterprise profile. </summary>
+	const int WCL_E_WIFI_PROFILE_ENT_WRONG_ENCRYPTION = WCL_E_WIFI_BASE + 0x0044;
+	/// <summary> The EAP PEAP method requires MSCHAPv2 or EAP-TLS inner
+	///   methods. </summary>
+	const int WCL_E_WIFI_PROFILE_PEAP_WRONG_INNER_METHOD = WCL_E_WIFI_BASE + 0x0045;
+	/// <summary> The EAP TTLS method requires MSCHAPv2, EAP-MSCHAPv2,
+	///   EAP-TLS, PAP, CHAP or MSCHAP inner methods. </summary>
+	const int WCL_E_WIFI_PROFILE_TTLS_WRONG_INNER_METHOD = WCL_E_WIFI_BASE + 0x0046;
+	/// <summary> The EAP TEAP method requires MSCHAPv2, EAP-MSCHAPv2 or
+	///   EAP-TLS inner methods. </summary>
+	const int WCL_E_WIFI_PROFILE_TEAP_WRONG_INNER_METHOD = WCL_E_WIFI_BASE + 0x0047;
+	/// <summary> The EAP custom method requires a custom configuration to be
+	///   provided. </summary>
+	const int WCL_E_WIFI_PROFILE_EAP_CUSTOM_CONFIG_EMPTY = WCL_E_WIFI_BASE + 0x0048;
+	/// <summary> The OneX authentication mode is invalid. </summary>
+	const int WCL_E_WIFI_PROFILE_INVALID_ONE_X_AUTH_MODE = WCL_E_WIFI_BASE + 0x0049;
+	/// <summary> The EAP method is set for a non-EAP profile. </summary>
+	const int WCL_E_WIFI_PROFILE_NON_EAP_METHOD_NOT_ALLOWED = WCL_E_WIFI_BASE + 0x004A;
+	/// <summary> The custom EAP configuration is set for a non-EAP
+	///   profile. </summary>
+	const int WCL_E_WIFI_PROFILE_NON_EAP_CUSTOM_CONFIG_NOT_ALLOWED = WCL_E_WIFI_BASE + 0x004B;
+	/// <summary> The custom EAP user credentials are set for a non-EAP
+	///   profile. </summary>
+	const int WCL_E_WIFI_PROFILE_NON_EAP_CUSTOM_USER_DATA_NOT_ALLOWED = WCL_E_WIFI_BASE + 0x004C;
+	/// <summary> The TLS certificate thumbprint is set for a non-EAP
+	///   profile. </summary>
+	const int WCL_E_WIFI_PROFILE_NON_EAP_TLS_CERT_THUMBPRINT_NOT_ALLOWED = WCL_E_WIFI_BASE + 0x004D;
+	/// <summary> The EAP identity is set for a non-EAP profile. </summary>
+	const int WCL_E_WIFI_PROFILE_NON_EAP_IDENTITY_NOT_ALLOWED = WCL_E_WIFI_BASE + 0x004E;
+	/// <summary> The EAP password is set for a non-EAP profile. </summary>
+	const int WCL_E_WIFI_PROFILE_NON_EAP_PASSWORD_NOT_ALLOWED = WCL_E_WIFI_BASE + 0x004F;
+	/// <summary> The EAP domain is set for a non-EAP profile. </summary>
+	const int WCL_E_WIFI_PROFILE_NON_EAP_DOMAIN_NOT_ALLOWED = WCL_E_WIFI_BASE + 0x0050;
+	/// <summary> The EAP anonymous identity is set for a non-EAP
+	///   profile. </summary>
+	const int WCL_E_WIFI_PROFILE_NON_EAP_ANONYMOUS_IDENTITY_NOT_ALLOWED = WCL_E_WIFI_BASE + 0x0051;
+	/// <summary> The trusted root CA is set for a non-EAP profile. </summary>
+	const int WCL_E_WIFI_PROFILE_NON_EAP_TRUSTED_ROOT_CA_NOT_ALLOWED = WCL_E_WIFI_BASE + 0x0052;
+	/// <summary> The EAP server names are set for a non-EAP profile. </summary>
+	const int WCL_E_WIFI_PROFILE_NON_EAP_SERVER_NAMES_NOT_ALLOWED = WCL_E_WIFI_BASE + 0x0053;
 	
 	/* AEP authentication error codes. */
 
@@ -149,7 +265,7 @@ namespace wclWiFi
 	///   There is likely a problem with the authenticating user
 	///   account. </summary>
 	const int WCL_E_WIFI_EAP_USER_ACCOUNT_OTHER_ERROR = WCL_E_WIFI_EAP_BASE + 0x0000;
-	/// <summary> The certificate store can not be accessed on either the
+	/// <summary> The certificate store cannot be accessed on either the
 	///   authenticator or the peer. </summary>
 	const int WCL_E_WIFI_EAP_CERT_STORE_INACCESSIBLE = WCL_E_WIFI_EAP_BASE + 0x0001;
 	/// <summary> The requested EAP method is not installed. </summary>
@@ -175,7 +291,7 @@ namespace wclWiFi
 	const int WCL_E_WIFI_EAP_HOST_REMOTE_INVALID_PACKET = WCL_E_WIFI_EAP_BASE + 0x0008;
 	/// <summary> The EAPHost configuration schema validation failed. </summary>
 	const int WCL_E_WIFI_EAP_HOST_XML_MALFORMED = WCL_E_WIFI_EAP_BASE + 0x0009;
-	/// <summary> The EAP method does not support single sign-on for the provided
+	/// <summary> The EAP method does not support single signon for the provided
 	///   configuration. </summary>
 	const int WCL_E_WIFI_EAP_METHOD_CONFIG_DOES_NOT_SUPPORT_SSO = WCL_E_WIFI_EAP_BASE + 0x000A;
 	/// <summary> The EAPHost returns this error when a configured EAP method does
@@ -187,7 +303,7 @@ namespace wclWiFi
 	/// <summary> The user certificate being used for authentication does not have
 	///   a proper extended key usage (EKU) set. </summary>
 	const int WCL_E_WIFI_EAP_USER_CERT_INVALID = WCL_E_WIFI_EAP_BASE + 0x000D;
-	/// <summary> The EAPhost found a user certificate which has
+	/// <summary> The EAPHost found a user certificate which has
 	///   expired. </summary>
 	const int WCL_E_WIFI_EAP_USER_CERT_EXPIRED = WCL_E_WIFI_EAP_BASE + 0x000E;
 	/// <summary> The user certificate being used for authentication has been
@@ -207,10 +323,10 @@ namespace wclWiFi
 	const int WCL_E_WIFI_EAP_USER_NAME_PASSWORD_REJECTED = WCL_E_WIFI_EAP_BASE + 0x0013;
 	/// <summary> No smart card reader was present. </summary>
 	const int WCL_E_WIFI_EAP_NO_SMART_CARD_READER = WCL_E_WIFI_EAP_BASE + 0x0014;
-	/// <summary> The server certificate being user for authentication does not
+	/// <summary> The server certificate being used for authentication does not
 	///   have a proper EKU set. </summary>
 	const int WCL_E_WIFI_EAP_SERVER_CERT_INVALID = WCL_E_WIFI_EAP_BASE + 0x0015;
-	/// <summary> The EAPhost found a server certificate which has
+	/// <summary> The EAPHost found a server certificate which has
 	///   expired. </summary>
 	const int WCL_E_WIFI_EAP_SERVER_CERT_EXPIRED = WCL_E_WIFI_EAP_BASE + 0x0016;
 	/// <summary> The server certificate being used for authentication has been
@@ -250,17 +366,17 @@ namespace wclWiFi
 	const int WCL_E_WIFI_RES_GP_DENIED = WCL_E_WIFI_RES_BASE + 0x0005;
 	/// <summary> The wireless network is blocked by the user. </summary>
 	const int WCL_E_WIFI_RES_USER_DENIED = WCL_E_WIFI_RES_BASE + 0x0006;
-	/// <summary> The basic service set (BSS; type is not allowed on this wireless
+	/// <summary> The basic service set (BSS) type is not allowed on this wireless
 	///   adapter. </summary>
 	const int WCL_E_WIFI_RES_BSS_TYPE_NOT_ALLOWED = WCL_E_WIFI_RES_BASE + 0x0007;
 	/// <summary> The wireless network is in the failed list. </summary>
 	const int WCL_E_WIFI_RES_IN_FAILED_LIST = WCL_E_WIFI_RES_BASE + 0x0008;
 	/// <summary> The wireless network is in the blocked list. </summary>
 	const int WCL_E_WIFI_RES_IN_BLOCKED_LIST = WCL_E_WIFI_RES_BASE + 0x0009;
-	/// <summary> The size of the service set identifiers (SSID; list exceeds the
+	/// <summary> The size of the service set identifiers (SSID) list exceeds the
 	///   maximum size supported by the adapter. </summary>
 	const int WCL_E_WIFI_RES_SSID_LIST_TOO_LONG = WCL_E_WIFI_RES_BASE + 0x000A;
-	/// <summary> The Media Specific Module (MSM; connect call fails. </summary>
+	/// <summary> The Media Specific Module (MSM) connect call fails. </summary>
 	const int WCL_E_WIFI_RES_CONNECT_CALL_FAIL = WCL_E_WIFI_RES_BASE + 0x000B;
 	/// <summary> The MSM scan call fails. </summary>
 	const int WCL_E_WIFI_RES_SCAN_CALL_FAIL = WCL_E_WIFI_RES_BASE + 0x000C;
@@ -287,7 +403,7 @@ namespace wclWiFi
 	///   to a physical wireless network adapter using the <c>SetProfile</c>
 	///   method, rather than to a virtual device. </summary>
 	const int WCL_E_WIFI_RES_AP_PROFILE_NOT_ALLOWED = WCL_E_WIFI_RES_BASE + 0x0012;
-	/// <summary> The profile invalid according to the schema. </summary>
+	/// <summary> The profile is invalid according to the schema. </summary>
 	const int WCL_E_WIFI_RES_INVALID_PROFILE_SCHEMA = WCL_E_WIFI_RES_BASE + 0x0013;
 	/// <summary> The <c>WLANProfile</c> element is missing. </summary>
 	const int WCL_E_WIFI_RES_PROFILE_MISSING = WCL_E_WIFI_RES_BASE + 0x0014;
@@ -299,7 +415,7 @@ namespace wclWiFi
 	const int WCL_E_WIFI_RES_INVALID_PHY_TYPE = WCL_E_WIFI_RES_BASE + 0x0017;
 	/// <summary> The MSM security settings are missing. </summary>
 	const int WCL_E_WIFI_RES_MSM_SECURITY_MISSING = WCL_E_WIFI_RES_BASE + 0x0018;
-	/// <summary> The independent hardware vendor (IHV; security settings are
+	/// <summary> The independent hardware vendor (IHV) security settings are
 	///   missing. </summary>
 	const int WCL_E_WIFI_RES_IHV_SECURITY_NOT_SUPPORTED = WCL_E_WIFI_RES_BASE + 0x0019;
 	/// <summary> The IHV profile OUI did not match with the adapter
@@ -360,7 +476,7 @@ namespace wclWiFi
 	const int WCL_E_WIFI_RES_PHY_TYPE_UNMATCH = WCL_E_WIFI_RES_BASE + 0x0030;
 	/// <summary> The data rate does not match. </summary>
 	const int WCL_E_WIFI_RES_DATARATE_UNMATCH = WCL_E_WIFI_RES_BASE + 0x0031;
-	/// <summary> User has canceled the operation. </summary>
+	/// <summary> The user has canceled the operation. </summary>
 	const int WCL_E_WIFI_RES_USER_CANCELLED = WCL_E_WIFI_RES_BASE + 0x0032;
 	/// <summary> Driver disconnected while associating. </summary>
 	const int WCL_E_WIFI_RES_ASSOCIATION_FAILURE = WCL_E_WIFI_RES_BASE + 0x0033;
@@ -370,7 +486,7 @@ namespace wclWiFi
 	const int WCL_E_WIFI_RES_PRE_SECURITY_FAILURE = WCL_E_WIFI_RES_BASE + 0x0035;
 	/// <summary> Failed to start security after association. </summary>
 	const int WCL_E_WIFI_RES_START_SECURITY_FAILURE = WCL_E_WIFI_RES_BASE + 0x0036;
-	/// <summary> Security ends up with failure. </summary>
+	/// <summary> The security check failed. </summary>
 	const int WCL_E_WIFI_RES_SECURITY_FAILURE = WCL_E_WIFI_RES_BASE + 0x0037;
 	/// <summary> Security operation times out. </summary>
 	const int WCL_E_WIFI_RES_SECURITY_TIMEOUT = WCL_E_WIFI_RES_BASE + 0x0038;
@@ -433,11 +549,11 @@ namespace wclWiFi
 	const int WCL_E_WIFI_RES_MSMSEC_PROFILE_INVALID_PMKCACHE_SIZE = WCL_E_WIFI_RES_BASE + 0x0052;
 	/// <summary> Invalid PMK cache TTL. </summary>
 	const int WCL_E_WIFI_RES_MSMSEC_PROFILE_INVALID_PMKCACHE_TTL = WCL_E_WIFI_RES_BASE + 0x0053;
-	/// <summary> Invalid pre-auth mode. </summary>
+	/// <summary> Invalid preauth mode. </summary>
 	const int WCL_E_WIFI_RES_MSMSEC_PROFILE_INVALID_PREAUTH_MODE = WCL_E_WIFI_RES_BASE + 0x0054;
-	/// <summary> Invalid pre-auth throttle. </summary>
+	/// <summary> Invalid preauth throttle. </summary>
 	const int WCL_E_WIFI_RES_MSMSEC_PROFILE_INVALID_PREAUTH_THROTTLE = WCL_E_WIFI_RES_BASE + 0x0055;
-	/// <summary> Pre-auth enabled when PMK cache is disabled. </summary>
+	/// <summary> Pre-authentication is enabled when the PMK cache is disabled. </summary>
 	const int WCL_E_WIFI_RES_MSMSEC_PROFILE_PREAUTH_ONLY_ENABLED = WCL_E_WIFI_RES_BASE + 0x0056;
 	/// <summary> Capability matching failed at network. </summary>
 	const int WCL_E_WIFI_RES_MSMSEC_CAPABILITY_NETWORK = WCL_E_WIFI_RES_BASE + 0x0057;
@@ -447,9 +563,9 @@ namespace wclWiFi
 	const int WCL_E_WIFI_RES_MSMSEC_CAPABILITY_PROFILE = WCL_E_WIFI_RES_BASE + 0x0059;
 	/// <summary> Network does not support specified capability type. </summary>
 	const int WCL_E_WIFI_RES_MSMSEC_CAPABILITY_DISCOVERY = WCL_E_WIFI_RES_BASE + 0x005A;
-	/// <summary> Passphrase contains invalid character. </summary>
+	/// <summary> Passphrase contains an invalid character. </summary>
 	const int WCL_E_WIFI_RES_MSMSEC_PROFILE_PASSPHRASE_CHAR = WCL_E_WIFI_RES_BASE + 0x005B;
-	/// <summary> Key material contains invalid character. </summary>
+	/// <summary> Key material contains an invalid character. </summary>
 	const int WCL_E_WIFI_RES_MSMSEC_PROFILE_KEYMATERIAL_CHAR = WCL_E_WIFI_RES_BASE + 0x005C;
 	/// <summary> The key type specified does not match the key
 	///   material. </summary>
@@ -477,33 +593,33 @@ namespace wclWiFi
 	const int WCL_E_WIFI_RES_MSMSEC_CAPABILITY_PROFILE_CIPHER = WCL_E_WIFI_RES_BASE + 0x0064;
 	/// <summary> FIPS 140-2 mode value in the profile is invalid. </summary>
 	const int WCL_E_WIFI_RES_MSMSEC_PROFILE_SAFE_MODE = WCL_E_WIFI_RES_BASE + 0x0065;
-	/// <summary> Profile requires FIPS 140-2 mode, which is not supported by
-	///   network interface card (NIC;. </summary>
+	/// <summary> Profile requires FIPS 140-2 mode, which is not supported by the
+	///   network interface card (NIC). </summary>
 	const int WCL_E_WIFI_RES_MSMSEC_CAPABILITY_PROFILE_SAFE_MODE_NIC = WCL_E_WIFI_RES_BASE + 0x0066;
 	/// <summary> Profile requires FIPS 140-2 mode, which is not supported by
-	///    network. </summary>
+	///   the network. </summary>
 	const int WCL_E_WIFI_RES_MSMSEC_CAPABILITY_PROFILE_SAFE_MODE_NW = WCL_E_WIFI_RES_BASE + 0x0067;
-	/// <summary> Profile specifies an unsupported authentication,
+	/// <summary> Profile specifies an unsupported authentication
 	///   mechanism. </summary>
 	const int WCL_E_WIFI_RES_MSMSEC_PROFILE_UNSUPPORTED_AUTH = WCL_E_WIFI_RES_BASE + 0x0068;
 	/// <summary> Profile specifies an unsupported cipher. </summary>
 	const int WCL_E_WIFI_RES_MSMSEC_PROFILE_UNSUPPORTED_CIPHER = WCL_E_WIFI_RES_BASE + 0x0069;
 	/// <summary> Failed to queue the user interface request. </summary>
 	const int WCL_E_WIFI_RES_MSMSEC_UI_REQUEST_FAILURE = WCL_E_WIFI_RES_BASE + 0x006A;
-	/// <summary> The wireless LAN requires Management Frame Protection (MFP; and
+	/// <summary> The wireless LAN requires Management Frame Protection (MFP) and
 	///   the network interface does not support MFP. For more information, see
 	///   the IEEE 802.11w amendment to the 802.11 standard. </summary>
 	const int WCL_E_WIFI_RES_MSMSEC_CAPABILITY_MFP_NW_NIC = WCL_E_WIFI_RES_BASE + 0x006B;
-	/// <summary> 802.1X authentication did not start within configured
+	/// <summary> 802.1X authentication did not start within the configured
 	///   time. </summary>
 	const int WCL_E_WIFI_RES_MSMSEC_AUTH_START_TIMEOUT = WCL_E_WIFI_RES_BASE + 0x006C;
-	/// <summary> 802.1X authentication did not complete within configured
+	/// <summary> 802.1X authentication did not complete within the configured
 	///   time. </summary>
 	const int WCL_E_WIFI_RES_MSMSEC_AUTH_SUCCESS_TIMEOUT = WCL_E_WIFI_RES_BASE + 0x006D;
-	/// <summary> Dynamic key exchange did not start within configured
+	/// <summary> Dynamic key exchange did not start within the configured
 	///   time. </summary>
 	const int WCL_E_WIFI_RES_MSMSEC_KEY_START_TIMEOUT = WCL_E_WIFI_RES_BASE + 0x006E;
-	/// <summary> Dynamic key exchange did not complete within configured
+	/// <summary> Dynamic key exchange did not complete within the configured
 	///   time. </summary>
 	const int WCL_E_WIFI_RES_MSMSEC_KEY_SUCCESS_TIMEOUT = WCL_E_WIFI_RES_BASE + 0x006F;
 	/// <summary> Message 3 of 4-way handshake has no key data. </summary>
@@ -517,7 +633,7 @@ namespace wclWiFi
 	/// <summary> Matching security capabilities of secondary IE in M3
 	///   failed. </summary>
 	const int WCL_E_WIFI_RES_MSMSEC_SEC_IE_MATCHING = WCL_E_WIFI_RES_BASE + 0x0074;
-	/// <summary> Required a pairwise key but access point (AP; configured only
+	/// <summary> Required a pairwise key but access point (AP) configured only
 	///   group keys. </summary>
 	const int WCL_E_WIFI_RES_MSMSEC_NO_PAIRWISE_KEY = WCL_E_WIFI_RES_BASE + 0x0075;
 	/// <summary> Message 1 of group key handshake has no key data. </summary>
@@ -529,7 +645,7 @@ namespace wclWiFi
 	/// <summary> 802.1X indicated that there is no authenticator, but the profile
 	///   requires one. </summary>
 	const int WCL_E_WIFI_RES_MSMSEC_NO_AUTHENTICATOR = WCL_E_WIFI_RES_BASE + 0x0079;
-	/// <summary> Plumbing settings to NIC failed. </summary>
+	/// <summary> Plumbing settings to the NIC failed. </summary>
 	const int WCL_E_WIFI_RES_MSMSEC_NIC_FAILURE = WCL_E_WIFI_RES_BASE + 0x007A;
 	/// <summary> Operation was canceled by a caller. </summary>
 	const int WCL_E_WIFI_RES_MSMSEC_CANCELLED = WCL_E_WIFI_RES_BASE + 0x007B;
@@ -543,17 +659,16 @@ namespace wclWiFi
 	///   secure. </summary>
 	const int WCL_E_WIFI_RES_MSMSEC_FORCED_FAILURE = WCL_E_WIFI_RES_BASE + 0x007F;
 	/// <summary> Message 3 of 4 way handshake contains too many RSN IE
-	///   (RSN;. </summary>
+	///   (RSN). </summary>
 	const int WCL_E_WIFI_RES_MSMSEC_M3_TOO_MANY_RSNIE = WCL_E_WIFI_RES_BASE + 0x0080;
-	/// <summary> Message 2 of 4 way handshake has no key data (RSN
-	///   Ad-hoc;. </summary>
+	/// <summary> Message 2 of the 4-way handshake has no key data (RSN ad hoc). </summary>
 	const int WCL_E_WIFI_RES_MSMSEC_M2_MISSING_KEY_DATA = WCL_E_WIFI_RES_BASE + 0x0081;
-	/// <summary> Message 2 of 4 way handshake has no IE (RSN Ad-hoc;. </summary>
+	/// <summary> Message 2 of the 4-way handshake has no IE (RSN ad hoc). </summary>
 	const int WCL_E_WIFI_RES_MSMSEC_M2_MISSING_IE = WCL_E_WIFI_RES_BASE + 0x0082;
-	/// <summary> A MSM authentication WCN completed. </summary>
+	/// <summary> An MSM authentication WCN completed. </summary>
 	const int WCL_E_WIFI_RES_MSMSEC_AUTH_WCN_COMPLETED = WCL_E_WIFI_RES_BASE + 0x0083;
 	/// <summary> Message 3 of 4 way handshake has no Mgmt Group Key
-	///   (RSN;. </summary>
+	///   (RSN). </summary>
 	const int WCL_E_WIFI_RES_MSMSEC_M3_MISSING_MGMT_GRP_KEY = WCL_E_WIFI_RES_BASE + 0x0084;
 	/// <summary> Message 1 of group key handshake has no group management
 	///   key. </summary>
@@ -577,27 +692,27 @@ namespace wclWiFi
 	const int WCL_E_WIFI_RES_ONEX_PROFILE_VERSION_NOT_SUPPORTED = WCL_E_WIFI_RES_BASE + 0x008B;
 	/// <summary> The OneX profile has an invalid length. </summary>
 	const int WCL_E_WIFI_RES_ONEX_PROFILE_INVALID_LENGTH = WCL_E_WIFI_RES_BASE + 0x008C;
-	/// <summary> The EAP type specified in the OneX profile(possibly supplied by
-	///   the EAPType element; is not allowed. </summary>
+	/// <summary> The EAP type specified in the OneX profile (possibly supplied by
+	///   the EAPType element) is not allowed. </summary>
 	const int WCL_E_WIFI_RES_ONEX_PROFILE_DISALLOWED_EAP_TYPE = WCL_E_WIFI_RES_BASE + 0x008D;
-	/// <summary> The EAP Type specified in the OneX profile (possibly supplied
-	///   by the EAPType element; is invalid, or one of the EAP flags (possibly
-	///   supplied in the EAPConfig element; is invalid. </summary>
+	/// <summary> The EAP Type specified in the OneX profile (possibly supplied by
+	///   the EAPType element) is invalid, or one of the EAP flags (possibly
+	///   supplied in the EAPConfig element) is invalid. </summary>
 	const int WCL_E_WIFI_RES_ONEX_PROFILE_INVALID_EAP_TYPE_OR_FLAG = WCL_E_WIFI_RES_BASE + 0x008E;
-	/// <summary> The supplicant flags (possibly supplied in the EAPConfig
-	///   element; in the OneX profile are invalid. </summary>
+	/// <summary> The supplicant flags (possibly supplied in the EAPConfig element)
+	///   in the OneX profile are invalid. </summary>
 	const int WCL_E_WIFI_RES_ONEX_PROFILE_INVALID_ONEX_FLAGS = WCL_E_WIFI_RES_BASE + 0x008F;
 	/// <summary> A timer specified in the OneX profile (possibly supplied by the
-	///   heldPeriod, authPeriod, or startPeriod element; is invalid. </summary>
+	///   heldPeriod, authPeriod, or startPeriod element) is invalid. </summary>
 	const int WCL_E_WIFI_RES_ONEX_PROFILE_INVALID_TIMER_VALUE = WCL_E_WIFI_RES_BASE + 0x0090;
 	/// <summary> The supplicant mode specified in the OneX profile (possibly
-	///   supplied by the supplicantMode element; is invalid. </summary>
+	///   supplied by the supplicantMode element) is invalid. </summary>
 	const int WCL_E_WIFI_RES_ONEX_PROFILE_INVALID_SUPPLICANT_MODE = WCL_E_WIFI_RES_BASE + 0x0091;
 	/// <summary> The authentication mode specified in the OneX profile (possibly
-	///   supplied by the authMode element; is invalid. </summary>
+	///   supplied by the authMode element) is invalid. </summary>
 	const int WCL_E_WIFI_RES_ONEX_PROFILE_INVALID_AUTH_MODE = WCL_E_WIFI_RES_BASE + 0x0092;
 	/// <summary> The connection properties specified in the OneX profile
-	///   (possibly supplied by the EAPConfig element; are invalid. </summary>
+	///   (possibly supplied by the EAPConfig element) are invalid. </summary>
 	const int WCL_E_WIFI_RES_ONEX_PROFILE_INVALID_EAP_CONNECTION_PROPERTIES = WCL_E_WIFI_RES_BASE + 0x0093;
 	/// <summary> User input was canceled. This value can be returned if an EAP
 	///   method requested user input, but the user hit the Cancel button or
@@ -624,16 +739,15 @@ namespace wclWiFi
 
 	/* 802.1x reason codes. */
 
-	/// <summary> The base code for the 802.1x authentication reasons. </summary>
+	/// <summary> The base code for the 802.1X authentication reasons. </summary>
 	const int WCL_E_WIFI_ONEX_RES_BASE = WCL_E_WLAN_BASE + 0x3000;
-	/// <summary> The EAPHost component (the peer; requested the 802.1x module
-	///   to restart 802.1X authentication. This results from a
+	/// <summary> The EAPHost component (the peer) requested the 802.1X module to
+	///   restart 802.1X authentication. This results from an
 	///   EapHostPeerProcessReceivedPacket function call that returns an
 	///   EapHostPeerResponseAction enumeration value of
-	///   EapHostPeerResponseStartAuthentication in the pEapOutput
-	///   parameter. </summary>
+	///   EapHostPeerResponseStartAuthentication in the pEapOutput parameter. </summary>
 	const int WCL_E_WIFI_ONEX_RES_PEER_INITIATED = WCL_E_WIFI_ONEX_RES_BASE + 0x0000;
-	/// <summary> The Media Specific Module (MSM; initiated the 802.1X
+	/// <summary> The Media Specific Module (MSM) initiated the 802.1X
 	///   authentication restart. </summary>
 	const int WCL_E_WIFI_ONEX_RES_MSM_INITIATED = WCL_E_WIFI_ONEX_RES_BASE + 0x0001;
 	/// <summary> The 802.1X authentication restart was the result of a state
@@ -643,7 +757,7 @@ namespace wclWiFi
 	///   supplicant state machine to define periods of time during which
 	///   it will not attempt to acquire an authenticator. </summary>
 	const int WCL_E_WIFI_ONEX_RES_HELD_STATE_TIMEOUT = WCL_E_WIFI_ONEX_RES_BASE + 0x0002;
-	/// <summary> The 802.1X authentication restart was the result of an state
+	/// <summary> The 802.1X authentication restart was the result of a state
 	///   timeout. The timer expiring is the authWhile timer of the 802.1X
 	///   supplicant port access entity defined in IEEE 802.1X - 2004 standard
 	///   for Port-Based Network Access Control. The authWhile timer is
@@ -654,14 +768,14 @@ namespace wclWiFi
 	/// <summary> The 802.1X authentication restart was the result of a
 	///   configuration change to the current profile. </summary>
 	const int WCL_E_WIFI_ONEX_RES_CONFIGURATION_CHANGED = WCL_E_WIFI_ONEX_RES_BASE + 0x0004;
-	/// <summary> The 802.1X authentication restart was the result of a change
-	///   of user. This could occur if the current user logs off and new user
+	/// <summary> The 802.1X authentication restart was the result of a change of
+	///   user. This could occur if the current user logs off and a new user
 	///   logs on to the local computer. </summary>
 	const int WCL_E_WIFI_ONEX_RES_USER_CHANGED = WCL_E_WIFI_ONEX_RES_BASE + 0x0005;
 	/// <summary> The 802.1X authentication restart was the result of receiving
-	///   a notification from the EAP quarantine enforcement client (QEC; due
+	///   a notification from the EAP quarantine enforcement client (QEC) due
 	///   to a network health change. If an EAPHost supplicant is participating
-	///   in network access protection (NAP;, the supplicant will respond to
+	///   in network access protection (NAP), the supplicant will respond to
 	///   changes in the state of its network health. If that state changes,
 	///   the supplicant must then initiate a re-authentication
 	///   session. </summary>
@@ -709,33 +823,26 @@ namespace wclWiFi
 	///   disabled by group policy on a domain, then the network state of the
 	///   wireless Hosted Network is <c>hnUnavailable</c>. </para> </summary>
 	const int WCL_E_WIFI_HN_RES_INTERFACE_UNAVAILABLE = WCL_E_WIFI_HN_RES_BASE + 0x000B;
-	/// <summary> The wireless mini-port driver stopped the Hosted
-	///   Network. </summary>
+	/// <summary> The wireless miniport driver stopped the Hosted Network. </summary>
 	const int WCL_E_WIFI_HN_RES_MINIPORT_STOPPED = WCL_E_WIFI_HN_RES_BASE + 0x000C;
-	/// <summary> The wireless mini-port driver status changed. </summary>
+	/// <summary> The wireless miniport driver status changed. </summary>
 	const int WCL_E_WIFI_HN_RES_MINIPORT_STARTED = WCL_E_WIFI_HN_RES_BASE + 0x000D;
-	/// <summary> <para> An incompatible connection started. </para>
-	///   <para> An incompatible connection refers to one of the following
-	///   cases: </para>
-	///   <list type="bullet">
-	///     <item> An ad hoc wireless connection is started on the primary station
-	///            adapter. </item>
-	///     <item> Network monitoring is started on the primary station adapter by
-	///            an application (Network Monitor, for example;. </item>
-	///     <item> A wireless connection is started in FIPS safe mode on the
-	///            primary station adapter. FIPS safe mode is specified in the
-	///            profile of the wireless connection. </item>
-	///   </list>
-	///   <para> Windows will stop the wireless Hosted Network on the
-	///   software-based wireless access point (AP; adapter when an incompatible
-	///   connection starts on the primary station adapter. The network state of
-	///   the wireless Hosted Network state would become
-	///   <c>hnUnavailable</c>. </para> </summary>
+	/// <summary> An incompatible connection started. An incompatible connection
+	///   refers to one of the following cases: An ad hoc wireless connection
+	///   is started on the primary station adapter. Network monitoring is
+	///   started on the primary station adapter by an application (Network
+	///   Monitor, for example). A wireless connection is started in FIPS
+	///   safe mode on the primary station adapter. FIPS safe mode is
+	///   specified in the profile of the wireless connection. Windows will
+	///   stop the wireless Hosted Network on the software-based wireless
+	///   access point (AP) adapter when an incompatible connection starts on
+	///   the primary station adapter. The network state of the wireless
+	///   Hosted Network would become hnUnavailable. </summary>
 	const int WCL_E_WIFI_HN_RES_INCOMPATIBLE_CONNECTION_STARTED = WCL_E_WIFI_HN_RES_BASE + 0x000E;
 	/// <summary> <para> An incompatible connection stopped. </para>
 	///   <para> An incompatible connection previously started on the primary
 	///   station adapter
-	///   (<see cref="wclWiFi::WCL_E_WIFI_HN_RES_INCOMPATIBLE_CONNECTION_STARTED" />;,
+	///   (<see cref="wclWiFi::WCL_E_WIFI_HN_RES_INCOMPATIBLE_CONNECTION_STARTED" />),
 	///   but the incompatible connection has stopped. If the wireless Hosted
 	///   Network was previously stopped as a result of an incompatible connection
 	///   being started, Windows will not automatically restart the wireless
@@ -766,7 +873,7 @@ namespace wclWiFi
 	/// <summary> The properties of the wireless Hosted Network
 	///   changed. </summary>
 	const int WCL_E_WIFI_HN_RES_PROPERTIES_CHANGE = WCL_E_WIFI_HN_RES_BASE + 0x0019;
-	/// <summary> A virtual station is active and blocking operation. </summary>
+	/// <summary> A virtual station is active and blocking the operation. </summary>
 	const int WCL_E_WIFI_HN_RES_VIRTUAL_STATION_BLOCKING_USE = WCL_E_WIFI_HN_RES_BASE + 0x001A;
 	/// <summary> An identical service is available on a virtual
 	///   station. </summary>
@@ -780,23 +887,23 @@ namespace wclWiFi
 	const int WCL_E_WIFI_HN_OPEN_IP_SETTINGS_FAILED = WCL_E_WIFI_HN_BASE + 0x0000;
 	/// <summary> Unable to read TCP/IP settings of a Hosted Network. </summary>
 	const int WCL_E_WIFI_HN_READ_IP_FAILED = WCL_E_WIFI_HN_BASE + 0x0001;
-	/// <summary> The requested feature is not supported on current platform. </summary>
+	/// <summary> The requested feature is not supported on the current platform. </summary>
 	const int WCL_E_WIFI_HN_FEATURE_NOT_SUPPORTED = WCL_E_WIFI_HN_BASE + 0x0002;
-	/// <summary> Get IP table failed. </summary>
+	/// <summary> Failed to get the IP table. </summary>
 	const int WCL_E_WIFI_HN_GET_IP_TABLE_FAILED = WCL_E_WIFI_HN_BASE + 0x0003;
-	/// <summary> The peer with specified MAC was not found. </summary>
+	/// <summary> The peer with the specified MAC was not found. </summary>
 	const int WCL_E_WIFI_HN_PEER_NOT_FOUND = WCL_E_WIFI_HN_BASE + 0x0004;
 	/// <summary> The Hosted Network has already been started. </summary>
 	const int WCL_E_WIFI_HN_STARTED = WCL_E_WIFI_HN_BASE + 0x0005;
 	/// <summary> The Hosted Network does not support PSD IE on this
 	///   platform. </summary>
 	const int WCL_E_WIFI_HN_PSD_IE_NOT_SUPPORTED = WCL_E_WIFI_HN_BASE + 0x0006;
-	/// <summary> The error indicates that the WiFi access disabled in the system
+	/// <summary> The error indicates that the WiFi access is disabled in the system
 	///   settings. </summary>
 	const int WCL_E_WIFI_HN_ACCESS_DENIED_BY_SYSTEM = WCL_E_WIFI_HN_BASE + 0x0007;
-	/// <summary> The error indicates that the WiFi access disabled for the classic
-	///   applications in system settings and used did not grant access during
-	///   access request. </summary>
+	/// <summary> The error indicates that the WiFi access is disabled for the
+	///   classic applications in system settings and the user did not grant
+	///   access during the access request. </summary>
 	const int WCL_E_WIFI_HN_ACCESS_DENIED_BY_USER = WCL_E_WIFI_HN_BASE + 0x0008;
 
 	/* Network List Manager error codes. */
@@ -829,7 +936,7 @@ namespace wclWiFi
 	/// <summary> Unable to find the Network events handler connection
 	///   point. </summary>
 	const int WCL_E_NLM_NE_UNABLE_FIND_CONNECTION_POINT = WCL_E_NLM_BASE + 0x0009;
-	/// <summary> The network with given ID was not found. </summary>
+	/// <summary> The network with the given ID was not found. </summary>
 	const int WCL_E_NLM_NETWORK_NOT_FOUND = WCL_E_NLM_BASE + 0x000A;
 	/// <summary> Unable to get a network's or machine's connectivity. </summary>
 	const int WCL_E_NLM_UNABLE_GET_CONNECTIVITY = WCL_E_NLM_BASE + 0x000B;
@@ -869,7 +976,7 @@ namespace wclWiFi
 	const int WCL_E_NLM_UNABLE_ENUMERATE_CONNECTIONS = WCL_E_NLM_BASE + 0x001B;
 	/// <summary> Network profiles list was not found. </summary>
 	const int WCL_E_NLM_NETWORK_PROFILES_NOT_FOUND = WCL_E_NLM_BASE + 0x001C;
-	/// <summary> Administrative rights required for this operation. </summary>
+	/// <summary> Administrative rights are required for this operation. </summary>
 	const int WCL_E_NLM_ACCESS_DENIED = WCL_E_NLM_BASE + 0x001D;
 	/// <summary> Unexpected or unknown error. </summary>
 	const int WCL_E_NLM_UNEXPECTED = WCL_E_NLM_BASE + 0x001E;
@@ -947,9 +1054,9 @@ namespace wclWiFi
 	const int WCL_E_WIFI_SNIFF_WRONG_PCAP_VERSION = WCL_E_WIFI_SNIFF_BASE + 0x001A;
 	/// <summary> Indicates an issue between the application and the API. </summary>
 	const int WCL_E_WIFI_SNIFF_CHANGED_MODE = WCL_E_WIFI_SNIFF_BASE + 0x001B;
-	/// <summary> Unexpected WiFI Sniffer error. </summary>
+	/// <summary> Unexpected WiFi Sniffer error. </summary>
 	const int WCL_E_WIFI_SNIFF_UNEXPECTED = WCL_E_WIFI_SNIFF_BASE + 0x001C;
-	/// <summary> No one supported adapter was found. </summary>
+	/// <summary> No supported adapter was found. </summary>
 	const int WCL_E_WIFI_SNIFF_ADAPTER_NOT_FOUND = WCL_E_WIFI_SNIFF_BASE + 0x001D;
 
 	/* Base WiFi direct error codes. */
@@ -1010,8 +1117,8 @@ namespace wclWiFi
 	const int WCL_E_WIFI_DIRECT_PAIR_HANDLER_NOT_REGISTERED = WCL_E_WIFI_DIRECT_PAIR_BASE + 0x000F;
 	/// <summary> The application handler rejected the pairing. </summary>
 	const int WCL_E_WIFI_DIRECT_PAIR_REJECTED_BY_HANDLER = WCL_E_WIFI_DIRECT_PAIR_BASE + 0x0010;
-	/// <summary> The remove device already has an association. </summary>
-	const int WCL_E_WIFI_DIRECT_PAIR_HAS_ASSOCCIATION = WCL_E_WIFI_DIRECT_PAIR_BASE + 0x0011;
+	/// <summary> The remote device already has an association. </summary>
+	const int WCL_E_WIFI_DIRECT_PAIR_HAS_ASSOCIATION = WCL_E_WIFI_DIRECT_PAIR_BASE + 0x0011;
 	/// <summary> An unexpected failure occurred. </summary>
 	const int WCL_E_WIFI_DIRECT_PAIR_UNKNOWN = WCL_E_WIFI_DIRECT_PAIR_BASE + 0x0012;
 	/// <summary> An unknown failure occurred. </summary>
@@ -1032,7 +1139,7 @@ namespace wclWiFi
 	const int WCL_E_WIFI_DIRECT_DEVICE_START_THREAD_FAILED = WCL_E_WIFI_DIRECT_DEVICE_BASE + 0x0003;
 	/// <summary> Unable to create device information object. </summary>
 	const int WCL_E_WIFI_DIRECT_DEVICE_CREATE_INFORMATION_FAILED = WCL_E_WIFI_DIRECT_DEVICE_BASE + 0x0004;
-	/// <summary> IAsyncInfor interface not supported. </summary>
+	/// <summary> The IAsyncInfo interface is not supported. </summary>
 	const int WCL_E_WIFI_DIRECT_DEVICE_QUERY_ASYNC_INFO_FAILED = WCL_E_WIFI_DIRECT_DEVICE_BASE + 0x0005;
 	/// <summary> Unable to get device information object. </summary>
 	const int WCL_E_WIFI_DIRECT_DEVICE_GET_INFORMATION_FAILED = WCL_E_WIFI_DIRECT_DEVICE_BASE + 0x0006;
@@ -1045,9 +1152,9 @@ namespace wclWiFi
 	/// <summary> Unable to create WiFi Direct device pairing notification
 	///   synchronization event. </summary>
 	const int WCL_E_WIFI_DIRECT_DEVICE_CREATE_PAIRING_SYNC_EVENT_FAILED = WCL_E_WIFI_DIRECT_DEVICE_BASE + 0x000A;
-	/// <summary> Connection has been terminated by user. </summary>
+	/// <summary> The connection has been terminated by the user. </summary>
 	const int WCL_E_WIFI_DIRECT_DEVICE_CONNECTION_TERMINATED_BT_USER = WCL_E_WIFI_DIRECT_DEVICE_BASE + 0x000B;
-	/// <summary> Wait for notification message processing failed. </summary>
+	/// <summary> Failed to wait for notification message processing. </summary>
 	const int WCL_E_WIFI_DIRECT_DEVICE_WAIT_FAILED = WCL_E_WIFI_DIRECT_DEVICE_BASE + 0x000C;
 	/// <summary> Unable to create pairing synchronization mutex. </summary>
 	const int WCL_E_WIFI_DIRECT_DEVICE_CREATE_PAIRING_MUTEX_FAILED = WCL_E_WIFI_DIRECT_DEVICE_BASE + 0x000D;
@@ -1081,8 +1188,9 @@ namespace wclWiFi
 	const int WCL_E_WIFI_DIRECT_DEVICE_GET_PAIRED_FAILED = WCL_E_WIFI_DIRECT_DEVICE_BASE + 0x001B;
 	/// <summary> Unable to start unpairing operation. </summary>
 	const int WCL_E_WIFI_DIRECT_DEVICE_START_UNPAIR_FAILED = WCL_E_WIFI_DIRECT_DEVICE_BASE + 0x001C;
-	/// <summary> Timeout during creating WiFi Direct device object. Usually it
-	///   appears when device has wrong DHCP configuration or uses static IP. </summary>
+	/// <summary> Timeout while creating the WiFi Direct device object. Usually it
+	///   appears when the device has an incorrect DHCP configuration or uses
+	///   a static IP address. </summary>
 	const int WCL_E_WIFI_DIRECT_DEVICE_CREATE_TIMEOUT = WCL_E_WIFI_DIRECT_DEVICE_BASE + 0x001D;
 	/// <summary> Unable to start WiFi Direct device object creating procedure. </summary>
 	const int WCL_E_WIFI_DIRECT_DEVICE_START_CREATE_FAILED = WCL_E_WIFI_DIRECT_DEVICE_BASE + 0x001E;
@@ -1095,11 +1203,11 @@ namespace wclWiFi
 
 	/// <summary> The base error code for WiFi Direct Advertiser. </summary>
 	const int WCL_E_WIFI_DIRECT_ADVERTISER_BASE = WCL_E_WLAN_BASE + 0xA000;
-	/// <summary> The publisher is aborted due to error. </summary>
+	/// <summary> The publisher was aborted due to an error. </summary>
 	const int WCL_E_WIFI_DIRECT_ADVERTISER_START_ABORTED = WCL_E_WIFI_DIRECT_ADVERTISER_BASE + 0x0000;
 	/// <summary> Unable to get the WiFi Direct Advertisement object. </summary>
 	const int WCL_E_WIFI_DIRECT_ADVERTISER_UNABLE_GET_ADVERTISEMENT = WCL_E_WIFI_DIRECT_ADVERTISER_BASE + 0x0001;
-	/// <summary> Unable to set an Autonomous  Group Owner state. </summary>
+	/// <summary> Unable to set an Autonomous Group Owner state. </summary>
 	const int WCL_E_WIFI_DIRECT_ADVERTISER_UNABLE_SET_GO = WCL_E_WIFI_DIRECT_ADVERTISER_BASE + 0x0002;
 	/// <summary> Unable to set Listen State Discoverability. </summary>
 	const int WCL_E_WIFI_DIRECT_ADVERTISER_SET_DISCOVERABILITY_FAILED = WCL_E_WIFI_DIRECT_ADVERTISER_BASE + 0x0003;
@@ -1117,7 +1225,7 @@ namespace wclWiFi
 	const int WCL_E_WIFI_DIRECT_ADVERTISER_UNABLE_CREATE_ASYNC_EVENT = WCL_E_WIFI_DIRECT_ADVERTISER_BASE + 0x0009;
 	/// <summary> Unable to set event handler for WiFi Direct Advertiser. </summary>
 	const int WCL_E_WIFI_DIRECT_ADVERTISER_UNABLE_SET_PUBLISHER_EVENT = WCL_E_WIFI_DIRECT_ADVERTISER_BASE + 0x000A;
-	/// <summary> Filed to start WiFi Direct Advertiser. </summary>
+	/// <summary> Failed to start WiFi Direct Advertiser. </summary>
 	const int WCL_E_WIFI_DIRECT_ADVERTISER_UNABLE_START_PUBLISHER = WCL_E_WIFI_DIRECT_ADVERTISER_BASE + 0x000B;
 	/// <summary> Unable to set event handler for WiFi Direct Advertiser connection listening. </summary>
 	const int WCL_E_WIFI_DIRECT_ADVERTISER_UNABLE_SET_LISTENER_HANDLER = WCL_E_WIFI_DIRECT_ADVERTISER_BASE + 0x000C;
@@ -1131,16 +1239,18 @@ namespace wclWiFi
 	const int WCL_E_WIFI_DIRECT_ADVERTISER_NOT_ACTIVE = WCL_E_WIFI_DIRECT_ADVERTISER_BASE + 0x0010;
 	/// <summary> Unable to create legacy Soft AP with Open Authentication (Open Network). </summary>
 	const int WCL_E_WIFI_DIRECT_ADVERTISER_UNABLE_SET_OPEN_AUTH_MODE = WCL_E_WIFI_DIRECT_ADVERTISER_BASE + 0x0011;
-	/// <summary> WiFi Direct Advertiser is already running by other WiFi Framework based application. </summary>
+	/// <summary> A WiFi Direct Advertiser is already running in another application
+	///   based on the WiFi Framework. </summary>
 	const int WCL_E_WIFI_DIRECT_ADVERTISER_ALREADY_RUNNING = WCL_E_WIFI_DIRECT_ADVERTISER_BASE + 0x0012;
 	/// <summary> Unable to create global mutex object. </summary>
 	const int WCL_E_WIFI_DIRECT_ADVERTISER_CREATE_MUTEX_FAILED = WCL_E_WIFI_DIRECT_ADVERTISER_BASE + 0x0013;
-	/// <summary> Mobile HotSpot is already running on PC. </summary>
+	/// <summary> Mobile Hotspot is already running on PC. </summary>
 	const int WCL_E_WIFI_DIRECT_ADVERTISER_HOTSPOT_RUNNING = WCL_E_WIFI_DIRECT_ADVERTISER_BASE + 0x0014;
-	/// <summary> This error returned when your run x32 application on x64
-	///   platform and Autonomous Group Owner enabled in wclWiFiDirectAdvertiser and
-	///   the Advertiser runs not in Legacy mode. </summary>
-	/// <remarks> Windows API has some bug when pairing always failed if you
+	/// <summary> This error is returned when you run an x32 application on an x64
+	///   platform and Autonomous Group Owner is enabled in
+	///   wclWiFiDirectAdvertiser and the Advertiser is not running in Legacy
+	///   mode. </summary>
+	/// <remarks> Windows API has some bug when pairing always fails if you
 	///   run WiFi Direct Advertiser in Autonomous Group Owner mode in x32
 	///   application on x64 platform. </remarks>
 	const int WCL_E_WIFI_DIRECT_ADVERTISER_INVALID_OS_BITS = WCL_E_WIFI_DIRECT_ADVERTISER_BASE + 0x0015;
@@ -1176,7 +1286,7 @@ namespace wclWiFi
 	const int WCL_E_WIFI_DIRECT_DEVICE_WATCHER_START_FAILED = WCL_E_WIFI_DIRECT_DEVICE_WATCHER_BASE + 0x000B;
 	/// <summary> Unable to create discovering completed notification event. </summary>
 	const int WCL_E_WIFI_DIRECT_DEVICE_WATCHER_CREATE_NOTIFICATION_EVENT_FAILED = WCL_E_WIFI_DIRECT_DEVICE_WATCHER_BASE + 0x000C;
-	/// <summary> Discovering terminated by user. </summary>
+	/// <summary> Discovery was terminated by the user. </summary>
 	const int WCL_E_WIFI_DIRECT_DEVICE_WATCHER_DISCOVERING_TERMINATED = WCL_E_WIFI_DIRECT_DEVICE_WATCHER_BASE + 0x000D;
 	/// <summary> Unexpected or unknown error. </summary>
 	const int WCL_E_WIFI_DIRECT_DEVICE_WATCHER_UNEXPECTED = WCL_E_WIFI_DIRECT_DEVICE_WATCHER_BASE + 0x000E;
@@ -1196,7 +1306,7 @@ namespace wclWiFi
 	const int WCL_E_WIFI_DIRECT_DEVICE_WATCHER_ENUMERATE_DEVICES_FAILED = WCL_E_WIFI_DIRECT_DEVICE_WATCHER_BASE + 0x0015;
 	/// <summary> IAsyncInfo interface not supported. </summary>
 	const int WCL_E_WIFI_DIRECT_DEVICE_WATCHER_QUERY_ASYNC_INFO_FAILED = WCL_E_WIFI_DIRECT_DEVICE_WATCHER_BASE + 0x0016;
-	/// <summary> Get devices enumeration result failed. </summary>
+	/// <summary> Failed to get the devices enumeration result. </summary>
 	const int WCL_E_WIFI_DIRECT_DEVICE_WATCHER_GET_ENUM_RESULT_FAILED = WCL_E_WIFI_DIRECT_DEVICE_WATCHER_BASE + 0x0017;
 
 	/* WiFi interface error codes. */
@@ -1205,17 +1315,17 @@ namespace wclWiFi
 	const int WCL_E_WIFI_INTERFACE_BASE = WCL_E_WLAN_BASE + 0xC000;
 	/// <summary> A WiFi interface is not connected. </summary>
 	const int WCL_E_WIFI_INTERFACE_NOT_CONNECTED = WCL_E_WIFI_INTERFACE_BASE + 0x0000;
-	/// <summary> Unable to access the IP settings of an WiFi interface. </summary>
+	/// <summary> Unable to access the IP settings of a WiFi interface. </summary>
 	const int WCL_E_WIFI_INTERFACE_OPEN_IP_SETTINGS_FAILED = WCL_E_WIFI_INTERFACE_BASE + 0x0001;
-	/// <summary> Unable to read TCP/IP settings of an WiFi interface. </summary>
+	/// <summary> Unable to read the TCP/IP settings of a WiFi interface. </summary>
 	const int WCL_E_WIFI_INTERFACE_READ_IP_FAILED = WCL_E_WIFI_INTERFACE_BASE + 0x0002;
-	/// <summary> Unable to change IP settings for a WiFi interface. </summary>
+	/// <summary> Unable to change the IP settings for a WiFi interface. </summary>
 	const int WCL_E_WIFI_INTERFACE_SET_IP_FAILED = WCL_E_WIFI_INTERFACE_BASE + 0x0003;
 	/// <summary> IP address is not valid. </summary>
 	const int WCL_E_WIFI_INTERFACE_INVALID_IP = WCL_E_WIFI_INTERFACE_BASE + 0x0004;
-	/// <summary> Administrative rights required for this operation. </summary>
+	/// <summary> Administrative rights are required for this operation. </summary>
 	const int WCL_E_WIFI_INTERFACE_ADMIN_RIGHTS_REQUIRED = WCL_E_WIFI_INTERFACE_BASE + 0x0005;
-	/// <summary> The TCP/IP settings for the given WLAN interface was not
+	/// <summary> The TCP/IP settings for the given WLAN interface were not
 	///   configured. </summary>
 	const int WCL_E_WIFI_INTERFACE_IP_NOT_CONFIGURED = WCL_E_WIFI_INTERFACE_BASE + 0x0006;
 	/// <summary> The network interface for the given virtual adapter was not
@@ -1229,15 +1339,15 @@ namespace wclWiFi
 	const int WCL_E_WIFI_INTERFACE_NO_PARAMETERS = WCL_E_WIFI_INTERFACE_BASE + 0x000A;
 	/// <summary> A parameter with the specified name was not found. </summary>
 	const int WCL_E_WIFI_INTERFACE_PARAMETER_NOT_FOUND = WCL_E_WIFI_INTERFACE_BASE + 0x000B;
-	/// <summary> Read parameter raw value failed. </summary>
+	/// <summary> Failed to read the parameter raw value. </summary>
 	const int WCL_E_WIFI_INTERFACE_PARAMETER_READ_FAILED = WCL_E_WIFI_INTERFACE_BASE + 0x000C;
-	/// <summary> Unable to find a paratemer value. </summary>
+	/// <summary> Unable to find a parameter value. </summary>
 	const int WCL_E_WIFI_INTERFACE_PARAMETER_FIND_VALUE_FAILED = WCL_E_WIFI_INTERFACE_BASE + 0x000D;
-	/// <summary> Unable to read a paratemer value. </summary>
+	/// <summary> Unable to read a parameter value. </summary>
 	const int WCL_E_WIFI_INTERFACE_PARAMETER_READ_VALUE_FAILED = WCL_E_WIFI_INTERFACE_BASE + 0x000E;
 	/// <summary> Invalid parameter value. </summary>
 	const int WCL_E_WIFI_INTERFACE_INVALID_VALUE = WCL_E_WIFI_INTERFACE_BASE + 0x000F;
-	/// <summary> Update parameter value failed. </summary>
+	/// <summary> Failed to update the parameter value. </summary>
 	const int WCL_E_WIFI_INTERFACE_SET_VALUE_FAILED = WCL_E_WIFI_INTERFACE_BASE + 0x0010;
 	/// <summary> The Wi-Fi interface was not found. </summary>
 	const int WCL_E_WIFI_INTRFACE_NOT_FOUND = WCL_E_WIFI_INTERFACE_BASE + 0x0011;
@@ -1250,15 +1360,15 @@ namespace wclWiFi
 
 	/// <summary> The base error code for Network Configuration operations. </summary>
 	const int WCL_E_WIFI_NETCFG_BASE = WCL_E_WLAN_BASE + 0xD000;
-	/// <summary> Unable to prepare Network Configuration API. </summary>
+	/// <summary> Unable to prepare the Network Configuration API. </summary>
 	const int WCL_E_WIFI_NETCFG_PREPARE_FAILED = WCL_E_WIFI_NETCFG_BASE + 0x0000;
-	/// <summary> Network Configuration API create failed. </summary>
+	/// <summary> Failed to create the Network Configuration API. </summary>
 	const int WCL_E_WIFI_NETCFG_CREATE_FAILED = WCL_E_WIFI_NETCFG_BASE + 0x0001;
-	/// <summary> Network Configuration API lock create failed. </summary>
+	/// <summary> Failed to create the Network Configuration API lock. </summary>
 	const int WCL_E_WIFI_NETCFG_LOCK_CREATE_FAILED = WCL_E_WIFI_NETCFG_BASE + 0x0002;
-	/// <summary> Network Configuration API lock failed. </summary>
+	/// <summary> The Network Configuration API lock failed. </summary>
 	const int WCL_E_WIFI_NETCFG_LOCK_FAILED = WCL_E_WIFI_NETCFG_BASE + 0x0003;
-	/// <summary> Network Configuration API initialization failed. </summary>
+	/// <summary> The Network Configuration API initialization failed. </summary>
 	const int WCL_E_WIFI_NETCFG_INIT_FAILED = WCL_E_WIFI_NETCFG_BASE + 0x0004;
 	/// <summary> Unable to enumerate network interfaces. </summary>
 	const int WCL_E_WIFI_NETCFG_ENUM_INTERFACES_FAILED = WCL_E_WIFI_NETCFG_BASE + 0x0005;
@@ -1268,20 +1378,20 @@ namespace wclWiFi
 	const int WCL_E_WIFI_NETCFG_PROTOCOL_NOT_FOUND = WCL_E_WIFI_NETCFG_BASE + 0x0007;
 	/// <summary> Unable to switch protocol state. </summary>
 	const int WCL_E_WIFI_NETCFG_SWITCH_PROTOCOL_FAILED = WCL_E_WIFI_NETCFG_BASE + 0x0008;
-	/// <summary> Unable to apply changes in network configuration. </summary>
+	/// <summary> Unable to apply changes to the network configuration. </summary>
 	const int WCL_E_WIFI_NETCFG_APPLY_CHANGES_FAILED = WCL_E_WIFI_NETCFG_BASE + 0x0009;
-	/// <summary> Start protocol changes thread. </summary>
+	/// <summary> Failed to start the protocol changes thread. </summary>
 	const int WCL_E_WIFI_NETCFG_START_THREAD_FAILED = WCL_E_WIFI_NETCFG_BASE + 0x000A;
 
 	/* Mobile HotSpot error codes. */
 
-	/// <summary> The base error code for Mobile HotSpot operations. </summary>
+	/// <summary> The base error code for Mobile Hotspot operations. </summary>
 	const int WCL_E_WIFI_HOTSPOT_BASE = WCL_E_WLAN_BASE + 0xE000;
-	/// <summary> A Mobile HotSpot has already been opened. </summary>
+	/// <summary> The Mobile Hotspot has already been opened. </summary>
 	const int WCL_E_WIFI_HOTSPOT_ACTIVE = WCL_E_WIFI_HOTSPOT_BASE + 0x0000;
-	/// <summary> A Mobile HotSpot is closed. </summary>
+	/// <summary> The Mobile Hotspot is closed. </summary>
 	const int WCL_E_WIFI_HOTSPOT_NOT_ACTIVE = WCL_E_WIFI_HOTSPOT_BASE + 0x0001;
-	/// <summary> A Mobile HotSpot has already been closed. </summary>
+	/// <summary> The Mobile Hotspot has already been closed. </summary>
 	const int WCL_E_WIFI_HOTSPOT_CLOSED = WCL_E_WIFI_HOTSPOT_BASE + 0x0002;
 	/// <summary> Unable to create initialization event. </summary>
 	const int WCL_E_WIFI_HOTSPOT_CREATE_INIT_EVENT_FAILED = WCL_E_WIFI_HOTSPOT_BASE + 0x0003;
@@ -1295,26 +1405,27 @@ namespace wclWiFi
 	const int WCL_E_WIFI_HOTSPOT_GET_PROFILE_FAILED = WCL_E_WIFI_HOTSPOT_BASE + 0x0007;
 	/// <summary> Internet connection profile was not found. </summary>
 	const int WCL_E_WIFI_HOTSPOT_PROFILE_NOT_FOUND = WCL_E_WIFI_HOTSPOT_BASE + 0x0008;
-	/// <summary> Unable to create Mobile HotSpot Manager activation factory object. </summary>
+	/// <summary> Unable to create Mobile Hotspot Manager activation factory object. </summary>
 	const int WCL_E_WIFI_HOTSPOT_CREATE_MANAGER_FACTORY_FAILED = WCL_E_WIFI_HOTSPOT_BASE + 0x0009;
-	/// <summary> Unable to create Mobile HotSpot Manager. </summary>
+	/// <summary> Unable to create Mobile Hotspot Manager. </summary>
 	const int WCL_E_WIFI_HOTSPOT_CREATE_MANAGER_FAILED = WCL_E_WIFI_HOTSPOT_BASE + 0x000A;
-	/// <summary> Unable to get Mobile HotSpot state. </summary>
+	/// <summary> Unable to get Mobile Hotspot state. </summary>
 	const int WCL_E_WIFI_HOTSPOT_GET_STATE_FAILED = WCL_E_WIFI_HOTSPOT_BASE + 0x000B;
-	/// <summary> Mobile hotSpot is already started. </summary>
+	/// <summary> Mobile Hotspot is already started. </summary>
 	const int WCL_E_WIFI_HOTSPOT_STARTED = WCL_E_WIFI_HOTSPOT_BASE + 0x000C;
-	/// <summary> Unable to start Mobile HotSpot. </summary>
+	/// <summary> Unable to start Mobile Hotspot. </summary>
 	const int WCL_E_WIFI_HOTSPOT_START_FAILED = WCL_E_WIFI_HOTSPOT_BASE + 0x000D;
 	/// <summary> IAsyncInfo interface not supported. </summary>
 	const int WCL_E_WIFI_HOTSPOT_QUERY_ASYNC_INFO_FAILED = WCL_E_WIFI_HOTSPOT_BASE + 0x000E;
 	/// <summary> Unable to get operation result. </summary>
 	const int WCL_E_WIFI_HOTSPOT_GET_OPERATION_RESULT_FAILED = WCL_E_WIFI_HOTSPOT_BASE + 0x000F;
-	/// <summary> Get operation status failed. </summary>
+	/// <summary> Failed to get the operation status. </summary>
 	const int WCL_E_WIFI_HOTSPOT_GET_OPERATION_STATUS_FAILED = WCL_E_WIFI_HOTSPOT_BASE + 0x0010;
 	/// <summary> The operation could not begin because the mobile broadband
 	///   device is turned off. </summary>
 	const int WCL_E_WIFI_HOTSPOT_MOBILE_DEVICE_OFF = WCL_E_WIFI_HOTSPOT_BASE + 0x0011;
-	/// <summary> The operation could not begin because the Wi-Fi device is turned off. </summary>
+	/// <summary> The operation could not begin because the WiFi device is turned
+	///   off. </summary>
 	const int WCL_E_WIFI_HOTSPOT_WIFI_DEVICE_OFF = WCL_E_WIFI_HOTSPOT_BASE + 0x0012;
 	/// <summary> The operation did not complete because the mobile operator could
 	///   not be contacted to confirm tethering capabilities are provided for
@@ -1333,17 +1444,17 @@ namespace wclWiFi
 	const int WCL_E_WIFI_HOTSPOT_NETWORK_LIMITATION = WCL_E_WIFI_HOTSPOT_BASE + 0x0017;
 	/// <summary> Unknown or undefined operation result. </summary>
 	const int WCL_E_WIFI_HOTSPOT_UNKNOWN = WCL_E_WIFI_HOTSPOT_BASE + 0x0018;
-	/// <summary> The Mobile HotSpot is topped. </summary>
+	/// <summary> The Mobile Hotspot is stopped. </summary>
 	const int WCL_E_WIFI_HOTSPOT_STOPPED = WCL_E_WIFI_HOTSPOT_BASE + 0x0019;
 	/// <summary> WiFi hardware is turned off or not available. </summary>
 	const int WCL_E_WIFI_HOTSPOT_WIFI_HARDWARE_NOT_FOUND = WCL_E_WIFI_HOTSPOT_BASE + 0x001A;
-	/// <summary> Get access point configuration failed. </summary>
+	/// <summary> Failed to get the access point configuration. </summary>
 	const int WCL_E_WIFI_HOTSPOT_GET_CONFIG_FAILED = WCL_E_WIFI_HOTSPOT_BASE + 0x001B;
 	/// <summary> Unable to get current SSID. </summary>
 	const int WCL_E_WIFI_HOTSPOT_GET_SSID_FAILED = WCL_E_WIFI_HOTSPOT_BASE + 0x001C;
 	/// <summary> Unable to set new SSID. </summary>
 	const int WCL_E_WIFI_HOTSPOT_SET_SSID_FAILED = WCL_E_WIFI_HOTSPOT_BASE + 0x001D;
-	/// <summary> Unable to save new AP config. </summary>
+	/// <summary> Unable to save the new access point configuration. </summary>
 	const int WCL_E_WIFI_HOTSPOT_SET_CONFIG_FAILED = WCL_E_WIFI_HOTSPOT_BASE + 0x001E;
 	/// <summary> Unable to get current passphrase. </summary>
 	const int WCL_E_WIFI_HOTSPOT_GET_PASSPHRASE_FAILED = WCL_E_WIFI_HOTSPOT_BASE + 0x001F;
@@ -1363,7 +1474,7 @@ namespace wclWiFi
 	const int WCL_E_WIFI_HOTSPOT_SET_BAND_FAILED = WCL_E_WIFI_HOTSPOT_BASE + 0x0026;
 	/// <summary> Unable to change No Connection Timeout state. </summary>
 	const int WCL_E_WIFI_HOTSPOT_CHANGE_NO_CONNECTION_TIMEOUT_FAILED = WCL_E_WIFI_HOTSPOT_BASE + 0x0027;
-	/// <summary> Get Not Connection Timeout state failed. </summary>
+	/// <summary> Failed to get the No Connection Timeout state. </summary>
 	const int WCL_E_WIFI_HOTSPOT_GET_NO_CONNECTION_TIMEOUT_FAILED = WCL_E_WIFI_HOTSPOT_BASE + 0x0028;
 
 	/// <summary> The base exception class for all WiFi exceptions. </summary>
@@ -1371,7 +1482,7 @@ namespace wclWiFi
 	class wclEWiFi : public wclException
 	{
 	public:
-		/// <summary> Creates new exception object. </summary>
+		/// <summary> Creates a new exception object. </summary>
 		/// <param name="msg"> The exception message. </param>
 		wclEWiFi(const char* msg) : wclException(msg) { };
 	};
@@ -1381,7 +1492,7 @@ namespace wclWiFi
 	class wclEWiFiEvents : public wclEWiFi
 	{
 	public:
-		/// <summary> Creates new exception object. </summary>
+		/// <summary> Creates a new exception object. </summary>
 		/// <param name="msg"> The exception message. </param>
 		wclEWiFiEvents(const char* msg) : wclEWiFi(msg) { };
 	};
@@ -1391,7 +1502,7 @@ namespace wclWiFi
 	class wclEWiFiSniffer : public wclEWiFi
 	{
 	public:
-		/// <summary> Creates new exception object. </summary>
+		/// <summary> Creates a new exception object. </summary>
 		/// <param name="msg"> The exception message. </param>
 		wclEWiFiSniffer(const char* msg) : wclEWiFi(msg) { };
 	};
@@ -1401,7 +1512,7 @@ namespace wclWiFi
 	class wclEWiFiDirect : public wclEWiFi
 	{
 	public:
-		/// <summary> Creates new exception object. </summary>
+		/// <summary> Creates a new exception object. </summary>
 		/// <param name="msg"> The exception message. </param>
 		wclEWiFiDirect(const char* msg) : wclEWiFi(msg) { };
 	};
@@ -1411,13 +1522,13 @@ namespace wclWiFi
 	class wclEWiFiNlm : public wclEWiFi
 	{
 	public:
-		/// <summary> Creates new exception object. </summary>
+		/// <summary> Creates a new exception object. </summary>
 		/// <param name="msg"> The exception message. </param>
 		wclEWiFiNlm(const char* msg) : wclEWiFi(msg) { };
 	};
 
 	/// <summary> The function allocates error space for the WiFi subsystem. </summary>
-	/// <returns> Returns <c>0</c> if operation completed with success. </returns>
+	/// <returns> Returns <c>0</c> if operation completes successfully. </returns>
 	/// <remarks> The function is for internal use only. An application
 	///   must never use this function. </remarks>
 	int wclWiFiErrorHelperAllocator();

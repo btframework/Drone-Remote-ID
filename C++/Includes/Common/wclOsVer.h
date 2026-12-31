@@ -42,7 +42,7 @@ namespace wclCommon
 		osWin11 = 8
 	} wclOsType;
 
-	/// <summary> The class provides information about OS version. </summary>
+	/// <summary> The class provides information about the OS version. </summary>
 	class CwclOsVersion
 	{
 		DISABLE_COPY(CwclOsVersion);
@@ -59,23 +59,23 @@ namespace wclCommon
 		void ReadOsVersion();
 
 	public:
-		/// <summary> Creates new object of the version reading class. </summary>
+		/// <summary> Creates a new object of the version reading class. </summary>
 		CwclOsVersion();
 		
-		/// <summary> Checks if software runs on Windows 10 IoT. </summary>
+		/// <summary> Checks if the software runs on Windows 10 IoT. </summary>
 		/// <returns> The function returns <c>true</c> if it runs on Windows 10 IoT.
 		///   Otherwise returns <c>false</c>. </returns>
 		bool GetIsWinIot() const;
-		/// <summary> Checks if software runs on Windows 10 IoT. </summary>
+		/// <summary> Checks if the software runs on Windows 10 IoT. </summary>
 		/// <value> The function returns <c>true</c> if it runs on Windows 10 IoT.
 		///   Otherwise returns <c>false</c>. </value>
 		__declspec(property(get = GetIsWinIot)) bool IsWinIot;
 
-		/// <summary> Gets OS type. </summary>
+		/// <summary> Gets the OS type. </summary>
 		/// <returns> The OS type. </returns>
 		/// <seealso cref="wclOsType" />
 		wclOsType GetOsType() const;
-		/// <summary> Gets OS type. </summary>
+		/// <summary> Gets the OS type. </summary>
 		/// <value> The OS type. </value>
 		/// <seealso cref="wclOsType" />
 		__declspec(property(get = GetOsType)) wclOsType OsType;
@@ -147,17 +147,17 @@ namespace wclCommon
 
 		/// <summary> Gets the OS major version. </summary>
 		/// <returns> The OS major version. </returns>
-		/// <remarks> For Mac OS this is the OS version </remarks>
+		/// <remarks> For Mac OS this is the OS version. </remarks>
 		unsigned short GetOsMajor() const;
 		/// <summary> Gets the OS major version. </summary>
 		/// <value> The OS major version. </value>
-		/// <remarks> For Mac OS this is the OS version </remarks>
+		/// <remarks> For Mac OS this is the OS version. </remarks>
 		__declspec(property(get = GetOsMajor)) unsigned short OsMajor;
 
-		/// <summary> Get the OS minor version. </summary>
+		/// <summary> Gets the OS minor version. </summary>
 		/// <returns> The OS minor version. </returns>
 		unsigned short GetOsMinor() const;
-		/// <summary> Get the OS minor version. </summary>
+		/// <summary> Gets the OS minor version. </summary>
 		/// <value> The OS minor version. </value>
 		__declspec(property(get = GetOsMinor)) unsigned short OsMinor;
 	};

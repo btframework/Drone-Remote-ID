@@ -28,7 +28,7 @@ namespace wclCommon
 	{
 		/// <summary> The power status of the computer has been changed. </summary>
 		psPowerStatusChanged,
-		/// <summary>  Indicates that the system is resuming from sleep or
+		/// <summary> Indicates that the system is resuming from sleep or
 		///   hibernation. This state is delivered every time the system resumes and
 		///   does not indicate whether a user is present. </summary>
 		psResumeAutomatic,
@@ -50,7 +50,7 @@ namespace wclCommon
 		lsOffline,
 		/// <summary> Online. </summary>
 		lsOnline,
-		/// <summary> Backupo power. </summary>
+		/// <summary> Backup power. </summary>
 		lsBackup,
 		/// <summary> Unknown status. </summary>
 		lsUnknown
@@ -59,20 +59,20 @@ namespace wclCommon
 	/// <summary> The battery charge statuses. </summary>
 	typedef enum
 	{
-		/// <summary> High—the battery capacity is at more than 66
+		/// <summary> High-the battery capacity is more than 66
 		///   percent. </summary>
 		csCapacityHigh,
-		/// <summary> Low—the battery capacity is at less than 33
+		/// <summary> Low-the battery capacity is less than 33
 		///   percent. </summary>
 		csCapacityLow,
-		/// <summary> Critical—the battery capacity is at less than five
+		/// <summary> Critical-the battery capacity is less than five
 		///   percent. </summary>
 		csCapacityCritical,
 		/// <summary> Charging. </summary>
 		csCharging,
 		/// <summary> No system battery. </summary>
 		csNoSystemBattery,
-		/// <summary> Unknown status—unable to read the battery flag
+		/// <summary> Unknown status-unable to read the battery flag
 		///   information. </summary>
 		csUnknown
 	} wclBatteryChargeStatus;
@@ -93,11 +93,11 @@ namespace wclCommon
 		/// <seealso cref="wclBatteryChargeStatusFlags" />
 		wclBatteryChargeStatusFlags BatteryChargeStatus;
 		/// <summary> The percentage of full battery charge remaining. This member
-		///   can be a value in the range 0 to 100, or 255 if status is
+		///   can be a value in the range 0 to 100, or 255 if the status is
 		///   unknown. </summary>
 		unsigned char BatteryLifePercent;
 		/// <summary> The status of battery saver. <c>False</c> if the battery saver
-		///   is off. <c>True</c> if the battery saver on. Save energy where
+		///   is off. <c>True</c> if the battery saver is on. Save energy where
 		///   possible. </summary>
 		bool BatterySavingState;
 		/// <summary> The number of seconds of battery life remaining, or
@@ -111,7 +111,7 @@ namespace wclCommon
 	} wclPowerStatus;
 
 	/// <summary> The <c>OnPowerStateChanged</c> event handler
-	///   prototype </summary>
+	///   prototype. </summary>
 	/// <param name="Sender"> The object initiates the event. </param>
 	/// <param name="State"> The new power state. </param>
 	/// <seealso cref="wclPowerState" />
@@ -156,8 +156,8 @@ namespace wclCommon
 		void WndThread();
 		
 	protected:
-		/// <summary> The method called when a new notification message
-		///   received. </summary>
+		/// <summary> The method is called when a new notification message
+		///   is received. </summary>
 		/// <param name="Message"> A <see cref="CwclMessage" /> object
 		///   represents a notification message. </param>
 		/// <remarks> <para> This method is for internal use only. </para>
@@ -172,32 +172,32 @@ namespace wclCommon
 		virtual void DoPowerStateChanged(const wclPowerState State);
 		
 	public:
-		/// <summary> Creates new object of the <c>TwclPowerEventsMonitor</c>
+		/// <summary> Creates a new object of the <c>CwclPowerEventsMonitor</c>
 		///   class. </summary>
 		CwclPowerEventsMonitor();
-		/// <summary> Free the object. </summary>
+		/// <summary> Frees the object. </summary>
 		virtual ~CwclPowerEventsMonitor();
 		
 		/// <summary> Stops listening for the power events and releases all
 		///   resources. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Close();
 		/// <summary> Opens the power state changes monitor and starts listening for
 		///   events. </summary>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		int Open();
 
 		/// <summary> Retrieves the power status of the system. The status indicates
 		///   whether the system is running on AC or DC power, whether the battery
-		///   is currently charging, how much battery life remains, and if battery
+		///   is currently charging, how much battery life remains, and whether battery
 		///   saver is on or off. </summary>
 		/// <param name="Status"> A <see cref="wclPowerStatus" /> structure that
 		///   receives status information. </param>
-		/// <returns> If the function succeed the return value is
+		/// <returns> If the function succeeds, the return value is
 		///   <see cref="WCL_E_SUCCESS" />. Otherwise the method returns one of
 		///   the WCL error codes. </returns>
 		/// <seealso cref="wclPowerStatus" />
@@ -222,7 +222,7 @@ namespace wclCommon
 		/// <exception cref="wclEPowerEvents"></exception>
 		void SetMessageProcessing(const wclMessageProcessingMethod Value);
 		/// <summary> Gets and sets the monitor's message processing
-		///  method. </summary>
+		///   method. </summary>
 		/// <value> The message processing method. </value>
 		/// <seealso cref="wclMessageProcessingMethod" />
 		/// <exception cref="wclEPowerEvents"></exception>

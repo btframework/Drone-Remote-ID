@@ -1491,8 +1491,6 @@ private:
 	bool FConnectOnRead;
 	bool FForceNotifications;
 	TwclBluetoothRadio* FRadio;
-	bool FReliableWriteActive;
-	System::Word FReliableWriteHandle;
 	bool FRemoteDisconnected;
 	System::Classes::TList* FSubscriptions;
 	System::Classes::TList* FSubscribedDescriptors;
@@ -1519,9 +1517,6 @@ protected:
 	virtual int __fastcall HalReadServices(const TwclGattOperationFlag Flag, /* out */ TwclGattServices &Services) = 0 ;
 	virtual int __fastcall HalWriteCharacteristicValue(const TwclGattCharacteristic &Characteristic, const TwclGattProtectionLevel Protection, const TwclGattCharacteristicValue Value) = 0 ;
 	virtual int __fastcall HalWriteDescriptorValue(const TwclGattDescriptor &Descriptor, const TwclGattProtectionLevel Protection, const TwclGattDescriptorValue &Value) = 0 ;
-	virtual int __fastcall HalAbortReliableWrite(void) = 0 ;
-	virtual int __fastcall HalBeginReliableWrite(const TwclGattCharacteristic &Characteristic) = 0 ;
-	virtual int __fastcall HalEndReliableWrite(void) = 0 ;
 	virtual int __fastcall HalSubscribe(const TwclGattCharacteristic &Characteristic, /* out */ NativeUInt &Hdl) = 0 ;
 	virtual int __fastcall HalUnsubscribe(const NativeUInt Hdl) = 0 ;
 	virtual int __fastcall HalGetConnectionParams(/* out */ TwclBluetoothLeConnectionParameters &Params) = 0 ;
@@ -1540,9 +1535,6 @@ public:
 	int __fastcall ReadServices(const TwclGattOperationFlag Flag, /* out */ TwclGattServices &Services);
 	int __fastcall WriteCharacteristicValue(const TwclGattCharacteristic &Characteristic, const TwclGattProtectionLevel Protection, const TwclGattCharacteristicValue Value, const TwclGattWriteKind WriteKind);
 	int __fastcall WriteDescriptorValue(const TwclGattDescriptor &Descriptor, const TwclGattProtectionLevel Protection, const TwclGattDescriptorValue &Value);
-	int __fastcall AbortReliableWrite(void);
-	int __fastcall BeginReliableWrite(const TwclGattCharacteristic &Characteristic);
-	int __fastcall EndReliableWrite(void);
 	int __fastcall WriteClientConfiguration(const TwclGattCharacteristic &Characteristic, const bool Subscribe, const TwclGattOperationFlag Flag, const TwclGattProtectionLevel Protection);
 	int __fastcall Subscribe(const TwclGattCharacteristic &Characteristic);
 	int __fastcall Unsubscribe(const TwclGattCharacteristic &Characteristic);
@@ -1557,7 +1549,6 @@ public:
 	__property bool ConnectOnRead = {read=FConnectOnRead, nodefault};
 	__property bool ForceNotifications = {read=FForceNotifications, nodefault};
 	__property TwclBluetoothRadio* Radio = {read=FRadio};
-	__property bool ReliableWriteActive = {read=FReliableWriteActive, nodefault};
 	__property TwclGattCharacteristicChangedEvent OnCharacteristicChanged = {read=FOnCharacteristicChanged, write=FOnCharacteristicChanged};
 	__property System::Classes::TNotifyEvent OnConnectionParamsChanged = {read=FOnConnectionParamsChanged, write=FOnConnectionParamsChanged};
 	__property System::Classes::TNotifyEvent OnConnectionPhyChanged = {read=FOnConnectionPhyChanged, write=FOnConnectionPhyChanged};
@@ -2805,7 +2796,6 @@ private:
 	System::Classes::TNotifyEvent FOnMaxPduSizeChanged;
 	int __fastcall CheckSubscriptionMethod(const TwclGattSubscribeKind SubscribeKind, TwclGattCharacteristic &Characteristic);
 	TwclBluetoothRadio* __fastcall GetRadio(void);
-	bool __fastcall GetReliableWriteActive(void);
 	Wclconnections::TwclClientState __fastcall GetState(void);
 	void __fastcall SetAddress(const __int64 Value);
 	void __fastcall SetConnectOnRead(const bool Value);
@@ -2840,9 +2830,6 @@ public:
 	int __fastcall ReadServices(const TwclGattOperationFlag Flag, /* out */ TwclGattServices &Services);
 	int __fastcall WriteCharacteristicValue(const TwclGattCharacteristic &Characteristic, const TwclGattCharacteristicValue Value, const TwclGattProtectionLevel Protection = (TwclGattProtectionLevel)(0x0), const TwclGattWriteKind WriteKind = (TwclGattWriteKind)(0x3));
 	int __fastcall WriteDescriptorValue(const TwclGattDescriptor &Descriptor, const TwclGattDescriptorValue &Value, const TwclGattProtectionLevel Protection = (TwclGattProtectionLevel)(0x0));
-	int __fastcall AbortReliableWrite(void);
-	int __fastcall BeginReliableWrite(const TwclGattCharacteristic &Characteristic);
-	int __fastcall EndReliableWrite(void);
 	int __fastcall WriteClientConfiguration(const TwclGattCharacteristic &Characteristic, const bool Subscribe, const TwclGattOperationFlag Flag, const TwclGattProtectionLevel Protection = (TwclGattProtectionLevel)(0x0), const TwclGattSubscribeKind SubscribeKind = (TwclGattSubscribeKind)(0x2));
 	int __fastcall Subscribe(const TwclGattCharacteristic &Characteristic, const TwclGattSubscribeKind SubscribeKind = (TwclGattSubscribeKind)(0x2));
 	int __fastcall Unsubscribe(const TwclGattCharacteristic &Characteristic, const TwclGattSubscribeKind SubscribeKind = (TwclGattSubscribeKind)(0x2));
@@ -2855,7 +2842,6 @@ public:
 	int __fastcall GetMaxPayloadSize(/* out */ System::Word &Size);
 	int __fastcall GetConnectionPhyInfo(/* out */ TwclBluetoothLeConnectionPhy &Info);
 	__property TwclBluetoothRadio* Radio = {read=GetRadio};
-	__property bool ReliableWriteActive = {read=GetReliableWriteActive, nodefault};
 	__property Wclconnections::TwclClientState State = {read=GetState, nodefault};
 	
 __published:

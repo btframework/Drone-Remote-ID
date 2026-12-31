@@ -37,7 +37,7 @@ namespace wclCommon
 		DEFINE_GUID(GUID_USB, 0xA5DCBF10, 0x6530, 0x11D2, 0x90, 0x1F, 0x00, 0xC0, 0x4F, 0xB9, 0x51, 0xED);
 
 		// Configuration Manager API used on Windows 10 IoT.
-		// We can not use regular import because it doe snot available on all platforms
+		// We cannot use regular import because it is not available on all platforms.
 		// So we will use LoadLibrary and GetProcAddress when needed. Declare only
 		// pointers here.
 
@@ -2902,8 +2902,8 @@ namespace wclCommon
 		//  IUnknown helpers
 		// ======================================================================
 
-		// Helper class implements IDeviceWatcherEventHandler for DeviceWatcher
-		// Stopped event. When event fires the class signals the Event.
+		// The helper class implements IDeviceWatcherEventHandler for the DeviceWatcher
+		// Stopped event. When the event fires, the class signals the Event.
 		class CwclWinRtDeviceWatcherStoppedEventHandler : public CwclUnknown<IDeviceWatcherEventHandler>
 		{
 			DISABLE_COPY(CwclWinRtDeviceWatcherStoppedEventHandler);
@@ -2920,7 +2920,7 @@ namespace wclCommon
 			CwclWinRtDeviceWatcherStoppedEventHandler(CwclEvent* const Event);
 		};
 
-		// Helper class implements WinRT iterator for strings array.
+		// The helper class implements a WinRT iterator for a strings array.
 		class CwclWinRtHStringIterator : public CwclInspectable<IHSTRINGIterator>
 		{
 			DISABLE_COPY(CwclWinRtHStringIterator);
@@ -2941,7 +2941,7 @@ namespace wclCommon
 			CwclWinRtHStringIterator(const tstring& Str);
 		};
 
-		// Helper class represents IHSTRINGIterable interface.
+		// The helper class represents the IHSTRINGIterable interface.
 		class CwclWinRtHStringIterable : public CwclInspectable<IHSTRINGIterable>
 		{
 			DISABLE_COPY(CwclWinRtHStringIterable);
@@ -2958,7 +2958,7 @@ namespace wclCommon
 			CwclWinRtHStringIterable(const tstring& Str);
 		};
 
-		// Helper class implements IShortReference interface.
+		// The helper class implements the IShortReference interface.
 		class CwclWinRtShortReference : public CwclInspectable<IShortReference>
 		{
 			DISABLE_COPY(CwclWinRtShortReference);
@@ -2975,7 +2975,7 @@ namespace wclCommon
 			CwclWinRtShortReference(const short Value);
 		};
 
-		// Helper class implements IUInt32Reference interface.
+		// The helper class implements the IUInt32Reference interface.
 		class CwclWinRtUInt32Reference : public CwclInspectable<IUInt32Reference>
 		{
 			DISABLE_COPY(CwclWinRtUInt32Reference);
